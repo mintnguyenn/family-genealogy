@@ -16,6 +16,8 @@ const appConfig: NextConfig = {
 }
 
 const cloudConfig: NextConfig = {
+  // Avoid printing login credentials when running the development server.
+  logging: { serverFunctions: false },
   allowedDevOrigins: process.env.DEV_HOSTNAME ? [process.env.DEV_HOSTNAME] : [],
   output: process.env.BUILD_STANDALONE === '1' ? 'standalone' : undefined,
   pageExtensions: ['cloud.tsx', 'cloud.ts', 'tsx', 'ts'],
