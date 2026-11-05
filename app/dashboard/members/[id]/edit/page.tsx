@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import MemberForm from '@/components/MemberForm'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { fetchPrivateDetails } from '@/utils/privateDetails'
-import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 interface PageProps {
@@ -20,17 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EditMemberPage({ params }: PageProps) {
-  const [{ t }, { id }, profile] = await Promise.all([
+  const [{ t }, { id }, isAdmin] = await Promise.all([
     getServerTranslations(),
     params,
-    getProfile()
+    getIsAdmin()
   ])
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
 
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-  const isEditor = profile?.role === 'editor' && profile.is_active
-  if (!isAdmin && !isEditor) {
+  if (!isAdmin) {
     return (
       <div className='flex min-h-screen items-center justify-center bg-stone-50'>
         <div className='text-center'>
@@ -57,13 +55,8 @@ export default async function EditMemberPage({ params }: PageProps) {
   if (error) throw error
   if (!person) notFound()
 
-  // Fetch Private Data
-  let privateData = null
-  if (isAdmin) {
-    privateData = await fetchPrivateDetails(supabase, id)
-  }
-
-  const initialData = isAdmin ? { ...person, ...privateData } : { ...person }
+  const privateData = await fetchPrivateDetails(supabase, id)
+  const initialData = { ...person, ...privateData }
 
   return (
     <div className='relative flex w-full flex-1 flex-col pb-8'>

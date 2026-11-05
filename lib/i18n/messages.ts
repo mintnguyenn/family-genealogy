@@ -12,8 +12,6 @@ export type { Locale, TranslationValues }
 export const messages = {
   vi: {
     ...globalErrorMessages.vi,
-    relationshipMemberList: 'Hoặc chọn trực tiếp từ danh sách thành viên',
-    relationshipSelectMember: '-- Chọn thành viên --',
     language: 'Ngôn ngữ',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -35,59 +33,6 @@ export const messages = {
     viewOnTree: 'Xem trên cây',
     memberDetails: 'Chi tiết thành viên',
     adminSection: 'Quản trị viên',
-    adminAddUser: 'Thêm người dùng',
-    adminEmail: 'Email',
-    adminRole: 'Vai trò',
-    adminStatus: 'Trạng thái',
-    adminCreatedAt: 'Ngày tạo',
-    adminActions: 'Thao tác',
-    adminDemoNotice:
-      'Đây là tài khoản demo cho mọi người sử dụng, vui lòng không thay đổi thông tin này.',
-    adminRoleUpdated: 'Đã cập nhật vai trò người dùng thành công.',
-    adminStatusUpdated: 'Đã cập nhật trạng thái người dùng thành công.',
-    adminStatusLocked: 'Đã khoá người dùng thành công.',
-    adminUnknownRoleError: 'Lỗi không xác định khi đổi quyền',
-    adminUnknownStatusError: 'Lỗi không xác định khi đổi trạng thái',
-    adminConfirmDelete:
-      'Bạn có chắc chắn muốn xóa user này khỏi hệ thống vĩnh viễn không?',
-    adminDeleted: 'Đã xóa người dùng thành công.',
-    adminUnknownDeleteError: 'Lỗi không xác định khi xoá user',
-    adminDemoCreateNotice:
-      'Đây là trang demo, chức năng tạo người dùng bị hạn chế.',
-    adminCreated:
-      'Tạo người dùng thành công! Họ có thể đăng nhập ngay bây giờ.',
-    adminUnknownCreateError: 'Lỗi không xác định khi tạo user',
-    userAdminAccessDenied:
-      'Từ chối truy cập. Chỉ admin đang hoạt động mới quản lý được người dùng.',
-    userAdminOwnRole: 'Bạn không thể tự đổi vai trò của chính mình.',
-    userAdminLastAdminRole:
-      'Không thể bỏ quyền admin của admin cuối cùng đang hoạt động.',
-    userAdminDeleteSelf: 'Bạn không thể tự xoá tài khoản của chính mình.',
-    userAdminLastAdminDelete: 'Không thể xoá admin cuối cùng đang hoạt động.',
-    userAdminInvalidEmail: 'Email không hợp lệ.',
-    userAdminPasswordTooShort: 'Mật khẩu phải có ít nhất 8 ký tự.',
-    userAdminEmailTaken: 'Email này đã có tài khoản.',
-    userAdminOwnStatus: 'Bạn không thể tự khoá hoặc mở khoá chính mình.',
-    userAdminLastAdminDeactivate:
-      'Không thể khoá admin cuối cùng đang hoạt động.',
-    adminNoUsers: 'Không tìm thấy người dùng nào.',
-    adminCreateTitle: 'Tạo người dùng mới',
-    adminPasswordMinLength: 'Ít nhất 8 ký tự',
-    adminMemberRole: 'Thành viên (Member)',
-    adminEditorRole: 'Biên tập (Editor)',
-    adminAdminRole: 'Quản trị viên (Admin)',
-    adminApproved: 'Đã duyệt',
-    adminPending: 'Chờ duyệt',
-    adminClickToLock: 'Nhấn để khoá',
-    adminClickToApprove: 'Nhấn để duyệt',
-    adminSelfStatusDisabled: 'Không thể thay đổi trạng thái của chính bạn',
-    adminDeleteUser: 'Xoá người dùng',
-    adminYou: 'Bạn',
-    adminCancel: 'Hủy',
-    adminCreating: 'Đang tạo...',
-    adminCreateUser: 'Tạo người dùng',
-    invalidUserRole: 'Vai trò không hợp lệ.',
-    emailPasswordRequired: 'Email và mật khẩu là bắt buộc.',
     dataAccessDenied: 'Từ chối truy cập. Chỉ admin mới có quyền này.',
     invalidData: 'Dữ liệu không hợp lệ.',
     invalidDataStructure:
@@ -149,43 +94,6 @@ export const messages = {
     restoreUpgradeDatabase:
       'Database chưa được nâng cấp nên phục hồi chưa chạy trong một giao dịch (lỗi giữa chừng có thể làm mất dữ liệu). Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
     familyTreeDescription: 'Xem và tương tác với sơ đồ dòng họ',
-    approvalEmailSubject: 'Có tài khoản mới đang chờ duyệt: {email}',
-    approvalEmailTitle: 'Tài khoản mới chờ duyệt',
-    approvalEmailIntro:
-      'Có người dùng vừa xác nhận email và đang chờ được duyệt để truy cập dữ liệu gia phả:',
-    approvalEmailButton: 'Xem và duyệt tài khoản',
-    approvalEmailExpiry:
-      'Liên kết có hiệu lực trong {days} ngày. Bạn cũng có thể đăng nhập ứng dụng và duyệt trong mục Quản lý người dùng.',
-    approvalEmailText:
-      'Tài khoản {email} đang chờ duyệt. Duyệt tại: {url}\n\nBạn cũng có thể đăng nhập ứng dụng và duyệt trong mục Quản lý người dùng.',
-    approvalTitle: 'Duyệt tài khoản',
-    approvalInvalidTitle: 'Liên kết không hợp lệ',
-    approvalInvalidText:
-      'Liên kết duyệt tài khoản không tồn tại hoặc đã hết hạn.',
-    approvalProcessedTitle: 'Đã xử lý',
-    approvalProcessedText: 'Yêu cầu duyệt tài khoản này đã được sử dụng.',
-    approvalRevokedTitle: 'Yêu cầu đã bị thu hồi',
-    approvalRevokedText:
-      'Tài khoản này đã bị khoá trong mục Quản lý người dùng nên liên kết duyệt không còn dùng được. Muốn mở lại, hãy đăng nhập ứng dụng và mở khoá tài khoản ở đó.',
-    approvalPendingText:
-      'Tài khoản sau đang chờ được cấp quyền truy cập dữ liệu gia phả:',
-    approvalConfirm: 'Xác nhận duyệt',
-    approvalIgnore: 'Nếu không nhận ra tài khoản này, bạn có thể đóng trang.',
-    approvalConfigErrorTitle: 'Không thể xử lý',
-    approvalConfigErrorText:
-      'Hệ thống chưa được cấu hình để duyệt tài khoản qua email. Vui lòng đăng nhập ứng dụng để duyệt.',
-    approvalInvalidRequestTitle: 'Yêu cầu không hợp lệ',
-    approvalNotFoundTitle: 'Không tìm thấy tài khoản',
-    approvalNotFoundText: 'Tài khoản có thể đã bị xóa.',
-    approvalSuccessTitle: 'Duyệt thành công',
-    approvalSuccessText:
-      'Tài khoản {email} đã được cấp quyền truy cập. Người dùng có thể đăng nhập ứng dụng ngay bây giờ.',
-    approvalFailureTitle: 'Duyệt thất bại',
-    approvalFailureText:
-      'Đã xảy ra lỗi khi cập nhật trạng thái. Vui lòng thử lại hoặc duyệt trong ứng dụng.',
-    approvalUpgradeTitle: 'Cần nâng cấp database',
-    approvalUpgradeText:
-      'Database chưa có hàm duyệt mới nên liên kết này chưa duyệt được tài khoản. Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi bấm lại liên kết, hoặc đăng nhập ứng dụng và duyệt ở Quản lý người dùng.',
     kinshipDescription: 'Hệ thống gọi tên họ hàng chuẩn xác',
     kinshipPageTitle: 'Tra cứu danh xưng',
     kinshipPageDescription:
@@ -305,7 +213,7 @@ export const messages = {
     csvTooFewFields: 'dòng này có ít ô hơn dòng tiêu đề.',
     csvTooManyFields: 'dòng này có nhiều ô hơn dòng tiêu đề.',
     csvBrokenQuotes: 'dấu nháy kép (") không được đóng hoặc đặt sai chỗ.',
-    logoutFailed: 'Không đăng xuất được, hãy thử lại.',
+    logoutFailed: 'Không thể đăng xuất. Vui lòng thử lại.',
     usageGuide: 'Hướng dẫn sử dụng',
     kinshipReference: 'Bảng danh xưng',
     regionalTerms: 'Quy đổi danh xưng',
@@ -386,9 +294,6 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'Tổng quan dữ liệu và biểu đồ phân tích',
     galleryDescriptionShort: 'Lưu giữ và chia sẻ hình ảnh, kỷ niệm dòng họ',
-    manageUsersDescription: 'Phê duyệt tài khoản và phân quyền',
-    manageUsersLoadError:
-      'Không tải được danh sách người dùng. Nếu vừa cập nhật mã nguồn, hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi thử lại.',
     lineageDescription: 'Sắp xếp và xem cấu trúc hệ thống',
     backupDescriptionShort: 'Xuất/Nhập dữ liệu toàn hệ thống',
     upgradeDescriptionShort: 'Kiểm tra và đồng bộ source code, database',
@@ -421,14 +326,11 @@ export const messages = {
     lineageUpdateError: 'Lỗi khi cập nhật dữ liệu.',
     invalidProfile: 'Hồ sơ không hợp lệ.',
     memberDeleteAccessDenied:
-      'Từ chối truy cập. Chỉ Admin hoặc Editor mới có quyền xoá hồ sơ.',
-    relationshipCheckError: 'Lỗi kiểm tra mối quan hệ gia đình.',
-    memberHasRelationships:
-      'Không thể xoá. Vui lòng xoá hết các mối quan hệ gia đình của người này trước.',
+      'Từ chối truy cập. Chỉ quản trị viên mới có quyền xoá hồ sơ.',
     memberDeleteError: 'Đã xảy ra lỗi khi xoá hồ sơ.',
     invalidGenerationDelta: 'Giá trị thay đổi thế hệ không hợp lệ.',
     memberEditAccessDenied:
-      'Từ chối truy cập. Chỉ Admin hoặc Editor mới có quyền chỉnh sửa.',
+      'Từ chối truy cập. Chỉ quản trị viên mới có quyền chỉnh sửa.',
     relationshipsFetchError: 'Lỗi lấy danh sách quan hệ',
     generationsFetchError: 'Lỗi lấy thông tin thế hệ',
     descendantGenerationUpdateError:
@@ -479,59 +381,19 @@ export const messages = {
     kinship: 'Tra cứu danh xưng',
     statistics: 'Thống kê',
     admin: 'Quản trị viên',
-    manageUsers: 'Quản lý người dùng',
     lineageOrder: 'Thứ tự gia phả',
     backupRestore: 'Sao lưu & Phục hồi',
     upgrade: 'Nâng cấp hệ thống',
     logout: 'Đăng xuất',
     processing: 'Đang xử lý...',
-    pendingTitle: 'Tài khoản chờ duyệt',
-    pendingDescription:
-      'Tài khoản của bạn đã được đăng ký thành công. Tuy nhiên, hệ thống yêu cầu Quản trị viên kích hoạt tài khoản của bạn trước khi bạn có thể xem các thông tin gia đình.',
-    pendingNote:
-      'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
     landingDescription:
       'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
-    landingCta: 'Đăng nhập để xem thông tin',
+    landingCta: 'Xem thông tin gia phả',
     login: 'Đăng nhập',
-    signUp: 'Đăng ký',
-    loginDescription: 'Đăng nhập để truy cập gia phả.',
-    signUpDescription: 'Tạo tài khoản thành viên mới.',
-    demoNotice: 'Website Demo. Dữ liệu đều không có thật.',
+    loginDescription: 'Đăng nhập để thêm và chỉnh sửa thông tin gia đình.',
     password: 'Mật khẩu',
-    passwordPlaceholder: 'Nhập mật khẩu',
-    confirmPassword: 'Xác nhận mật khẩu',
-    confirmPasswordPlaceholder: 'Nhập lại mật khẩu',
-    loading: 'Đang xử lý...',
-    createAccount: 'Tạo tài khoản',
     or: 'Hoặc',
-    ssoDisabled: 'Đăng nhập bằng Google/Facebook hiện chưa được bật.',
-    ssoError:
-      'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
-    ssoGuide: 'Xem hướng dẫn cấu hình SSO',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook',
     sourceCodeLabel: 'Mã nguồn',
-    noAccount: 'Chưa có tài khoản? Đăng ký ngay',
-    hasAccount: 'Đã có tài khoản? Đăng nhập',
-    demoLoginNotice:
-      'Đây là trang demo, bạn không cần phải tạo tài khoản. Hãy sử dụng tài khoản demo để truy cập với toàn bộ quyền.',
-    demoOAuthNotice:
-      'Đây là trang demo, vui lòng sử dụng tài khoản demo để truy cập.',
-    signupSuccess:
-      'Đăng ký thành công! Vui lòng chờ admin kích hoạt tài khoản để xem nội dung.',
-    passwordMismatch: 'Mật khẩu xác nhận không khớp.',
-    authInvalidCredentials: 'Email hoặc mật khẩu không đúng.',
-    authEmailNotConfirmed:
-      'Email chưa được xác nhận. Vui lòng mở thư xác nhận trong hộp thư của bạn.',
-    authUserExists: 'Email này đã được đăng ký. Vui lòng đăng nhập.',
-    authWeakPassword:
-      'Mật khẩu quá yếu. Vui lòng chọn mật khẩu dài và khó đoán hơn.',
-    authRateLimited: 'Bạn thử quá nhiều lần. Vui lòng đợi một lát rồi thử lại.',
-    authEmailInvalid: 'Địa chỉ email không hợp lệ.',
-    unexpectedError: 'Đã xảy ra lỗi không mong muốn',
-    oauthNotConfigured:
-      'Đăng nhập với {provider} chưa được cấu hình trên hệ thống.',
     show: 'Hiển thị',
     display: 'HIỂN THỊ',
     minimal: 'Tối giản',
@@ -670,7 +532,6 @@ export const messages = {
     runSql: 'Dán toàn bộ mã vừa copy và bấm nút RUN một lần.',
     returnAndReload: 'Quay lại đây và tải lại trang (hoặc bấm đăng nhập lại).',
     sqlBundle: 'SQL bundle (schema + migrations)',
-    backToLogin: 'Quay lại đăng nhập',
     setupInstallHint:
       'Bấm nút bên dưới để tạo các bảng dữ liệu. Chỉ mất vài giây và chỉ cần làm một lần.',
     setupInstallButton: 'Cài database',
@@ -1379,12 +1240,21 @@ export const messages = {
     deleteRelationshipError: 'Không thể xóa: {error}',
     spouseOf: 'Vợ/chồng của {name}',
     daughterInLawOf: 'Con dâu (vợ của {name})',
-    sonInLawOf: 'Con rể (chồng của {name})'
+    sonInLawOf: 'Con rể (chồng của {name})',
+    guest: 'Khách',
+    loginTitle: 'Đăng nhập quản trị',
+    username: 'Tên đăng nhập',
+    loggingIn: 'Đang đăng nhập…',
+    loginInvalidCredentials: 'Tên đăng nhập hoặc mật khẩu không đúng.',
+    loginFailed: 'Không thể đăng nhập. Vui lòng thử lại.',
+    backToDashboard: 'Quay lại bảng điều khiển',
+    relationshipMemberList: 'Hoặc chọn trực tiếp từ danh sách thành viên',
+    relationshipSelectMember: '-- Chọn thành viên --',
+    relationshipMarriageExists:
+      'Hai thành viên này đã được liên kết vợ/chồng trước đó.'
   },
   en: {
     ...globalErrorMessages.en,
-    relationshipMemberList: 'Or choose directly from the member list',
-    relationshipSelectMember: '-- Select a member --',
     language: 'Language',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -1409,56 +1279,6 @@ export const messages = {
     viewOnTree: 'View on tree',
     memberDetails: 'Member details',
     adminSection: 'Administrator',
-    adminAddUser: 'Add user',
-    adminEmail: 'Email',
-    adminRole: 'Role',
-    adminStatus: 'Status',
-    adminCreatedAt: 'Created',
-    adminActions: 'Actions',
-    adminDemoNotice:
-      'This is a demo account for everyone to use. Please do not change its information.',
-    adminRoleUpdated: 'User role updated successfully.',
-    adminStatusUpdated: 'User approved successfully.',
-    adminStatusLocked: 'User locked successfully.',
-    adminUnknownRoleError: 'Unknown error while changing role',
-    adminUnknownStatusError: 'Unknown error while changing status',
-    adminConfirmDelete:
-      'Are you sure you want to permanently delete this user from the system?',
-    adminDeleted: 'User deleted successfully.',
-    adminUnknownDeleteError: 'Unknown error while deleting user',
-    adminDemoCreateNotice: 'This is a demo site; creating users is restricted.',
-    adminCreated: 'User created successfully! They can log in now.',
-    adminUnknownCreateError: 'Unknown error while creating user',
-    userAdminAccessDenied:
-      'Access denied. Only active admins can manage users.',
-    userAdminOwnRole: 'You cannot change your own role.',
-    userAdminLastAdminRole:
-      'You cannot remove the admin role from the last active admin.',
-    userAdminDeleteSelf: 'You cannot delete your own account.',
-    userAdminLastAdminDelete: 'You cannot delete the last active admin.',
-    userAdminInvalidEmail: 'Invalid email address.',
-    userAdminPasswordTooShort: 'The password must be at least 8 characters.',
-    userAdminEmailTaken: 'An account with this email already exists.',
-    userAdminOwnStatus: 'You cannot lock or unlock your own account.',
-    userAdminLastAdminDeactivate: 'You cannot lock the last active admin.',
-    adminNoUsers: 'No users found.',
-    adminCreateTitle: 'Create new user',
-    adminPasswordMinLength: 'At least 8 characters',
-    adminMemberRole: 'Member',
-    adminEditorRole: 'Editor',
-    adminAdminRole: 'Administrator',
-    adminApproved: 'Approved',
-    adminPending: 'Pending',
-    adminClickToLock: 'Click to lock',
-    adminClickToApprove: 'Click to approve',
-    adminSelfStatusDisabled: 'You cannot change your own status',
-    adminDeleteUser: 'Delete user',
-    adminYou: 'You',
-    adminCancel: 'Cancel',
-    adminCreating: 'Creating...',
-    adminCreateUser: 'Create user',
-    invalidUserRole: 'Invalid user role.',
-    emailPasswordRequired: 'Email and password are required.',
     dataAccessDenied: 'Access denied. Only admins can perform this action.',
     invalidData: 'Invalid data.',
     invalidDataStructure: 'Invalid data. Please check the JSON file again.',
@@ -1522,45 +1342,6 @@ export const messages = {
     restoreUpgradeDatabase:
       'The database is not upgraded, so the restore did not run in a single transaction (a failure halfway can lose data). Run the migrations on the System upgrade page (/dashboard/upgrade).',
     familyTreeDescription: 'View and interact with the family tree',
-    approvalEmailSubject: 'A new account is waiting for approval: {email}',
-    approvalEmailTitle: 'New account waiting for approval',
-    approvalEmailIntro:
-      'Someone just confirmed their email and is waiting to be approved before they can see the family data:',
-    approvalEmailButton: 'Review and approve the account',
-    approvalEmailExpiry:
-      'The link is valid for {days} days. You can also sign in to the app and approve the account under User management.',
-    approvalEmailText:
-      'The account {email} is waiting for approval. Approve it here: {url}\n\nYou can also sign in to the app and approve the account under User management.',
-    approvalTitle: 'Approve account',
-    approvalInvalidTitle: 'Invalid link',
-    approvalInvalidText:
-      'This account approval link does not exist or has expired.',
-    approvalProcessedTitle: 'Already processed',
-    approvalProcessedText:
-      'This account approval request has already been used.',
-    approvalRevokedTitle: 'Request revoked',
-    approvalRevokedText:
-      'This account was locked in Manage users, so the approval link no longer works. To restore access, sign in to the app and unlock the account there.',
-    approvalPendingText:
-      'The following account is waiting for access to family tree data:',
-    approvalConfirm: 'Confirm approval',
-    approvalIgnore:
-      'If you do not recognize this account, you can close this page.',
-    approvalConfigErrorTitle: 'Unable to process',
-    approvalConfigErrorText:
-      'The system is not configured to approve accounts by email. Please sign in to the app to approve it.',
-    approvalInvalidRequestTitle: 'Invalid request',
-    approvalNotFoundTitle: 'Account not found',
-    approvalNotFoundText: 'The account may have been deleted.',
-    approvalSuccessTitle: 'Approval successful',
-    approvalSuccessText:
-      'Account {email} has been granted access. The user can now sign in to the app.',
-    approvalFailureTitle: 'Approval failed',
-    approvalFailureText:
-      'An error occurred while updating the status. Please try again or approve it in the app.',
-    approvalUpgradeTitle: 'Database upgrade needed',
-    approvalUpgradeText:
-      'The database does not have the new approval function yet, so this link cannot approve the account. Run the migrations on the System upgrade page (/dashboard/upgrade) and open the link again, or sign in and approve the account in Manage users.',
     kinshipDescription: 'Accurate family relationship terminology',
     kinshipPageTitle: 'Kinship finder',
     kinshipPageDescription:
@@ -1681,7 +1462,7 @@ export const messages = {
     csvTooFewFields: 'this row has fewer cells than the header row.',
     csvTooManyFields: 'this row has more cells than the header row.',
     csvBrokenQuotes: 'a double quote (") is not closed or is misplaced.',
-    logoutFailed: 'Could not log out, please try again.',
+    logoutFailed: 'Unable to log out. Please try again.',
     usageGuide: 'How to use',
     kinshipReference: 'Kinship reference',
     regionalTerms: 'Regional terms',
@@ -1763,9 +1544,6 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'Overview data and analytical charts',
     galleryDescriptionShort: 'Preserve and share family photos and memories',
-    manageUsersDescription: 'Approve accounts and manage permissions',
-    manageUsersLoadError:
-      "Couldn't load the user list. If you just updated the code, run the migrations on the System upgrade page (/dashboard/upgrade), then try again.",
     lineageDescription: 'Arrange and view the system structure',
     backupDescriptionShort: 'Export/import all system data',
     upgradeDescriptionShort: 'Check and synchronize source code and database',
@@ -1799,14 +1577,10 @@ export const messages = {
     lineageUpdateError: 'Could not update the data.',
     invalidProfile: 'Invalid profile.',
     memberDeleteAccessDenied:
-      'Access denied. Only Admins or Editors can delete profiles.',
-    relationshipCheckError: 'Could not check family relationships.',
-    memberHasRelationships:
-      'Cannot delete this profile. Remove all family relationships first.',
+      'Access denied. Only the admin can delete profiles.',
     memberDeleteError: 'An error occurred while deleting the profile.',
     invalidGenerationDelta: 'The generation change value is invalid.',
-    memberEditAccessDenied:
-      'Access denied. Only Admins or Editors can edit profiles.',
+    memberEditAccessDenied: 'Access denied. Only the admin can edit profiles.',
     relationshipsFetchError: 'Could not load relationships.',
     generationsFetchError: 'Could not load generations.',
     descendantGenerationUpdateError:
@@ -1857,58 +1631,19 @@ export const messages = {
     kinship: 'Kinship finder',
     statistics: 'Statistics',
     admin: 'Administrator',
-    manageUsers: 'Manage users',
     lineageOrder: 'Lineage order',
     backupRestore: 'Backup & restore',
     upgrade: 'System upgrade',
     logout: 'Log out',
     processing: 'Processing...',
-    pendingTitle: 'Account pending approval',
-    pendingDescription:
-      'Your account was registered successfully. However, an administrator must activate it before you can view family information.',
-    pendingNote:
-      'Please contact your family administrator to receive access as soon as possible.',
     landingDescription:
       'Preserve and pass down your family values, roots, and traditions to future generations.',
-    landingCta: 'Log in to view information',
+    landingCta: 'View family tree',
     login: 'Log in',
-    signUp: 'Sign up',
-    loginDescription: 'Log in to access the family tree.',
-    signUpDescription: 'Create a new member account.',
-    demoNotice: 'Demo website. All data is fictional.',
+    loginDescription: 'Log in to add and edit family information.',
     password: 'Password',
-    passwordPlaceholder: 'Enter your password',
-    confirmPassword: 'Confirm password',
-    confirmPasswordPlaceholder: 'Enter your password again',
-    loading: 'Processing...',
-    createAccount: 'Create account',
     or: 'Or',
-    ssoDisabled: 'Google/Facebook sign-in is not currently enabled.',
-    ssoError:
-      'SSO is not fully configured. Please contact an administrator or view the setup guide.',
-    ssoGuide: 'View the SSO setup guide',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/en/accounts.md#sign-in-with-google-and-facebook',
     sourceCodeLabel: 'Source code',
-    noAccount: "Don't have an account? Sign up now",
-    hasAccount: 'Already have an account? Log in',
-    demoLoginNotice:
-      'This is a demo website. You do not need to create an account; use the demo account for full access.',
-    demoOAuthNotice:
-      'This is a demo website. Please use the demo account to continue.',
-    signupSuccess:
-      'Registration successful! Please wait for an administrator to activate your account.',
-    passwordMismatch: 'The confirmation password does not match.',
-    authInvalidCredentials: 'The email or password is incorrect.',
-    authEmailNotConfirmed:
-      'Your email is not confirmed yet. Please open the confirmation email in your inbox.',
-    authUserExists: 'This email is already registered. Please sign in.',
-    authWeakPassword:
-      'The password is too weak. Please choose a longer, harder to guess one.',
-    authRateLimited: 'Too many attempts. Please wait a moment and try again.',
-    authEmailInvalid: 'The email address is invalid.',
-    unexpectedError: 'An unexpected error occurred',
-    oauthNotConfigured: '{provider} sign-in is not configured on this system.',
     show: 'Show',
     display: 'DISPLAY',
     minimal: 'Minimal',
@@ -2048,7 +1783,6 @@ export const messages = {
     runSql: 'Paste the full code and click RUN once.',
     returnAndReload: 'Return here and reload the page (or log in again).',
     sqlBundle: 'SQL bundle (schema + migrations)',
-    backToLogin: 'Back to log in',
     setupInstallHint:
       'Press the button below to create the data tables. It takes a few seconds and is needed only once.',
     setupInstallButton: 'Install the database',
@@ -2765,7 +2499,17 @@ export const messages = {
     deleteRelationshipError: 'Could not delete: {error}',
     spouseOf: 'Spouse of {name}',
     daughterInLawOf: 'Daughter-in-law (wife of {name})',
-    sonInLawOf: 'Son-in-law (husband of {name})'
+    sonInLawOf: 'Son-in-law (husband of {name})',
+    guest: 'Guest',
+    loginTitle: 'Admin login',
+    username: 'Username',
+    loggingIn: 'Logging in…',
+    loginInvalidCredentials: 'Incorrect username or password.',
+    loginFailed: 'Unable to log in. Please try again.',
+    backToDashboard: 'Back to dashboard',
+    relationshipMemberList: 'Or choose directly from the member list',
+    relationshipSelectMember: '-- Select a member --',
+    relationshipMarriageExists: 'These members are already linked as spouses.'
   }
 } as const
 

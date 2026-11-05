@@ -20,13 +20,7 @@ describe('messages', () => {
       'treeCanvasLabel',
       'treeKeyboardHint',
       'bubbleTreeLabel',
-      'bubbleNodeBorn',
-      'approvalEmailSubject',
-      'approvalEmailTitle',
-      'approvalEmailIntro',
-      'approvalEmailButton',
-      'approvalEmailExpiry',
-      'approvalEmailText'
+      'bubbleNodeBorn'
     ] as const
     for (const key of keys) {
       expect(messages.en[key]).not.toMatch(
