@@ -12,6 +12,8 @@ export type { Locale, TranslationValues }
 export const messages = {
   vi: {
     ...globalErrorMessages.vi,
+    relationshipMemberList: 'Hoặc chọn trực tiếp từ danh sách thành viên',
+    relationshipSelectMember: '-- Chọn thành viên --',
     language: 'Ngôn ngữ',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -384,7 +386,6 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'Tổng quan dữ liệu và biểu đồ phân tích',
     galleryDescriptionShort: 'Lưu giữ và chia sẻ hình ảnh, kỷ niệm dòng họ',
-    aboutDescriptionShort: 'Thông tin về ứng dụng và đội ngũ phát triển',
     manageUsersDescription: 'Phê duyệt tài khoản và phân quyền',
     manageUsersLoadError:
       'Không tải được danh sách người dùng. Nếu vừa cập nhật mã nguồn, hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi thử lại.',
@@ -482,31 +483,16 @@ export const messages = {
     lineageOrder: 'Thứ tự gia phả',
     backupRestore: 'Sao lưu & Phục hồi',
     upgrade: 'Nâng cấp hệ thống',
-    about: 'Giới thiệu',
     logout: 'Đăng xuất',
     processing: 'Đang xử lý...',
-    back: 'Quay lại',
-    footerBy: 'bởi',
-    footerDisclaimer:
-      'Nội dung có thể thiếu sót. Vui lòng đóng góp để gia phả chính xác hơn.',
     pendingTitle: 'Tài khoản chờ duyệt',
     pendingDescription:
       'Tài khoản của bạn đã được đăng ký thành công. Tuy nhiên, hệ thống yêu cầu Quản trị viên kích hoạt tài khoản của bạn trước khi bạn có thể xem các thông tin gia đình.',
     pendingNote:
       'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
-    landingBadge: 'Nền tảng gia phả hiện đại & bảo mật',
     landingDescription:
       'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
     landingCta: 'Đăng nhập để xem thông tin',
-    featureMembers: 'Quản lý thành viên',
-    featureMembersDescription:
-      'Cập nhật thông tin chi tiết, tiểu sử và hình ảnh của từng thành viên trong dòng họ một cách nhanh chóng và bảo mật.',
-    featureTree: 'Sơ đồ sáng tạo',
-    featureTreeDescription:
-      'Xem trực quan sơ đồ phả hệ, thế hệ và mối quan hệ gia đình với giao diện cây hiện đại, dễ thao tác.',
-    featureSecurity: 'Bảo mật tối đa',
-    featureSecurityDescription:
-      'Dữ liệu riêng tư như số điện thoại, quê quán được phân quyền chặt chẽ, bảo vệ an toàn trên hệ thống đám mây.',
     login: 'Đăng nhập',
     signUp: 'Đăng ký',
     loginDescription: 'Đăng nhập để truy cập gia phả.',
@@ -546,27 +532,6 @@ export const messages = {
     unexpectedError: 'Đã xảy ra lỗi không mong muốn',
     oauthNotConfigured:
       'Đăng nhập với {provider} chưa được cấu hình trên hệ thống.',
-    aboutTitle: 'Giới thiệu dự án',
-    aboutDescription:
-      '{siteName} là một giải pháp mã nguồn mở được thiết kế giúp các dòng họ, gia đình tự xây dựng và quản lý cây phả hệ của riêng mình. Dự án giúp bảo tồn và truyền đạt lại thông tin cội nguồn một cách trực quan, hiện đại, và đặc biệt là an toàn.',
-    privacyTitle: 'Tuyên bố từ chối trách nhiệm & Quyền riêng tư',
-    sourceOnly:
-      'Dự án này chỉ cung cấp mã nguồn (source code). Không có bất kỳ dữ liệu cá nhân nào được thu thập hay lưu trữ bởi tác giả.',
-    selfHostedTitle: 'Tự lưu trữ hoàn toàn (Self-hosted):',
-    selfHostedText:
-      'Khi bạn triển khai ứng dụng, toàn bộ dữ liệu gia phả được lưu trữ trong tài khoản Supabase của chính bạn. Tác giả dự án không có quyền truy cập vào database đó.',
-    noDataTitle: 'Không thu thập dữ liệu:',
-    noDataText:
-      'Không có analytics, tracking, telemetry hay bất kỳ hình thức thu thập thông tin người dùng nào được tích hợp trong mã nguồn.',
-    dataControlTitle: 'Bạn kiểm soát dữ liệu của bạn:',
-    dataControlText:
-      'Mọi dữ liệu gia đình và thông tin thành viên nằm hoàn toàn trong cơ sở dữ liệu Supabase mà bạn tạo và quản lý. Bạn có thể xóa, xuất hoặc di chuyển dữ liệu bất cứ lúc nào.',
-    demoTitle: 'Demo công khai:',
-    demoText:
-      'Trang demo sử dụng dữ liệu mẫu hư cấu, không chứa thông tin của người thật. Không nên nhập thông tin cá nhân thật vào trang demo.',
-    contactTitle: 'Liên hệ & Góp ý',
-    contactText:
-      'Nếu bạn có thắc mắc, đề xuất tính năng hoặc muốn báo lỗi khi sử dụng phần mềm, vui lòng gửi email về địa chỉ:',
     show: 'Hiển thị',
     display: 'HIỂN THỊ',
     minimal: 'Tối giản',
@@ -589,8 +554,6 @@ export const messages = {
     exportError: 'Đã xảy ra lỗi khi xuất file. Vui lòng thử lại.',
     exportTooLarge:
       'Cây quá lớn để xuất trên thiết bị này. Hãy chọn gốc nhỏ hơn (xuất từng nhánh) hoặc xuất trên máy tính.',
-    hidePhoto: 'Ẩn ảnh',
-    showPhoto: 'Hiện ảnh',
     searchMembers: 'Tìm kiếm thành viên...',
     all: 'Tất cả',
     male: 'Nam',
@@ -1420,6 +1383,8 @@ export const messages = {
   },
   en: {
     ...globalErrorMessages.en,
+    relationshipMemberList: 'Or choose directly from the member list',
+    relationshipSelectMember: '-- Select a member --',
     language: 'Language',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -1798,7 +1763,6 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'Overview data and analytical charts',
     galleryDescriptionShort: 'Preserve and share family photos and memories',
-    aboutDescriptionShort: 'Information about the app and development team',
     manageUsersDescription: 'Approve accounts and manage permissions',
     manageUsersLoadError:
       "Couldn't load the user list. If you just updated the code, run the migrations on the System upgrade page (/dashboard/upgrade), then try again.",
@@ -1897,31 +1861,16 @@ export const messages = {
     lineageOrder: 'Lineage order',
     backupRestore: 'Backup & restore',
     upgrade: 'System upgrade',
-    about: 'About',
     logout: 'Log out',
     processing: 'Processing...',
-    back: 'Back',
-    footerBy: 'by',
-    footerDisclaimer:
-      'Content may contain omissions. Please contribute to make the family tree more accurate.',
     pendingTitle: 'Account pending approval',
     pendingDescription:
       'Your account was registered successfully. However, an administrator must activate it before you can view family information.',
     pendingNote:
       'Please contact your family administrator to receive access as soon as possible.',
-    landingBadge: 'A modern and secure family tree platform',
     landingDescription:
       'Preserve and pass down your family values, roots, and traditions to future generations.',
     landingCta: 'Log in to view information',
-    featureMembers: 'Manage members',
-    featureMembersDescription:
-      'Quickly and securely update detailed information, biographies, and photos for every family member.',
-    featureTree: 'Creative visual maps',
-    featureTreeDescription:
-      'Explore family lines, generations, and relationships through a modern, easy-to-use tree interface.',
-    featureSecurity: 'Maximum security',
-    featureSecurityDescription:
-      'Private data such as phone numbers and hometowns is strictly permissioned and safely protected in the cloud.',
     login: 'Log in',
     signUp: 'Sign up',
     loginDescription: 'Log in to access the family tree.',
@@ -1960,27 +1909,6 @@ export const messages = {
     authEmailInvalid: 'The email address is invalid.',
     unexpectedError: 'An unexpected error occurred',
     oauthNotConfigured: '{provider} sign-in is not configured on this system.',
-    aboutTitle: 'About the project',
-    aboutDescription:
-      '{siteName} is an open-source solution that helps families build and manage their own family tree. It preserves and presents family history in a visual, modern, and secure way.',
-    privacyTitle: 'Disclaimer & privacy',
-    sourceOnly:
-      'This project provides source code only. The author does not collect or store any personal data.',
-    selfHostedTitle: 'Fully self-hosted:',
-    selfHostedText:
-      'When you deploy the application, all family tree data is stored in your own Supabase account. The project author has no access to that database.',
-    noDataTitle: 'No data collection:',
-    noDataText:
-      'The source code includes no analytics, tracking, telemetry, or other form of user data collection.',
-    dataControlTitle: 'You control your data:',
-    dataControlText:
-      'All family data and member information stays in the Supabase database you create and manage. You can delete, export, or move it at any time.',
-    demoTitle: 'Public demo:',
-    demoText:
-      'The demo uses fictional sample data and contains no real-person information. Do not enter real personal information on the demo site.',
-    contactTitle: 'Contact & feedback',
-    contactText:
-      'For questions, feature suggestions, or bug reports, please email:',
     show: 'Show',
     display: 'DISPLAY',
     minimal: 'Minimal',
@@ -2003,8 +1931,6 @@ export const messages = {
     exportError: 'An error occurred while exporting. Please try again.',
     exportTooLarge:
       'The tree is too large to export on this device. Pick a smaller root (export one branch at a time) or export on a computer.',
-    hidePhoto: 'Hide photo',
-    showPhoto: 'Show photo',
     searchMembers: 'Search members...',
     all: 'All',
     male: 'Male',
