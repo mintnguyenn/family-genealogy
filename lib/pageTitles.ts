@@ -1,12 +1,7 @@
 import type { TranslationKey } from '@/lib/i18n/messages'
 
-/**
- * The browser title of each page both builds have, and of the app's own pages, by route. The web renders it on the
- * server (`pageMetadata`), the app sets it in the browser (`lib/app/AppTitle.tsx`); a page
- * missing here fails `lib/pageTitles.test.ts`.
- */
+/** The translated browser title for each dashboard route. */
 export const PAGE_TITLES = {
-  '/about': 'aboutTitle',
   '/dashboard': 'dashboard',
   '/dashboard/data': 'backupTitle',
   '/dashboard/events': 'eventsTitle',
@@ -19,11 +14,7 @@ export const PAGE_TITLES = {
   '/dashboard/members/detail': 'familyTree',
   '/dashboard/members/edit': 'editMember',
   '/dashboard/members/new': 'newMember',
-  '/dashboard/stats': 'statsPageTitle',
-  '/dashboard/users': 'manageUsers',
-  // The app only.
-  '/connect': 'connectTitle',
-  '/trees': 'myTreesTitle'
+  '/dashboard/stats': 'statsPageTitle'
 } as const satisfies Record<string, TranslationKey>
 
 export type TitledPage = keyof typeof PAGE_TITLES

@@ -22,7 +22,7 @@ const backButton = buttonProps({ variant: 'quiet', iconOnly: true })
 
 /** A member's page, for the id in the address (`?id=`). */
 export default function MemberDetailView() {
-  const id = useSearchParams().get('id') ?? ''
+  const id = useSearchParams()?.get('id') ?? ''
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
   // A new member, a new page: nothing of the one shown before is kept.

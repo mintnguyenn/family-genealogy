@@ -14,7 +14,6 @@ import {
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
-import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import MemberDeathFields from '@/components/member/MemberDeathFields'
 import MemberFamilyFields from '@/components/member/MemberFamilyFields'
 import MemberFormFooter from '@/components/member/MemberFormFooter'
@@ -387,18 +386,16 @@ export default function MemberForm({
         heading={groupHeading}
         hint={t('avatar')}
         defaultOpen={openAtStart.photo}>
-        <MemberAvatarUrl avatar={initialData?.avatar_url}>
-          <MemberAvatarField
-            avatarPreview={avatarPreview}
-            gender={gender}
-            fullName={fullName}
-            processingAvatar={processingAvatar}
-            onProcessingChange={setProcessingAvatar}
-            onFileSelected={handleAvatarSelected}
-            onRemove={handleAvatarRemove}
-            onError={setError}
-          />
-        </MemberAvatarUrl>
+        <MemberAvatarField
+          avatarPreview={avatarPreview}
+          gender={gender}
+          fullName={fullName}
+          processingAvatar={processingAvatar}
+          onProcessingChange={setProcessingAvatar}
+          onFileSelected={handleAvatarSelected}
+          onRemove={handleAvatarRemove}
+          onError={setError}
+        />
       </MemberFormGroup>
 
       <MemberFormGroup

@@ -8,8 +8,8 @@ import KinshipView from '@/components/kinship/KinshipView'
 import LineageBookLoader from '@/components/lineage/LineageBookLoader'
 import FamilyStatsView from '@/components/stats/FamilyStatsView'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
+import { LOCAL_USER_ID } from '@/core'
 import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
-import { WEB_FEATURES } from '@/lib/data/appFeatures'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
@@ -34,8 +34,12 @@ const page = (view: ReactNode) => (
         siteName: 'Họ Vạn',
         shortName: 'Vạn',
         locale: 'vi',
-        ...WEB_FEATURES,
-        session: { userId: 'u1', isAdmin: true, isEditor: true }
+        session: {
+          userId: LOCAL_USER_ID,
+          isAdmin: true,
+          isEditor: true,
+          isGuest: false
+        }
       }}>
       {view}
     </AppConfigProvider>

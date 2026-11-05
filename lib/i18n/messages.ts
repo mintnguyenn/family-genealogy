@@ -1,5 +1,3 @@
-import { appMessages } from './appMessages'
-import { connectMessages } from './connectMessages'
 import { globalErrorMessages } from './globalErrorMessages'
 import {
   interpolate,
@@ -14,12 +12,9 @@ export type { Locale, TranslationValues }
 export const messages = {
   vi: {
     ...globalErrorMessages.vi,
-    ...appMessages.vi,
-    ...connectMessages.vi,
     language: 'Ngôn ngữ',
     vietnamese: 'Tiếng Việt',
     english: 'English',
-    account: 'Tài khoản',
     menu: 'Trình đơn',
     navMain: 'Điều hướng chính',
     navHome: 'Trang chủ',
@@ -35,7 +30,6 @@ export const messages = {
     moreEvents_one: '+ {count} sự kiện khác đang chờ...',
     noUpcomingEvents: 'Không có sự kiện nào trong 30 ngày tới',
     viewYearEvents: 'Xem sự kiện trong năm',
-    commonFeatures: 'Chức năng chung',
     accessDenied: 'Truy cập bị từ chối',
     noAddMemberPermission: 'Bạn không có quyền thêm thành viên.',
     noEditMemberPermission: 'Bạn không có quyền chỉnh sửa thành viên.',
@@ -45,93 +39,6 @@ export const messages = {
     viewOnTree: 'Xem trên cây',
     memberDetails: 'Chi tiết thành viên',
     adminSection: 'Quản trị viên',
-    adminAddUser: 'Thêm người dùng',
-    adminEmail: 'Email',
-    usernameOrEmail: 'Tên đăng nhập hoặc email',
-    adminUsernameHint:
-      'Người không có email: đặt một tên đăng nhập không dấu, ví dụ bactu.',
-    usernameInvalid:
-      'Tên đăng nhập gồm 3–30 ký tự: chữ không dấu (a–z), số, dấu chấm, gạch ngang hoặc gạch dưới.',
-    usernameInvalidTry:
-      'Tên đăng nhập không có dấu và khoảng trắng. Hãy thử: {suggestion}',
-    usernameTaken: 'Tên đăng nhập này đã có người dùng.',
-    accountEmailInvalid:
-      'Email chưa đúng (ví dụ đúng: lan@gmail.com). Nếu muốn đặt tên đăng nhập thì bỏ dấu @.',
-    guestTitle: 'Tài khoản khách',
-    guestIntro:
-      'Một tài khoản dùng chung cho người thân chỉ cần xem, không phải tạo tài khoản cho từng người. Khách xem được tên, ngày tháng, ảnh và sự kiện như một thành viên; không thêm, sửa hay xoá được gì, và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.',
-    guestShareNote:
-      'Bạn tự gửi tên đăng nhập và mật khẩu cho người thân. Ai có mật khẩu cũng xem được gia phả, nên đừng đăng ở nơi công khai; trang đăng nhập không bao giờ hiện chúng.',
-    guestStateOn: 'Đang bật. Tên đăng nhập: {name}',
-    guestStateOff: 'Đang tắt.',
-    guestPasswordLabel: 'Mật khẩu cho khách',
-    guestNewPasswordLabel: 'Mật khẩu mới cho khách',
-    guestPasswordHint:
-      'Ít nhất 8 ký tự. Hãy ghi lại: sau này không xem lại được, chỉ đặt được mật khẩu mới.',
-    guestTurnOn: 'Bật tài khoản khách',
-    guestTurnOff: 'Tắt tài khoản khách',
-    guestChangePassword: 'Đổi mật khẩu',
-    guestTurnedOn:
-      'Đã bật tài khoản khách. Tên đăng nhập: {name}, mật khẩu là mật khẩu bạn vừa nhập.',
-    guestTurnedOff:
-      'Đã tắt tài khoản khách. Người đang xem bằng tài khoản này không xem được nữa.',
-    guestPasswordChanged:
-      'Đã đổi mật khẩu của khách. Hãy gửi mật khẩu mới cho người thân.',
-    guestUsernameTaken:
-      'Đã có một tài khoản tên "khach". Hãy xoá tài khoản đó trước khi bật tài khoản khách.',
-    guestUnknownError: 'Chưa đổi được tài khoản khách. Hãy thử lại.',
-    guestLoadError: 'Chưa đọc được trạng thái tài khoản khách.',
-    adminRole: 'Vai trò',
-    adminStatus: 'Trạng thái',
-    adminCreatedAt: 'Ngày tạo',
-    adminActions: 'Thao tác',
-    adminDemoNotice:
-      'Đây là tài khoản demo cho mọi người sử dụng, vui lòng không thay đổi thông tin này.',
-    adminRoleUpdated: 'Đã cập nhật vai trò người dùng thành công.',
-    adminStatusUpdated: 'Đã cập nhật trạng thái người dùng thành công.',
-    adminStatusLocked: 'Đã khoá người dùng thành công.',
-    adminUnknownRoleError: 'Lỗi không xác định khi đổi quyền',
-    adminUnknownStatusError: 'Lỗi không xác định khi đổi trạng thái',
-    adminConfirmDelete:
-      'Bạn có chắc chắn muốn xóa user này khỏi hệ thống vĩnh viễn không?',
-    adminDeleted: 'Đã xóa người dùng thành công.',
-    adminUnknownDeleteError: 'Lỗi không xác định khi xoá user',
-    adminDemoCreateNotice:
-      'Đây là trang demo, chức năng tạo người dùng bị hạn chế.',
-    adminCreated:
-      'Tạo người dùng thành công! Họ có thể đăng nhập ngay bây giờ.',
-    adminUnknownCreateError: 'Lỗi không xác định khi tạo user',
-    userAdminAccessDenied:
-      'Từ chối truy cập. Chỉ admin đang hoạt động mới quản lý được người dùng.',
-    userAdminOwnRole: 'Bạn không thể tự đổi vai trò của chính mình.',
-    userAdminLastAdminRole:
-      'Không thể bỏ quyền admin của admin cuối cùng đang hoạt động.',
-    userAdminDeleteSelf: 'Bạn không thể tự xoá tài khoản của chính mình.',
-    userAdminLastAdminDelete: 'Không thể xoá admin cuối cùng đang hoạt động.',
-    userAdminInvalidEmail: 'Email không hợp lệ.',
-    userAdminPasswordTooShort: 'Mật khẩu phải có ít nhất 8 ký tự.',
-    userAdminEmailTaken: 'Email này đã có tài khoản.',
-    userAdminOwnStatus: 'Bạn không thể tự khoá hoặc mở khoá chính mình.',
-    userAdminLastAdminDeactivate:
-      'Không thể khoá admin cuối cùng đang hoạt động.',
-    adminNoUsers: 'Không tìm thấy người dùng nào.',
-    adminCreateTitle: 'Tạo người dùng mới',
-    adminPasswordMinLength: 'Ít nhất 8 ký tự',
-    adminMemberRole: 'Thành viên (Member)',
-    adminEditorRole: 'Biên tập (Editor)',
-    adminAdminRole: 'Quản trị viên (Admin)',
-    adminApproved: 'Đã duyệt',
-    adminPending: 'Chờ duyệt',
-    adminClickToLock: 'Nhấn để khoá',
-    adminClickToApprove: 'Nhấn để duyệt',
-    adminSelfStatusDisabled: 'Không thể thay đổi trạng thái của chính bạn',
-    adminDeleteUser: 'Xoá người dùng',
-    adminYou: 'Bạn',
-    adminCancel: 'Hủy',
-    adminCreating: 'Đang tạo...',
-    adminCreateUser: 'Tạo người dùng',
-    invalidUserRole: 'Vai trò không hợp lệ.',
-    emailPasswordRequired: 'Cần có tên đăng nhập (hoặc email) và mật khẩu.',
     dataAccessDenied: 'Từ chối truy cập. Chỉ admin mới có quyền này.',
     invalidData: 'Dữ liệu không hợp lệ.',
     invalidDataStructure:
@@ -190,47 +97,9 @@ export const messages = {
     importEventsError: 'Lỗi khi import custom_events (chunk {chunk}): {error}',
     restoreTransactionError:
       'Phục hồi thất bại, dữ liệu hiện tại vẫn được giữ nguyên: {error}',
-    restoreUpgradeDatabase:
-      'Database chưa được nâng cấp nên phục hồi chưa chạy trong một giao dịch (lỗi giữa chừng có thể làm mất dữ liệu). Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
+    restoreUpgradeDatabase: 'Không thể phục hồi dữ liệu từ bản sao lưu này.',
     familyTreeDescription:
       'Xem cả dòng họ trên một sơ đồ, tìm người thân và mở trang từng người',
-    approvalEmailSubject: 'Có tài khoản mới đang chờ duyệt: {email}',
-    approvalEmailTitle: 'Tài khoản mới chờ duyệt',
-    approvalEmailIntro:
-      'Có người dùng vừa xác nhận email và đang chờ được duyệt để truy cập dữ liệu gia phả:',
-    approvalEmailButton: 'Xem và duyệt tài khoản',
-    approvalEmailExpiry:
-      'Liên kết có hiệu lực trong {days} ngày. Bạn cũng có thể đăng nhập ứng dụng và duyệt trong mục Quản lý người dùng.',
-    approvalEmailText:
-      'Tài khoản {email} đang chờ duyệt. Duyệt tại: {url}\n\nBạn cũng có thể đăng nhập ứng dụng và duyệt trong mục Quản lý người dùng.',
-    approvalTitle: 'Duyệt tài khoản',
-    approvalInvalidTitle: 'Liên kết không hợp lệ',
-    approvalInvalidText:
-      'Liên kết duyệt tài khoản không tồn tại hoặc đã hết hạn.',
-    approvalProcessedTitle: 'Đã xử lý',
-    approvalProcessedText: 'Yêu cầu duyệt tài khoản này đã được sử dụng.',
-    approvalRevokedTitle: 'Yêu cầu đã bị thu hồi',
-    approvalRevokedText:
-      'Tài khoản này đã bị khoá trong mục Quản lý người dùng nên liên kết duyệt không còn dùng được. Muốn mở lại, hãy đăng nhập ứng dụng và mở khoá tài khoản ở đó.',
-    approvalPendingText:
-      'Tài khoản sau đang chờ được cấp quyền truy cập dữ liệu gia phả:',
-    approvalConfirm: 'Xác nhận duyệt',
-    approvalIgnore: 'Nếu không nhận ra tài khoản này, bạn có thể đóng trang.',
-    approvalConfigErrorTitle: 'Không thể xử lý',
-    approvalConfigErrorText:
-      'Hệ thống chưa được cấu hình để duyệt tài khoản qua email. Vui lòng đăng nhập ứng dụng để duyệt.',
-    approvalInvalidRequestTitle: 'Yêu cầu không hợp lệ',
-    approvalNotFoundTitle: 'Không tìm thấy tài khoản',
-    approvalNotFoundText: 'Tài khoản có thể đã bị xóa.',
-    approvalSuccessTitle: 'Duyệt thành công',
-    approvalSuccessText:
-      'Tài khoản {email} đã được cấp quyền truy cập. Người dùng có thể đăng nhập ứng dụng ngay bây giờ.',
-    approvalFailureTitle: 'Duyệt thất bại',
-    approvalFailureText:
-      'Đã xảy ra lỗi khi cập nhật trạng thái. Vui lòng thử lại hoặc duyệt trong ứng dụng.',
-    approvalUpgradeTitle: 'Cần nâng cấp database',
-    approvalUpgradeText:
-      'Database chưa có hàm duyệt mới nên liên kết này chưa duyệt được tài khoản. Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi bấm lại liên kết, hoặc đăng nhập ứng dụng và duyệt ở Quản lý người dùng.',
     kinshipDescription: 'Biết ai gọi ai là gì',
     kinshipPageTitle: 'Tra cứu danh xưng',
     kinshipPageDescription:
@@ -245,12 +114,11 @@ export const messages = {
     familyIntroPlaceholder:
       'Ví dụ: thuỷ tổ, quê gốc, các chi, truyền thống của dòng họ...',
     familyIntroHint:
-      'Mọi thành viên đã được duyệt đều đọc được. Nội dung cũng nằm ở đầu Phả ký khi xem và in.',
+      'Khách cũng có thể đọc nội dung này. Nội dung cũng nằm ở đầu Phả ký khi xem và in.',
     familyIntroWrite: 'Viết giới thiệu',
     familyIntroEmpty: 'Chưa có lời giới thiệu về dòng họ.',
     familyIntroTooLong: 'Nội dung giới thiệu dài quá {max} ký tự.',
-    familySettingsUpgrade:
-      'Tính năng này cần cập nhật database. Mở Dashboard → Nâng cấp hệ thống để chạy migration.',
+    familySettingsUpgrade: 'Không thể đọc thiết lập gia đình.',
     familySettingsLoadFailed:
       'Không tải được cài đặt của dòng họ. Vui lòng tải lại trang.',
     familySettingsSaveFailed: 'Không lưu được. Vui lòng thử lại.',
@@ -506,13 +374,8 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'Số người, tuổi thọ, các đời',
     galleryDescriptionShort: 'Ảnh và kỷ niệm của dòng họ',
-    aboutDescriptionShort: 'Thông tin về ứng dụng và đội ngũ phát triển',
-    manageUsersDescription: 'Phê duyệt tài khoản và phân quyền',
-    manageUsersLoadError:
-      'Không tải được danh sách người dùng. Nếu vừa cập nhật mã nguồn, hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi thử lại.',
     lineageDescription: 'Sắp xếp thứ tự các đời và anh em',
     backupDescriptionShort: 'Tải về, khôi phục và kiểm tra dữ liệu',
-    upgradeDescriptionShort: 'Xem có bản mới và cập nhật cơ sở dữ liệu',
     statsPageTitle: 'Thống kê gia phả',
     statsPageDescription: 'Tổng quan số liệu về các thành viên trong dòng họ',
     totalMembers: 'Tổng thành viên',
@@ -561,8 +424,7 @@ export const messages = {
     descendantGenerationUpdateError:
       'Có lỗi xảy ra khi cập nhật một số thế hệ sau.',
     generationTransactionError: 'không có thay đổi nào được lưu ({error})',
-    generationUpgradeDatabase:
-      'Trang web chưa được nâng cấp nên đời được lưu từng người một; nếu có lỗi giữa chừng, có thể chỉ một phần được lưu. Hãy nâng cấp ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
+    generationUpgradeDatabase: 'Không thể lưu cùng lúc các thay đổi về đời.',
     lineageTransactionError: 'Chưa lưu thay đổi nào: {error}',
     lineagePartialUpdateError:
       'Không cập nhật được {failed}/{total} thành viên ({error}); các thành viên còn lại đã được lưu.',
@@ -611,124 +473,30 @@ export const messages = {
     kinship: 'Tra cứu danh xưng',
     statistics: 'Thống kê',
     admin: 'Quản trị viên',
-    manageUsers: 'Quản lý người dùng',
     lineageOrder: 'Thứ tự gia phả',
     backupRestore: 'Sao lưu & Phục hồi',
-    upgrade: 'Nâng cấp hệ thống',
-    about: 'Giới thiệu',
     logout: 'Đăng xuất',
     processing: 'Đang xử lý...',
-    back: 'Quay lại',
     themeToDark: 'Chuyển sang giao diện tối',
     themeToLight: 'Chuyển sang giao diện sáng',
     textSize: 'Cỡ chữ',
     textSizeNormal: 'Cỡ chữ vừa',
     textSizeLarge: 'Cỡ chữ lớn',
     textSizeXLarge: 'Cỡ chữ rất lớn',
-    footerDisclaimer:
-      'Nội dung có thể thiếu sót. Vui lòng đóng góp để gia phả chính xác hơn.',
-    pendingTitle: 'Tài khoản chờ duyệt',
-    pendingDescription:
-      'Tài khoản của bạn đã được đăng ký thành công. Tuy nhiên, hệ thống yêu cầu Quản trị viên kích hoạt tài khoản của bạn trước khi bạn có thể xem các thông tin gia đình.',
-    pendingNote:
-      'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
     landingDescription:
       'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ Nguyễn cho các thế hệ mai sau.',
-    landingLead:
-      'Phần mềm mã nguồn mở để dòng họ tự giữ gia phả của mình: cây gia phả, ngày giỗ theo âm lịch, cách xưng hô và ảnh kỷ niệm.',
     landingCta: 'Xem thông tin gia phả',
-    landingInstall: 'Cài cho dòng họ của bạn',
-    landingTreeAlt:
-      'Cây gia phả của dòng họ mẫu trong bản demo: bốn đời, mỗi người một thẻ có ảnh, tên và năm sinh, năm mất; vợ chồng chung một thẻ.',
-    landingWebText:
-      'Dòng họ tự cài một trang riêng, mỗi người một tài khoản để cùng xem một gia phả chung; ai được sửa do quản trị viên quyết định. Trang bạn đang xem là bản web.',
-    landingAppText:
-      'Cho {devices}. Gia phả nằm ngay trên máy của bạn, không cần tài khoản hay Internet.',
-    landingCompareLink: 'So sánh app và web',
-    familySiteDescription:
-      'Nơi lưu giữ gia phả, ngày giỗ và kỷ niệm của dòng họ.',
-    enterFamilyTree: 'Vào gia phả',
-    aboutSoftware: 'Về phần mềm',
-    featureMembers: 'Mỗi người một trang',
-    featureMembersDescription:
-      'Tên, ngày sinh, ngày giỗ theo âm lịch, tiểu sử, ảnh và quan hệ với những người khác trong dòng họ.',
-    featureTree: 'Cây gia phả xem được, in được',
-    featureTreeDescription:
-      'Xem cả dòng họ theo từng đời, phóng to thu nhỏ, mở hay gập từng nhánh, rồi xuất ra ảnh hoặc PDF để in.',
-    featureSecurity: 'Dữ liệu do dòng họ giữ',
-    featureSecurityDescription:
-      'Mỗi dòng họ cài bản riêng trên máy chủ của mình. Phải đăng nhập mới xem được, tài khoản mới chờ quản trị viên duyệt, còn số điện thoại, nghề nghiệp và nơi ở chỉ quản trị viên thấy.',
     login: 'Đăng nhập',
-    signUp: 'Đăng ký',
-    loginDescription: 'Đăng nhập để thêm và chỉnh sửa thông tin gia đình.',
     loginTitle: 'Đăng nhập quản trị',
     username: 'Tên đăng nhập',
     loggingIn: 'Đang đăng nhập…',
     loginFailed: 'Không thể đăng nhập. Vui lòng thử lại.',
     loginInvalidCredentials: 'Tên đăng nhập hoặc mật khẩu không đúng.',
-    signUpDescription: 'Tạo tài khoản thành viên mới.',
-    demoNotice:
-      'Bản demo, dữ liệu hư cấu. Tài khoản đã điền sẵn, chỉ cần bấm Đăng nhập.',
+    loginDescription: 'Đăng nhập để thêm và chỉnh sửa thông tin gia đình.',
     password: 'Mật khẩu',
-    passwordPlaceholder: 'Nhập mật khẩu',
     showPassword: 'Hiện mật khẩu',
     hidePassword: 'Ẩn mật khẩu',
-    confirmPassword: 'Xác nhận mật khẩu',
-    confirmPasswordPlaceholder: 'Nhập lại mật khẩu',
     loading: 'Đang xử lý...',
-    createAccount: 'Tạo tài khoản',
-    or: 'Hoặc',
-    ssoError:
-      'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
-    ssoGuide: 'Xem hướng dẫn cấu hình SSO',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook',
-    sourceCodeLabel: 'Mã nguồn',
-    noAccount: 'Chưa có tài khoản?',
-    hasAccount: 'Đã có tài khoản?',
-    demoLoginNotice:
-      'Đây là trang demo, bạn không cần phải tạo tài khoản. Hãy sử dụng tài khoản demo để truy cập với toàn bộ quyền.',
-    demoOAuthNotice:
-      'Đây là trang demo, vui lòng sử dụng tài khoản demo để truy cập.',
-    signupSuccess:
-      'Đăng ký thành công! Vui lòng chờ admin kích hoạt tài khoản để xem nội dung.',
-    passwordMismatch: 'Mật khẩu xác nhận không khớp.',
-    authInvalidCredentials: 'Tên đăng nhập, email hoặc mật khẩu không đúng.',
-    authCallbackFailed:
-      'Đăng nhập chưa hoàn tất, hoặc liên kết đã dùng hay hết hạn. Vui lòng thử đăng nhập lại.',
-    authEmailNotConfirmed:
-      'Email chưa được xác nhận. Vui lòng mở thư xác nhận trong hộp thư của bạn.',
-    authAccountOff:
-      'Tài khoản này đã bị tắt. Hãy hỏi quản trị viên của gia phả.',
-    authUserExists: 'Email này đã được đăng ký. Vui lòng đăng nhập.',
-    authWeakPassword:
-      'Mật khẩu quá yếu. Vui lòng chọn mật khẩu dài và khó đoán hơn.',
-    authRateLimited: 'Bạn thử quá nhiều lần. Vui lòng đợi một lát rồi thử lại.',
-    authEmailInvalid: 'Địa chỉ email không hợp lệ.',
-    unexpectedError: 'Đã xảy ra lỗi không mong muốn',
-    oauthNotConfigured:
-      'Đăng nhập với {provider} chưa được cấu hình trên hệ thống.',
-    aboutTitle: 'Giới thiệu dự án',
-    aboutDescription:
-      '{siteName} là một giải pháp mã nguồn mở được thiết kế giúp các dòng họ, gia đình tự xây dựng và quản lý cây phả hệ của riêng mình. Dự án giúp bảo tồn và truyền đạt lại thông tin cội nguồn một cách trực quan, hiện đại, và đặc biệt là an toàn.',
-    privacyTitle: 'Tuyên bố từ chối trách nhiệm & Quyền riêng tư',
-    sourceOnly:
-      'Dự án này chỉ cung cấp mã nguồn (source code). Không có bất kỳ dữ liệu cá nhân nào được thu thập hay lưu trữ bởi tác giả.',
-    selfHostedTitle: 'Tự lưu trữ hoàn toàn (Self-hosted):',
-    selfHostedText:
-      'Khi bạn triển khai ứng dụng, toàn bộ dữ liệu gia phả được lưu trữ trong tài khoản Supabase của chính bạn. Tác giả dự án không có quyền truy cập vào database đó.',
-    noDataTitle: 'Không thu thập dữ liệu:',
-    noDataText:
-      'Không có analytics, tracking, telemetry hay bất kỳ hình thức thu thập thông tin người dùng nào được tích hợp trong mã nguồn.',
-    dataControlTitle: 'Bạn kiểm soát dữ liệu của bạn:',
-    dataControlText:
-      'Mọi dữ liệu gia đình và thông tin thành viên nằm hoàn toàn trong cơ sở dữ liệu Supabase mà bạn tạo và quản lý. Bạn có thể xóa, xuất hoặc di chuyển dữ liệu bất cứ lúc nào.',
-    demoTitle: 'Demo công khai:',
-    demoText:
-      'Trang demo sử dụng dữ liệu mẫu hư cấu, không chứa thông tin của người thật. Không nên nhập thông tin cá nhân thật vào trang demo.',
-    contactTitle: 'Liên hệ & Góp ý',
-    contactText:
-      'Nếu bạn có thắc mắc, đề xuất tính năng hoặc muốn báo lỗi khi sử dụng phần mềm, vui lòng gửi email về địa chỉ:',
     show: 'Hiển thị',
     display: 'HIỂN THỊ',
     minimal: 'Tối giản',
@@ -855,41 +623,6 @@ export const messages = {
     keepEditing: 'Tiếp tục sửa',
     saving: 'Đang lưu...',
     saveChanges: 'Lưu thay đổi',
-    dbMissingTitle: 'Chưa kết nối cơ sở dữ liệu',
-    dbMissingDescription:
-      'Ứng dụng hiện chưa được cấu hình biến môi trường kết nối đến Supabase.',
-    troubleshooting: 'Hướng dẫn khắc phục:',
-    signInTo: 'Đăng nhập vào',
-    getKeys:
-      'Lấy thông tin Project URL và Publishable key (project cũ có thể dùng key anon trong tab Legacy API Keys).',
-    createEnv: 'Tạo file .env.local ở thư mục gốc của dự án.',
-    addConfig: 'Thêm cấu hình sau vào file:',
-    restartServer: 'Khởi động lại server:',
-    orBunDev: 'hoặc bun dev',
-    reloadAfterConfig: 'Tải lại trang sau khi cấu hình',
-    setupTitle: 'Khởi tạo cơ sở dữ liệu',
-    setupDescription:
-      'Hệ thống phát hiện database của bạn chưa được thiết lập cấu trúc bảng (schema).',
-    setupInstructions: 'Hướng dẫn thực hiện:',
-    copyAllSql: 'Copy toàn bộ SQL',
-    copyBundleDescription:
-      'ở bên dưới; bundle đã gồm schema và tất cả migration.',
-    openSqlEditor: 'Mở Supabase SQL Editor trong dự án của bạn.',
-    pasteSql: 'Dán mã vừa copy vào khung soạn thảo của Supabase.',
-    runSql: 'Dán toàn bộ mã vừa copy và bấm nút RUN một lần.',
-    returnAndReload: 'Quay lại đây và tải lại trang (hoặc bấm đăng nhập lại).',
-    sqlBundle: 'SQL bundle (schema + migrations)',
-    backToLogin: 'Quay lại đăng nhập',
-    setupInstallHint:
-      'Bấm nút bên dưới để tạo các bảng dữ liệu. Chỉ mất vài giây và chỉ cần làm một lần.',
-    setupInstallButton: 'Cài database',
-    setupInstalling: 'Đang cài database…',
-    setupInstallError:
-      'Không cài được database. Kiểm tra kết nối database (SUPABASE_DB_URL) và log server, hoặc cài bằng tay theo cách bên dưới.',
-    setupManualTitle: 'Hoặc cài bằng tay trong Supabase',
-    copySuccess: 'Đã copy thành công!',
-    copyError:
-      'Không thể copy. Trình duyệt của bạn có thể không hỗ trợ tính năng này.',
     eventsTitle: 'Sự kiện gia phả',
     eventsDescription: 'Sinh nhật, ngày giỗ (âm lịch) và các sự kiện tuỳ chỉnh',
     addEvent: 'Thêm sự kiện',
@@ -1009,14 +742,6 @@ export const messages = {
     allData: 'Toàn bộ dữ liệu',
     exportZip: 'Tải bản đầy đủ kèm ảnh (Zip)',
     backupPhotosProgress: 'Đang gom ảnh: {done}/{total}',
-    backupReminderTitle: 'Đã đến lúc sao lưu',
-    backupReminderText:
-      'Gia phả đã thay đổi trong {days} ngày kể từ lần sao lưu gần nhất ({last}). Dữ liệu chỉ nằm trên máy này: hãy lưu một bản sao lưu kèm ảnh ra nơi khác, như USB hoặc ổ cứng ngoài.',
-    backupReminderNever: 'chưa sao lưu lần nào',
-    backupReminderAction: 'Sao lưu ngay',
-    backupReminderLater: 'Nhắc sau',
-    lastBackupOnDevice: 'Lần sao lưu gần nhất trên máy này: {date}.',
-    lastBackupNone: 'Chưa sao lưu lần nào trên máy này.',
     backupPhotosMissing:
       'Bản sao lưu đã tải thiếu {count} ảnh không đọc được: {files}',
     exportJson: 'Xuất JSON',
@@ -1067,7 +792,7 @@ export const messages = {
     csvRestoreZipOnly:
       'Vui lòng phục hồi bằng file .zip được tạo ra từ chức năng Xuất CSV.',
     invalidRestoreFile: 'Vui lòng chọn file .json, .ged, hoặc .zip hợp lệ.',
-    lunarRecomputeTitle: 'Tính lại ngày giỗ âm lịch',
+    lunarRecomputeTitle: 'Tính lại ngày mất âm lịch',
     lunarRecomputeDescription: 'Tìm ngày mất âm lịch tính sai từ bản cũ.',
     lunarRecomputeWarning:
       'Nếu ngày âm lịch là ngày bạn nhập tay (ngày mất dương lịch chỉ được suy ra từ đó và có thể sai) thì không nên áp dụng cho dòng đó. Ứng dụng không biết ngày nào được nhập tay, nên hãy xem từng dòng.',
@@ -1087,7 +812,7 @@ export const messages = {
     lunarRecomputeLeap: 'nhuận',
     lunarRecomputeApply: 'Áp dụng cho {count} dòng đã chọn',
     lunarRecomputeApplying: 'Đang áp dụng...',
-    lunarRecomputeConfirmTitle: 'Xác nhận tính lại ngày giỗ',
+    lunarRecomputeConfirmTitle: 'Xác nhận tính lại ngày mất âm lịch',
     lunarRecomputeConfirmText:
       'Ngày âm lịch của {count} thành viên đã chọn sẽ được thay bằng ngày tính lại theo âm lịch Việt Nam. Ngày giỗ trong danh sách sự kiện sẽ đổi theo.',
     lunarRecomputeConfirmContinue: 'Áp dụng',
@@ -1095,7 +820,8 @@ export const messages = {
       'Đã cập nhật {updated} thành viên. Bỏ qua {skipped} (đã đúng, đã xoá hoặc vừa được sửa), lỗi {failed}.',
     lunarRecomputeInvalidSelection:
       'Danh sách thành viên đã chọn không hợp lệ.',
-    lunarRecomputeFailed: 'Không thể tính lại ngày giỗ. Vui lòng thử lại.',
+    lunarRecomputeFailed:
+      'Không thể tính lại ngày mất âm lịch. Vui lòng thử lại.',
     dataCheckTitle: 'Kiểm tra dữ liệu',
     dataCheckDescription:
       'Tìm ngày tháng, quan hệ vô lý và thông tin còn thiếu.',
@@ -1245,8 +971,7 @@ export const messages = {
     mergeDone:
       'Đã gộp xong: {moved} quan hệ chuyển, {dropped} quan hệ bỏ, {filled} trường điền thêm.',
     mergePreviewFailed: 'Không thể tải xem trước. Vui lòng thử lại.',
-    mergeUpgradeDatabase:
-      'Cơ sở dữ liệu chưa có hàm gộp hồ sơ. Hãy chạy nâng cấp cơ sở dữ liệu (Dashboard → Nâng cấp) rồi thử lại.',
+    mergeUpgradeDatabase: 'Không thể gộp hồ sơ.',
     mergeFailed: 'Không thể gộp hồ sơ. {error}',
     mergeFailedGeneric:
       'Không thể gộp hồ sơ. Hãy kiểm tra kết nối rồi thử lại.',
@@ -1337,7 +1062,7 @@ export const messages = {
     galleryImagePosition: 'Ảnh {position}/{total}',
     galleryLoadErrorTitle: 'Không tải được ảnh của phòng trưng bày',
     galleryLoadErrorDescription:
-      'Không tạo được đường dẫn xem ảnh. Hãy kiểm tra bucket Supabase Storage "gallery" đã được tạo và chính sách của nó khớp với docs/schema.sql (xem README, mục cài đặt), rồi thử lại.',
+      'Không đọc được ảnh. Hãy kiểm tra thư mục uploads cạnh file Excel.',
     galleryPageStatus: 'Trang {page}/{pageCount} · {total} ảnh',
     previousPage: 'Trang trước',
     nextPage: 'Trang sau',
@@ -1381,59 +1106,6 @@ export const messages = {
       'Bạn có chắc chắn muốn xoá hồ sơ này không? Hành động này không thể hoàn tác.',
     deletingProfile: 'Đang xoá...',
     deleteProfile: 'Xoá hồ sơ',
-    upgradeCheckTitle: 'Kiểm tra và nâng cấp',
-    upgradeRefreshError: 'Không thể kiểm tra trạng thái nâng cấp lúc này.',
-    databaseUpdated: 'Database đã được cập nhật.',
-    databaseUpdateError: 'Không thể cập nhật database.',
-    databaseUpdateFailed:
-      'Không thể cập nhật database. Vui lòng kiểm tra log server.',
-    upgradeCheckDescription:
-      'Kiểm tra source code và database trước khi áp dụng các thay đổi cần thiết.',
-    checkAgain: 'Kiểm tra lại',
-    sourceUpdated: 'Source code đã được cập nhật',
-    sourceOutdated: 'Cần cập nhật source code trước khi tiếp tục',
-    sourceUnknown: 'Chưa thể kiểm tra version source code',
-    runningVersion: 'Đang chạy:',
-    latestVersion: 'GitHub:',
-    unknownVersion: 'không xác định',
-    sourceUpdateGuide: 'Xem hướng dẫn cập nhật source code',
-    database: 'Database',
-    databaseConnected: 'Đã kết nối thành công',
-    databaseUnavailable: 'Chưa thể kết nối',
-    databaseCanUpdate: 'Có thể kiểm tra và áp dụng thay đổi database.',
-    databaseRetryConnection: 'Kiểm tra lại kết nối database trên server.',
-    databaseNeedsConfig: 'Cần cấu hình SUPABASE_DB_URL trên server.',
-    migrationUnavailable: 'Chưa thể kiểm tra migration',
-    sourceVersionUnknownError:
-      'Không xác định được version trong package.json hiện tại.',
-    sourceVersionFetchError:
-      'Không thể kiểm tra version source code trên GitHub.',
-    migrationAccessDenied: 'Từ chối truy cập.',
-    databaseConfigMissing: 'Chưa cấu hình SUPABASE_DB_URL trên server.',
-    migrationStatusError: 'Không thể kết nối hoặc đọc trạng thái migration.',
-    migrationConfigureRetry:
-      'Hãy cấu hình kết nối database rồi bấm “Kiểm tra lại”.',
-    sourceOutdatedError:
-      'Source code chưa ở version mới nhất. Hãy cập nhật source code rồi thử lại.',
-    sourceVersionCheckError:
-      'Không thể xác minh version source code. Migration đã bị tạm khóa.',
-    migrationsApplied: 'Đã chạy {count} migration.',
-    databaseAlreadyCurrent: 'Database đã ở phiên bản mới nhất.',
-    migrationRunError:
-      'Không thể chạy migration. Kiểm tra SUPABASE_DB_URL và log server.',
-    migrationFailed: 'Không thể chạy migration {file}.',
-    databaseSetupGuide: 'Xem hướng dẫn cấu hình database',
-    pendingChanges: 'Có thay đổi cần áp dụng',
-    pendingMigrations:
-      '{count} migration đang chờ được áp dụng. Các migration đã chạy được ẩn khỏi danh sách.',
-    notRun: 'Chưa chạy',
-    updateSourceFirst:
-      'Hãy cập nhật source code lên version mới nhất trước khi áp dụng các thay đổi database.',
-    upgrading: 'Đang nâng cấp...',
-    applyChanges: 'Áp dụng thay đổi',
-    systemUpdated: 'Hệ thống đã được cập nhật',
-    systemSynced:
-      'Source code và database đang đồng bộ. Hiện không có thay đổi nào cần áp dụng.',
     inLawFemale: 'Dâu',
     inLawMale: 'Rể',
     inLawOther: 'Khách',
@@ -1534,8 +1206,7 @@ export const messages = {
     divorceInvalidYear:
       'Năm ly hôn không hợp lệ: chỉ nhập số nguyên từ 1 trở lên (ví dụ 1990), hoặc để trống.',
     divorceFutureYear: 'Năm ly hôn không được sau năm nay. Kiểm tra lại năm.',
-    divorceUpgradeDatabase:
-      'Chưa lưu: trang web chưa được nâng cấp nên chưa ghi được ly hôn. Quản trị viên nâng cấp ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
+    divorceUpgradeDatabase: 'Không thể lưu thông tin ly hôn.',
     divorceNotSaved:
       'Chưa lưu: bạn không còn quyền hoặc quan hệ đã bị xoá. Hãy tải lại trang.',
     divorceSaveError: 'Không lưu được: {error}',
@@ -1626,8 +1297,7 @@ export const messages = {
     appending: 'Đang thêm...',
     appendSuccess: 'Đã thêm {persons} người, {relationships} quan hệ.',
     appendImportError: 'Không thêm được, dữ liệu hiện tại giữ nguyên: {error}',
-    appendImportUpgradeDatabase:
-      'Database chưa được nâng cấp nên chưa thêm được vào cây hiện tại. Chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi thử lại.',
+    appendImportUpgradeDatabase: 'Không thể thêm dữ liệu vào gia phả.',
     scanDuplicatesNow: 'Rà trùng ngay',
     memberPossibleDuplicate:
       'Có {count} người trùng tên và năm sinh: {names}. Vẫn tạo thêm người mới?',
@@ -1672,12 +1342,9 @@ export const messages = {
   },
   en: {
     ...globalErrorMessages.en,
-    ...appMessages.en,
-    ...connectMessages.en,
     language: 'Language',
     vietnamese: 'Tiếng Việt',
     english: 'English',
-    account: 'Account',
     menu: 'Menu',
     navMain: 'Main navigation',
     navHome: 'Home',
@@ -1696,7 +1363,6 @@ export const messages = {
     moreEvents_one: '+ {count} more event waiting...',
     noUpcomingEvents: 'No events in the next 30 days',
     viewYearEvents: 'View events for the year',
-    commonFeatures: 'Common features',
     accessDenied: 'Access denied',
     noAddMemberPermission: 'You do not have permission to add members.',
     noEditMemberPermission: 'You do not have permission to edit members.',
@@ -1706,90 +1372,6 @@ export const messages = {
     viewOnTree: 'View on tree',
     memberDetails: 'Member details',
     adminSection: 'Administrator',
-    adminAddUser: 'Add user',
-    adminEmail: 'Email',
-    usernameOrEmail: 'Username or email',
-    adminUsernameHint:
-      'For someone without an email: choose a username, for example bactu.',
-    usernameInvalid:
-      'A username has 3 to 30 characters: letters a–z without marks, digits, dot, dash or underscore.',
-    usernameInvalidTry:
-      'A username has no accent marks or spaces. Try: {suggestion}',
-    usernameTaken: 'This username is already taken.',
-    accountEmailInvalid:
-      'This is not a valid email (for example lan@gmail.com). For a username, leave out the @.',
-    guestTitle: 'Guest account',
-    guestIntro:
-      'One shared account for relatives who only want to look, so you need not create an account for each of them. Guests see names, dates, photos and events as a member does; they cannot add, change or delete anything, and never see the private details kept for administrators.',
-    guestShareNote:
-      'You send the username and the password to your relatives yourself. Anyone who has the password can read the family tree, so do not post it in public; the sign-in page never shows them.',
-    guestStateOn: 'On. Username: {name}',
-    guestStateOff: 'Off.',
-    guestPasswordLabel: 'Password for guests',
-    guestNewPasswordLabel: 'New password for guests',
-    guestPasswordHint:
-      'At least 8 characters. Write it down: it cannot be shown again later, only replaced.',
-    guestTurnOn: 'Turn on the guest account',
-    guestTurnOff: 'Turn off the guest account',
-    guestChangePassword: 'Change password',
-    guestTurnedOn:
-      'The guest account is on. Username: {name}; the password is the one you just typed.',
-    guestTurnedOff:
-      'The guest account is off. People using it can no longer see anything.',
-    guestPasswordChanged:
-      'The guest password was changed. Send the new one to your relatives.',
-    guestUsernameTaken:
-      'An account named "khach" already exists. Delete it before turning on the guest account.',
-    guestUnknownError: 'The guest account could not be changed. Try again.',
-    guestLoadError: 'The state of the guest account could not be read.',
-    adminRole: 'Role',
-    adminStatus: 'Status',
-    adminCreatedAt: 'Created',
-    adminActions: 'Actions',
-    adminDemoNotice:
-      'This is a demo account for everyone to use. Please do not change its information.',
-    adminRoleUpdated: 'User role updated successfully.',
-    adminStatusUpdated: 'User approved successfully.',
-    adminStatusLocked: 'User locked successfully.',
-    adminUnknownRoleError: 'Unknown error while changing role',
-    adminUnknownStatusError: 'Unknown error while changing status',
-    adminConfirmDelete:
-      'Are you sure you want to permanently delete this user from the system?',
-    adminDeleted: 'User deleted successfully.',
-    adminUnknownDeleteError: 'Unknown error while deleting user',
-    adminDemoCreateNotice: 'This is a demo site; creating users is restricted.',
-    adminCreated: 'User created successfully! They can log in now.',
-    adminUnknownCreateError: 'Unknown error while creating user',
-    userAdminAccessDenied:
-      'Access denied. Only active admins can manage users.',
-    userAdminOwnRole: 'You cannot change your own role.',
-    userAdminLastAdminRole:
-      'You cannot remove the admin role from the last active admin.',
-    userAdminDeleteSelf: 'You cannot delete your own account.',
-    userAdminLastAdminDelete: 'You cannot delete the last active admin.',
-    userAdminInvalidEmail: 'Invalid email address.',
-    userAdminPasswordTooShort: 'The password must be at least 8 characters.',
-    userAdminEmailTaken: 'An account with this email already exists.',
-    userAdminOwnStatus: 'You cannot lock or unlock your own account.',
-    userAdminLastAdminDeactivate: 'You cannot lock the last active admin.',
-    adminNoUsers: 'No users found.',
-    adminCreateTitle: 'Create new user',
-    adminPasswordMinLength: 'At least 8 characters',
-    adminMemberRole: 'Member',
-    adminEditorRole: 'Editor',
-    adminAdminRole: 'Administrator',
-    adminApproved: 'Approved',
-    adminPending: 'Pending',
-    adminClickToLock: 'Click to lock',
-    adminClickToApprove: 'Click to approve',
-    adminSelfStatusDisabled: 'You cannot change your own status',
-    adminDeleteUser: 'Delete user',
-    adminYou: 'You',
-    adminCancel: 'Cancel',
-    adminCreating: 'Creating...',
-    adminCreateUser: 'Create user',
-    invalidUserRole: 'Invalid user role.',
-    emailPasswordRequired: 'A username (or email) and a password are required.',
     dataAccessDenied: 'Access denied. Only admins can perform this action.',
     invalidData: 'Invalid data.',
     invalidDataStructure: 'Invalid data. Please check the JSON file again.',
@@ -1850,49 +1432,9 @@ export const messages = {
       'Could not import custom events (chunk {chunk}): {error}',
     restoreTransactionError:
       'Restore failed, the current data is unchanged: {error}',
-    restoreUpgradeDatabase:
-      'The database is not upgraded, so the restore did not run in a single transaction (a failure halfway can lose data). Run the migrations on the System upgrade page (/dashboard/upgrade).',
+    restoreUpgradeDatabase: 'Unable to restore this backup.',
     familyTreeDescription:
       'See the whole family on one chart, find a relative and open their page',
-    approvalEmailSubject: 'A new account is waiting for approval: {email}',
-    approvalEmailTitle: 'New account waiting for approval',
-    approvalEmailIntro:
-      'Someone just confirmed their email and is waiting to be approved before they can see the family data:',
-    approvalEmailButton: 'Review and approve the account',
-    approvalEmailExpiry:
-      'The link is valid for {days} days. You can also sign in to the app and approve the account under User management.',
-    approvalEmailText:
-      'The account {email} is waiting for approval. Approve it here: {url}\n\nYou can also sign in to the app and approve the account under User management.',
-    approvalTitle: 'Approve account',
-    approvalInvalidTitle: 'Invalid link',
-    approvalInvalidText:
-      'This account approval link does not exist or has expired.',
-    approvalProcessedTitle: 'Already processed',
-    approvalProcessedText:
-      'This account approval request has already been used.',
-    approvalRevokedTitle: 'Request revoked',
-    approvalRevokedText:
-      'This account was locked in Manage users, so the approval link no longer works. To restore access, sign in to the app and unlock the account there.',
-    approvalPendingText:
-      'The following account is waiting for access to family tree data:',
-    approvalConfirm: 'Confirm approval',
-    approvalIgnore:
-      'If you do not recognize this account, you can close this page.',
-    approvalConfigErrorTitle: 'Unable to process',
-    approvalConfigErrorText:
-      'The system is not configured to approve accounts by email. Please sign in to the app to approve it.',
-    approvalInvalidRequestTitle: 'Invalid request',
-    approvalNotFoundTitle: 'Account not found',
-    approvalNotFoundText: 'The account may have been deleted.',
-    approvalSuccessTitle: 'Approval successful',
-    approvalSuccessText:
-      'Account {email} has been granted access. The user can now sign in to the app.',
-    approvalFailureTitle: 'Approval failed',
-    approvalFailureText:
-      'An error occurred while updating the status. Please try again or approve it in the app.',
-    approvalUpgradeTitle: 'Database upgrade needed',
-    approvalUpgradeText:
-      'The database does not have the new approval function yet, so this link cannot approve the account. Run the migrations on the System upgrade page (/dashboard/upgrade) and open the link again, or sign in and approve the account in Manage users.',
     kinshipDescription: 'Find out what to call each relative',
     kinshipPageTitle: 'Kinship finder',
     kinshipPageDescription:
@@ -1909,12 +1451,11 @@ export const messages = {
     familyIntroPlaceholder:
       'For example: the founding ancestor, the home village, the branches, family traditions...',
     familyIntroHint:
-      'Every approved member can read it. It also opens the family book, on screen and in print.',
+      'Guests can read it. It also opens the family book, on screen and in print.',
     familyIntroWrite: 'Write an introduction',
     familyIntroEmpty: 'There is no introduction to the family yet.',
     familyIntroTooLong: 'The introduction is longer than {max} characters.',
-    familySettingsUpgrade:
-      'This feature needs a database update. Open Dashboard → System upgrade to run the migration.',
+    familySettingsUpgrade: 'Could not read the family settings.',
     familySettingsLoadFailed:
       'The family settings could not be loaded. Please reload the page.',
     familySettingsSaveFailed: 'Could not save. Please try again.',
@@ -2178,14 +1719,8 @@ export const messages = {
     regionalTerm13Other: 'sui gia',
     statisticsDescription: 'People, lifespans and generations',
     galleryDescriptionShort: 'Family photos and memories',
-    aboutDescriptionShort: 'Information about the app and development team',
-    manageUsersDescription: 'Approve accounts and manage permissions',
-    manageUsersLoadError:
-      "Couldn't load the user list. If you just updated the code, run the migrations on the System upgrade page (/dashboard/upgrade), then try again.",
     lineageDescription: 'Put generations and siblings in order',
     backupDescriptionShort: 'Download, restore and check your data',
-    upgradeDescriptionShort:
-      'See if a new version is out and update the database',
     statsPageTitle: 'Family statistics',
     statsPageDescription: 'An overview of family member data',
     totalMembers: 'Total members',
@@ -2236,7 +1771,7 @@ export const messages = {
       'Some descendant generations could not be updated.',
     generationTransactionError: 'nothing was saved ({error})',
     generationUpgradeDatabase:
-      'The website is not upgraded yet, so generations are saved one member at a time; if something fails halfway, only part may be saved. Upgrade it on the System upgrade page (/dashboard/upgrade).',
+      'Could not save all generation changes together.',
     lineageTransactionError: 'Nothing was saved: {error}',
     lineagePartialUpdateError:
       'Could not update {failed} of {total} members ({error}); the other members were saved.',
@@ -2286,123 +1821,30 @@ export const messages = {
     kinship: 'Kinship finder',
     statistics: 'Statistics',
     admin: 'Administrator',
-    manageUsers: 'Manage users',
     lineageOrder: 'Lineage order',
     backupRestore: 'Backup & restore',
-    upgrade: 'System upgrade',
-    about: 'About',
     logout: 'Log out',
     processing: 'Processing...',
-    back: 'Back',
     themeToDark: 'Switch to dark theme',
     themeToLight: 'Switch to light theme',
     textSize: 'Text size',
     textSizeNormal: 'Medium text',
     textSizeLarge: 'Large text',
     textSizeXLarge: 'Extra large text',
-    footerDisclaimer:
-      'Content may contain omissions. Please contribute to make the family tree more accurate.',
-    pendingTitle: 'Account pending approval',
-    pendingDescription:
-      'Your account was registered successfully. However, an administrator must activate it before you can view family information.',
-    pendingNote:
-      'Please contact your family administrator to receive access as soon as possible.',
     landingDescription:
       'Preserve and pass down your family values, roots, and traditions to future generations.',
-    landingLead:
-      'Open-source software for a family to keep its own tree: the family tree, death anniversaries by the lunar calendar, forms of address and photos.',
     landingCta: 'View family tree',
-    landingInstall: 'Install it for your family',
-    landingTreeAlt:
-      'The family tree of the sample family in the demo: four generations, one card per person with a photo, the name and the years of birth and death; a couple shares one card.',
-    landingWebText:
-      'A family installs a site of its own where everyone shares one tree, each person with an account; an administrator decides who can edit. The page you are reading is the web version.',
-    landingAppText:
-      'For {devices}. The tree is on your own device, with no account and no Internet.',
-    landingCompareLink: 'Compare the app and the web',
-    familySiteDescription:
-      'Where the family keeps its tree, its death anniversaries and its memories.',
-    enterFamilyTree: 'Open the family tree',
-    aboutSoftware: 'About the software',
-    featureMembers: 'A page for each person',
-    featureMembersDescription:
-      'Name, birth date, death anniversary by the lunar calendar, life story, photo and how they are related to the others.',
-    featureTree: 'A tree to read and to print',
-    featureTreeDescription:
-      'See the whole family generation by generation, zoom in and out, open or fold a branch, then export a picture or a PDF to print.',
-    featureSecurity: 'The family keeps its data',
-    featureSecurityDescription:
-      'Each family installs its own copy on its own server. Nothing is shown without logging in, a new account waits for an administrator, and phone numbers, occupations and addresses are for administrators only.',
     login: 'Log in',
-    signUp: 'Sign up',
-    loginDescription: 'Log in to add and edit family information.',
     loginTitle: 'Admin login',
     username: 'Username',
     loggingIn: 'Logging in…',
     loginFailed: 'Unable to log in. Please try again.',
     loginInvalidCredentials: 'Incorrect username or password.',
-    signUpDescription: 'Create a new member account.',
-    demoNotice:
-      'Demo with fictional data. The account is already filled in: just press Log in.',
+    loginDescription: 'Log in to add and edit family information.',
     password: 'Password',
-    passwordPlaceholder: 'Enter your password',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
-    confirmPassword: 'Confirm password',
-    confirmPasswordPlaceholder: 'Enter your password again',
     loading: 'Processing...',
-    createAccount: 'Create account',
-    or: 'Or',
-    ssoError:
-      'SSO is not fully configured. Please contact an administrator or view the setup guide.',
-    ssoGuide: 'View the SSO setup guide',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/en/accounts.md#sign-in-with-google-and-facebook',
-    sourceCodeLabel: 'Source code',
-    noAccount: "Don't have an account?",
-    hasAccount: 'Already have an account?',
-    demoLoginNotice:
-      'This is a demo website. You do not need to create an account; use the demo account for full access.',
-    demoOAuthNotice:
-      'This is a demo website. Please use the demo account to continue.',
-    signupSuccess:
-      'Registration successful! Please wait for an administrator to activate your account.',
-    passwordMismatch: 'The confirmation password does not match.',
-    authInvalidCredentials: 'The username, email or password is incorrect.',
-    authCallbackFailed:
-      'Sign-in was not completed, or the link was already used or has expired. Please try signing in again.',
-    authEmailNotConfirmed:
-      'Your email is not confirmed yet. Please open the confirmation email in your inbox.',
-    authAccountOff:
-      "This account has been turned off. Please ask your family tree's administrator.",
-    authUserExists: 'This email is already registered. Please sign in.',
-    authWeakPassword:
-      'The password is too weak. Please choose a longer, harder to guess one.',
-    authRateLimited: 'Too many attempts. Please wait a moment and try again.',
-    authEmailInvalid: 'The email address is invalid.',
-    unexpectedError: 'An unexpected error occurred',
-    oauthNotConfigured: '{provider} sign-in is not configured on this system.',
-    aboutTitle: 'About the project',
-    aboutDescription:
-      '{siteName} is an open-source solution that helps families build and manage their own family tree. It preserves and presents family history in a visual, modern, and secure way.',
-    privacyTitle: 'Disclaimer & privacy',
-    sourceOnly:
-      'This project provides source code only. The author does not collect or store any personal data.',
-    selfHostedTitle: 'Fully self-hosted:',
-    selfHostedText:
-      'When you deploy the application, all family tree data is stored in your own Supabase account. The project author has no access to that database.',
-    noDataTitle: 'No data collection:',
-    noDataText:
-      'The source code includes no analytics, tracking, telemetry, or other form of user data collection.',
-    dataControlTitle: 'You control your data:',
-    dataControlText:
-      'All family data and member information stays in the Supabase database you create and manage. You can delete, export, or move it at any time.',
-    demoTitle: 'Public demo:',
-    demoText:
-      'The demo uses fictional sample data and contains no real-person information. Do not enter real personal information on the demo site.',
-    contactTitle: 'Contact & feedback',
-    contactText:
-      'For questions, feature suggestions, or bug reports, please email:',
     show: 'Show',
     display: 'DISPLAY',
     minimal: 'Minimal',
@@ -2530,40 +1972,6 @@ export const messages = {
     keepEditing: 'Keep editing',
     saving: 'Saving...',
     saveChanges: 'Save changes',
-    dbMissingTitle: 'Database is not connected',
-    dbMissingDescription:
-      'The application has not been configured with the environment variables required to connect to Supabase.',
-    troubleshooting: 'How to fix it:',
-    signInTo: 'Sign in to',
-    getKeys:
-      'Get the Project URL and Publishable key (older projects may use the anon key in the Legacy API Keys tab).',
-    createEnv: 'Create a .env.local file in the project root.',
-    addConfig: 'Add the following configuration to the file:',
-    restartServer: 'Restart the server:',
-    orBunDev: 'or bun dev',
-    reloadAfterConfig: 'Reload after configuration',
-    setupTitle: 'Set up the database',
-    setupDescription:
-      'The system detected that your database tables have not been set up yet (schema).',
-    setupInstructions: 'Instructions:',
-    copyAllSql: 'Copy all SQL',
-    copyBundleDescription:
-      'below; the bundle includes the schema and all migrations.',
-    openSqlEditor: 'Open the Supabase SQL Editor in your project.',
-    pasteSql: 'Paste the copied code into the Supabase editor.',
-    runSql: 'Paste the full code and click RUN once.',
-    returnAndReload: 'Return here and reload the page (or log in again).',
-    sqlBundle: 'SQL bundle (schema + migrations)',
-    backToLogin: 'Back to log in',
-    setupInstallHint:
-      'Press the button below to create the data tables. It takes a few seconds and is needed only once.',
-    setupInstallButton: 'Install the database',
-    setupInstalling: 'Installing the database…',
-    setupInstallError:
-      'Could not install the database. Check the database connection (SUPABASE_DB_URL) and the server log, or install it by hand as shown below.',
-    setupManualTitle: 'Or install it by hand in Supabase',
-    copySuccess: 'Copied successfully!',
-    copyError: 'Could not copy. Your browser may not support this feature.',
     eventsTitle: 'Family events',
     eventsDescription:
       'Birthdays, lunar death anniversaries, and custom events',
@@ -2683,14 +2091,6 @@ export const messages = {
     allData: 'All data',
     exportZip: 'Download the full backup with photos (Zip)',
     backupPhotosProgress: 'Collecting photos: {done}/{total}',
-    backupReminderTitle: 'Time to back up',
-    backupReminderText:
-      'The family tree was changed on {days} days since the last backup ({last}). The data is only on this computer: save a backup with photos somewhere else, such as a USB stick or an external drive.',
-    backupReminderNever: 'no backup yet',
-    backupReminderAction: 'Back up now',
-    backupReminderLater: 'Remind me later',
-    lastBackupOnDevice: 'Last backup on this computer: {date}.',
-    lastBackupNone: 'No backup has been made on this computer yet.',
     backupPhotosMissing:
       'The downloaded backup lacks {count} photos that could not be read: {files}',
     exportJson: 'Export JSON',
@@ -2922,8 +2322,7 @@ export const messages = {
     mergeDone:
       'Merged: {moved} relationships moved, {dropped} removed, {filled} fields filled.',
     mergePreviewFailed: 'Could not load the preview. Please try again.',
-    mergeUpgradeDatabase:
-      'The database does not have the merge function yet. Run the database upgrade (Dashboard → Upgrade) and try again.',
+    mergeUpgradeDatabase: 'Could not merge these profiles.',
     mergeFailed: 'Could not merge the profiles. {error}',
     mergeFailedGeneric:
       'Could not merge the profiles. Check your connection and try again.',
@@ -3016,7 +2415,7 @@ export const messages = {
     galleryImagePosition: 'Image {position} of {total}',
     galleryLoadErrorTitle: 'The gallery images could not be loaded',
     galleryLoadErrorDescription:
-      'Image links could not be created. Check that the Supabase Storage bucket "gallery" exists and its policies match docs/schema.sql (see the README setup section), then try again.',
+      'Could not read the photos. Check the uploads folder next to the workbook.',
     galleryPageStatus: 'Page {page} of {pageCount} · {total} images',
     previousPage: 'Previous page',
     nextPage: 'Next page',
@@ -3061,59 +2460,6 @@ export const messages = {
       'Are you sure you want to delete this profile? This action cannot be undone.',
     deletingProfile: 'Deleting...',
     deleteProfile: 'Delete profile',
-    upgradeCheckTitle: 'Check and upgrade',
-    upgradeRefreshError: 'Could not check the upgrade status right now.',
-    databaseUpdated: 'Database was updated.',
-    databaseUpdateError: 'Could not update the database.',
-    databaseUpdateFailed:
-      'Could not update the database. Check the server log.',
-    upgradeCheckDescription:
-      'Check the source code and database before applying required changes.',
-    checkAgain: 'Check again',
-    sourceUpdated: 'Source code is up to date',
-    sourceOutdated: 'Update the source code before continuing',
-    sourceUnknown: 'Could not check the source code version',
-    runningVersion: 'Running:',
-    latestVersion: 'GitHub:',
-    unknownVersion: 'unknown',
-    sourceUpdateGuide: 'View source code update guide',
-    database: 'Database',
-    databaseConnected: 'Connected successfully',
-    databaseUnavailable: 'Could not connect',
-    databaseCanUpdate: 'Database changes can be checked and applied.',
-    databaseRetryConnection: 'Check the database connection on the server.',
-    databaseNeedsConfig: 'Configure SUPABASE_DB_URL on the server.',
-    migrationUnavailable: 'Could not check migrations',
-    sourceVersionUnknownError:
-      'Could not determine the version in the current package.json.',
-    sourceVersionFetchError:
-      'Could not check the source code version on GitHub.',
-    migrationAccessDenied: 'Access denied.',
-    databaseConfigMissing: 'SUPABASE_DB_URL is not configured on the server.',
-    migrationStatusError: 'Could not connect to or read migration status.',
-    migrationConfigureRetry:
-      'Configure the database connection, then click “Check again”.',
-    sourceOutdatedError:
-      'The source code is not up to date. Update it and try again.',
-    sourceVersionCheckError:
-      'Could not verify the source code version. Migrations are locked.',
-    migrationsApplied: 'Applied {count} migration(s).',
-    databaseAlreadyCurrent: 'The database is already up to date.',
-    migrationRunError:
-      'Could not run migrations. Check SUPABASE_DB_URL and the server log.',
-    migrationFailed: 'Could not run migration {file}.',
-    databaseSetupGuide: 'View database setup guide',
-    pendingChanges: 'Changes need to be applied',
-    pendingMigrations:
-      '{count} migration(s) are waiting to be applied. Completed migrations are hidden.',
-    notRun: 'Not run',
-    updateSourceFirst:
-      'Update the source code to the latest version before applying database changes.',
-    upgrading: 'Upgrading...',
-    applyChanges: 'Apply changes',
-    systemUpdated: 'System is up to date',
-    systemSynced:
-      'Source code and database are synchronized. No changes need to be applied.',
     inLawFemale: 'Daughter-in-law',
     inLawMale: 'Son-in-law',
     inLawOther: 'In-law',
@@ -3215,8 +2561,7 @@ export const messages = {
       'Invalid year of divorce: enter a whole number from 1 up (for example 1990), or leave it empty.',
     divorceFutureYear:
       'The year of divorce cannot be after this year. Check the year.',
-    divorceUpgradeDatabase:
-      'Not saved: the website is not upgraded yet, so it cannot record a divorce. An administrator upgrades it on the System upgrade page (/dashboard/upgrade).',
+    divorceUpgradeDatabase: 'Could not save the divorce details.',
     divorceNotSaved:
       'Not saved: you no longer have permission, or the relationship was already removed. Reload the page.',
     divorceSaveError: 'Could not save: {error}',
@@ -3311,7 +2656,7 @@ export const messages = {
     appendImportError:
       'Nothing was added, the current data is unchanged: {error}',
     appendImportUpgradeDatabase:
-      'The database is not upgraded, so the file cannot be added to the current tree yet. Run the migrations on the System upgrade page (/dashboard/upgrade), then try again.',
+      'Could not add the imported data to this family tree.',
     scanDuplicatesNow: 'Scan for duplicates now',
     memberPossibleDuplicate:
       '{count} existing people have the same name and birth year: {names}. Create another one anyway?',

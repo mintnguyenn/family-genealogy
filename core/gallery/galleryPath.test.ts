@@ -7,6 +7,11 @@ describe('getGalleryStoragePath', () => {
     expect(getGalleryStoragePath('1700-abc.jpg')).toBe('1700-abc.jpg')
   })
 
+  test('existing workbook links keep the same filename on export and import', () => {
+    expect(getGalleryStoragePath('/uploads/gallery/abc.jpg')).toBe('abc.jpg')
+    expect(getGalleryStoragePath('uploads/gallery/abc.jpg')).toBe('abc.jpg')
+  })
+
   test('leading slashes are dropped', () => {
     expect(getGalleryStoragePath('/1700-abc.jpg')).toBe('1700-abc.jpg')
   })

@@ -4,7 +4,8 @@ import { useState } from 'react'
 
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import { MemberListContext } from '@/context/memberListViewContext'
-import type { Profile } from '@/core/types'
+import { LOCAL_USER_ID } from '@/core'
+import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
 import { messages } from '@/lib/i18n/messages'
 import { personsRepository } from '@/repositories'
 import { browserPage } from '@/utils/testing/browserPage'
@@ -14,7 +15,6 @@ const vi = messages.vi
 const STORED_NAME = 'Nguyễn Văn An'
 const TYPED_NAME = 'Nguyễn Văn Bình'
 const router = {} as NonNullable<React.ContextType<typeof AppRouterContext>>
-const profile = { role: 'admin', is_active: true } as Profile
 
 let db: TestConnector | undefined
 
@@ -41,10 +41,8 @@ async function openModal(initial: {
     full_name: STORED_NAME,
     gender: 'male'
   })
-  const [{ default: MemberDetailModal }, { UserProvider }] = await Promise.all([
-    import('@/components/modal/MemberDetailModal'),
-    import('@/components/layout/UserProvider')
-  ])
+  const { default: MemberDetailModal } =
+    await import('@/components/modal/MemberDetailModal')
 
   function Harness() {
     const [memberModalId, setMemberModalId] = useState<string | null>(
@@ -55,7 +53,18 @@ async function openModal(initial: {
     )
     return (
       <AppRouterContext.Provider value={router}>
-        <UserProvider user={{ id: 'u1', email: null }} profile={profile}>
+        <AppConfigProvider
+          value={{
+            siteName: 'Họ Vạn',
+            shortName: 'Vạn',
+            locale: 'vi',
+            session: {
+              userId: LOCAL_USER_ID,
+              isAdmin: true,
+              isEditor: true,
+              isGuest: false
+            }
+          }}>
           <MemberListContext.Provider
             value={{
               memberModalId,
@@ -71,7 +80,7 @@ async function openModal(initial: {
             }}>
             <MemberDetailModal />
           </MemberListContext.Provider>
-        </UserProvider>
+        </AppConfigProvider>
       </AppRouterContext.Provider>
     )
   }

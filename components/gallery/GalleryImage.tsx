@@ -1,6 +1,6 @@
 import { ImageOffIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
-import { createContext, useContext } from 'react'
+import { useState } from 'react'
 
 import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -13,11 +13,6 @@ interface GalleryImageProps {
   loading?: 'lazy' | 'eager'
 }
 
-// Called when a signed URL fails to load (usually expired) so the page can re-sign.
-export const GalleryImageErrorContext = createContext<(() => void) | null>(null)
-
-// Shows the image, or a placeholder when it has no signed URL (so no empty
-// `src` ever reaches next/image).
 export default function GalleryImage({
   item,
   width,
@@ -26,9 +21,9 @@ export default function GalleryImage({
   loading
 }: GalleryImageProps) {
   const { t } = useI18n()
-  const onImageError = useContext(GalleryImageErrorContext)
+  const [failedUrl, setFailedUrl] = useState<string>()
 
-  if (!item.image_url) {
+  if (!item.image_url || failedUrl === item.image_url) {
     return (
       <div
         role='img'
@@ -49,7 +44,7 @@ export default function GalleryImage({
       height={height}
       className={className}
       loading={loading}
-      onError={onImageError ?? undefined}
+      onError={() => setFailedUrl(item.image_url)}
     />
   )
 }

@@ -4,7 +4,6 @@ import type { IconProps } from '@homielab/vui-react/icon'
 import { AnimatePresence } from 'framer-motion'
 import { useEffect, useId, useRef, useState, type ComponentType } from 'react'
 
-import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
 import {
   SelectorDropdown,
   SelectorTrigger
@@ -72,44 +71,41 @@ export default function PersonSelector({
 
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
-      {/* Its own photo addresses where the screen around it has none (the app) */}
-      <MemberAvatarUrls members={persons}>
-        <SelectorTrigger
-          currentPerson={currentPerson}
-          selectedId={selectedId}
-          showAllOption={showAllOption}
-          resolvedLabel={resolvedLabel}
-          resolvedAllOptionLabel={resolvedAllOptionLabel}
-          allOptionIcon={allOptionIcon}
-          resolvedPlaceholder={resolvedPlaceholder}
-          label={label}
-          isOpen={isOpen}
-          listId={listId}
-          buttonRef={buttonRef}
-          onToggle={() => setIsOpen(!isOpen)}
-        />
+      <SelectorTrigger
+        currentPerson={currentPerson}
+        selectedId={selectedId}
+        showAllOption={showAllOption}
+        resolvedLabel={resolvedLabel}
+        resolvedAllOptionLabel={resolvedAllOptionLabel}
+        allOptionIcon={allOptionIcon}
+        resolvedPlaceholder={resolvedPlaceholder}
+        label={label}
+        isOpen={isOpen}
+        listId={listId}
+        buttonRef={buttonRef}
+        onToggle={() => setIsOpen(!isOpen)}
+      />
 
-        <AnimatePresence>
-          {isOpen && (
-            <SelectorDropdown
-              showAllOption={showAllOption}
-              searchTerm={searchTerm}
-              onSearchTermChange={setSearchTerm}
-              resolvedAllOptionLabel={resolvedAllOptionLabel}
-              allOptionIcon={allOptionIcon}
-              selectedId={selectedId}
-              onSelect={handleSelect}
-              onClose={() => {
-                setIsOpen(false)
-                setSearchTerm('')
-                buttonRef.current?.focus()
-              }}
-              listId={listId}
-              filteredPersons={filteredPersons}
-            />
-          )}
-        </AnimatePresence>
-      </MemberAvatarUrls>
+      <AnimatePresence>
+        {isOpen && (
+          <SelectorDropdown
+            showAllOption={showAllOption}
+            searchTerm={searchTerm}
+            onSearchTermChange={setSearchTerm}
+            resolvedAllOptionLabel={resolvedAllOptionLabel}
+            allOptionIcon={allOptionIcon}
+            selectedId={selectedId}
+            onSelect={handleSelect}
+            onClose={() => {
+              setIsOpen(false)
+              setSearchTerm('')
+              buttonRef.current?.focus()
+            }}
+            listId={listId}
+            filteredPersons={filteredPersons}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -20,7 +20,6 @@ const alegreya = Alegreya({
   variable: '--font-alegreya'
 })
 
-/** `<html>` and `<body>` of both root layouts (`layout.cloud.tsx`, `layout.app.tsx`). */
 export default function RootDocument({
   lang,
   children

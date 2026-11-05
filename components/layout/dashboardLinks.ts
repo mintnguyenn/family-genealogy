@@ -3,15 +3,13 @@ import {
   BookOpenIcon,
   CalendarDaysIcon,
   ChartNoAxesColumnIcon,
-  CircleArrowUpIcon,
   DatabaseIcon,
   GitMergeIcon,
   ImageIcon,
   LayoutDashboardIcon,
   ListOrderedIcon,
   NetworkIcon,
-  ScrollTextIcon,
-  UsersIcon
+  ScrollTextIcon
 } from '@homielab/vui-react/icons'
 import type { ComponentType } from 'react'
 
@@ -45,38 +43,14 @@ export const MENU_LINKS: DashboardLink[] = [
   }
 ]
 
-export const UPGRADE_HREF = '/dashboard/upgrade'
-/** The web's page about the app; `useAppPage` of `useAppConfig()` says whether it exists. */
-export const USE_APP_HREF = '/dashboard/app'
-
-/** The page to manage users; `accounts` of `useAppConfig()` says whether it is offered. */
-export const USERS_HREF = '/dashboard/users'
-
-const ADMIN_LINKS: DashboardLink[] = [
-  { href: USERS_HREF, icon: UsersIcon, labelKey: 'manageUsers' },
+export const ADMIN_LINKS: DashboardLink[] = [
   {
     href: '/dashboard/lineage',
     icon: ListOrderedIcon,
     labelKey: 'lineageOrder'
   },
-  { href: '/dashboard/data', icon: DatabaseIcon, labelKey: 'backupRestore' },
-  { href: UPGRADE_HREF, icon: CircleArrowUpIcon, labelKey: 'upgrade' }
+  { href: '/dashboard/data', icon: DatabaseIcon, labelKey: 'backupRestore' }
 ]
-
-/** Account menu, for admins; pass `useAppConfig()`. */
-export function adminLinks({
-  upgradePage,
-  accounts
-}: {
-  upgradePage: boolean
-  accounts: boolean
-}): DashboardLink[] {
-  return ADMIN_LINKS.filter(
-    (link) =>
-      (upgradePage || link.href !== UPGRADE_HREF) &&
-      (accounts || link.href !== USERS_HREF)
-  )
-}
 
 /** Pages the search offers: the menu plus the ones reached from the dashboard. */
 export const SEARCH_LINKS: DashboardLink[] = [

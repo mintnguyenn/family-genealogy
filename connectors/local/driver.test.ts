@@ -20,6 +20,16 @@ const bodies = async () =>
   )
 
 describe('a batch', () => {
+  test('only counts direct changes when an update fires a trigger', async () => {
+    await driver.batch([
+      {
+        sql: 'CREATE TRIGGER copy_note AFTER UPDATE ON notes WHEN NEW.id = 1 BEGIN UPDATE notes SET body = NEW.body WHERE id = 2; END'
+      },
+      { sql: "UPDATE notes SET body = 'changed' WHERE id = 1", changes: 1 }
+    ])
+    expect(await bodies()).toEqual(['changed', 'changed'])
+  })
+
   test('writes every statement or none', async () => {
     expect(
       driver.batch([

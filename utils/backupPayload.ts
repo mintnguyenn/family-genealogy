@@ -247,7 +247,8 @@ export type Translator = (
 /** Returns a translated error message, or null when the payload is valid. */
 export function validateImportPayload(
   input: unknown,
-  t: Translator
+  t: Translator,
+  allowEmpty = false
 ): string | null {
   if (!input || typeof input !== 'object') return t('invalidData')
   const payload = input as Record<string, unknown>
@@ -265,7 +266,7 @@ export function validateImportPayload(
       version,
       supported: BACKUP_VERSION
     })
-  if (persons.length === 0) return t('emptyBackup')
+  if (!allowEmpty && persons.length === 0) return t('emptyBackup')
   if (persons.length > MAX_PERSONS)
     return t('tooManyPersons', { count: MAX_PERSONS })
   if (relationships.length > MAX_RELATIONSHIPS)

@@ -6,7 +6,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import DefaultAvatar from '@/components/member/DefaultAvatar'
-import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult, LifespanPerson } from '@/utils/familyStats'
@@ -70,35 +69,30 @@ export default function LifespanCard({
   const { t } = useI18n()
   if (lifespan.counted === 0 && !lifespan.oldestLiving) return null
   const maxAvg = Math.max(0, ...lifespan.byDecade.map((d) => d.average))
-  const people = [lifespan.longestLived, lifespan.oldestLiving].filter(
-    (person) => person !== null
-  )
   return (
     <Card role='none' className='*:block *:p-5 sm:*:p-8'>
       <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
         <HourglassIcon className='size-4 text-ink-muted' aria-hidden='true' />
         {t('lifespanTitle')}
       </h2>
-      <MemberAvatarUrls members={people}>
-        <dl className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
-          <div>
-            <dt className='text-sm text-ink-muted'>{t('lifespanAverage')}</dt>
-            <dd className='mt-1 text-base font-semibold text-ink'>
-              {lifespan.average != null
-                ? t('lifespanAge', { age: lifespan.average })
-                : '—'}
-            </dd>
-          </div>
-          <LifespanPersonRow
-            label={t('lifespanLongestLived')}
-            person={lifespan.longestLived}
-          />
-          <LifespanPersonRow
-            label={t('lifespanOldestLiving')}
-            person={lifespan.oldestLiving}
-          />
-        </dl>
-      </MemberAvatarUrls>
+      <dl className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
+        <div>
+          <dt className='text-sm text-ink-muted'>{t('lifespanAverage')}</dt>
+          <dd className='mt-1 text-base font-semibold text-ink'>
+            {lifespan.average != null
+              ? t('lifespanAge', { age: lifespan.average })
+              : '—'}
+          </dd>
+        </div>
+        <LifespanPersonRow
+          label={t('lifespanLongestLived')}
+          person={lifespan.longestLived}
+        />
+        <LifespanPersonRow
+          label={t('lifespanOldestLiving')}
+          person={lifespan.oldestLiving}
+        />
+      </dl>
       {lifespan.byDecade.length > 0 && (
         <>
           <h3 className='mt-6 mb-3 text-sm font-semibold text-ink-muted'>

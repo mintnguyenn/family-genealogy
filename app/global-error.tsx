@@ -4,13 +4,12 @@ import { useEffect } from 'react'
 
 import { globalErrorMessages } from '@/lib/i18n/globalErrorMessages'
 import { defaultLocale, getLocale, type Locale } from '@/lib/i18n/locales'
-import { readLocalLocale } from '@/lib/i18n/localLocale'
 
-// The language without a provider: the web's cookie, the app's setting on the device.
+// The language without a provider: read the web locale cookie directly.
 function currentLocale(): Locale {
   if (typeof document === 'undefined') return defaultLocale
   const cookie = /(?:^|; )locale=([^;]*)/.exec(document.cookie)
-  return cookie ? getLocale(decodeURIComponent(cookie[1])) : readLocalLocale()
+  return cookie ? getLocale(decodeURIComponent(cookie[1])) : defaultLocale
 }
 
 // Replaces the root layout when it fails, so it brings its own <html>, reads
@@ -93,6 +92,7 @@ export default function GlobalError({
               {messages.tryAgain}
             </button>
             {/* A plain link: the router may be what failed. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href='/'
               style={{

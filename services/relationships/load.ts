@@ -120,7 +120,7 @@ function computeRelationshipStats(
 
 /**
  * The avatar addresses of every relative, asked for at once. Never throws: when it fails
- * the list still shows and the photos fall back to `/api/avatar`.
+ * the list still shows with the local upload paths.
  */
 export function signRelationshipAvatars(
   files: FileStore,

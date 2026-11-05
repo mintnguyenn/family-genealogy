@@ -9,6 +9,7 @@ import UploadDropzone from '@/components/modal/UploadDropzone'
 import UploadFormFields from '@/components/modal/UploadFormFields'
 import UploadModalActions from '@/components/modal/UploadModalActions'
 import UploadTagField from '@/components/modal/UploadTagField'
+import { LOCAL_USER_ID } from '@/core'
 import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { sameIds } from '@/core/gallery/galleryTags'
 import { validateGallerySource } from '@/core/gallery/imageUpload'
@@ -137,8 +138,6 @@ export default function UploadModal({
 
       // 2. Save to database (removes the new file if this fails, and the
       // replaced file once it succeeds)
-      const session = await connector.session.current()
-
       const savedId = await saveGalleryItem(connector, {
         initialData,
         fields: {
@@ -148,7 +147,7 @@ export default function UploadModal({
         },
         imagePath: finalPath,
         uploadedPath: file ? finalPath : null,
-        createdBy: session?.user.id
+        createdBy: LOCAL_USER_ID
       })
 
       // 3. Tags: only when they changed, so a photo without tags never

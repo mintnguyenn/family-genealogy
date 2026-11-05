@@ -8,7 +8,6 @@ import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 
-import { displayDay } from '@/components/data/BackupNotice'
 import { DataCard } from '@/components/data/DataTool'
 import ExportActions, {
   type ExportFormat
@@ -24,7 +23,6 @@ import { ZipFormatError } from '@/core/backup/zipArchive'
 import type { GedcomImportStats } from '@/core/gedcom'
 import { needsLineageOrder } from '@/core/gedcom/lineageHint'
 import { useAllPersons } from '@/hooks/useAllPersons'
-import { noteBackup, useBackupLog } from '@/lib/app/backupLog'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -84,8 +82,7 @@ const treeOf = (payload: ImportPayload) => ({
 export default function DataImportExport() {
   const { t, locale } = useI18n()
   const connector = useConnector()
-  const { session, backupReminder } = useAppConfig()
-  const { lastBackup } = useBackupLog()
+  const { session } = useAppConfig()
   // Photos read (backup) or restored so far.
   const [photoProgress, setPhotoProgress] = useState<{
     done: number
@@ -159,12 +156,7 @@ export default function DataImportExport() {
           data,
           (done, total) => setPhotoProgress({ done, total })
         )
-        const saved = await saveFile(
-          built.archive,
-          `giapha-backup-${formatIsoDay()}.zip`
-        )
-        // The whole tree with its photos, saved: what the backup reminder waits for.
-        if (saved && !rootParam) noteBackup()
+        await saveFile(built.archive, `giapha-backup-${formatIsoDay()}.zip`)
         if (built.missing.length > 0) {
           setExportWarning(
             t('backupPhotosMissing', {
@@ -474,13 +466,6 @@ export default function DataImportExport() {
             rootId={exportRootId}
             onRootChange={setExportRootId}
           />
-          {backupReminder && (
-            <p className='mt-2 text-sm text-ink-muted'>
-              {lastBackup
-                ? t('lastBackupOnDevice', { date: displayDay(lastBackup) })
-                : t('lastBackupNone')}
-            </p>
-          )}
 
           {isExporting && photoProgress && photoProgress.total > 0 ? (
             <p role='status' className='mt-3 text-sm text-ink-muted'>

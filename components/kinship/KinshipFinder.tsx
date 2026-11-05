@@ -66,10 +66,10 @@ export default function KinshipFinder({
   // `undefined` = not chosen yet (neither in the URL nor by the user): the
   // saved selection is shown instead.
   const [chosenP1, setP1Id] = useState<string | null | undefined>(
-    () => searchParams.get('p1') ?? undefined
+    () => searchParams?.get('p1') ?? undefined
   )
   const [chosenP2, setP2Id] = useState<string | null | undefined>(
-    () => searchParams.get('p2') ?? undefined
+    () => searchParams?.get('p2') ?? undefined
   )
   // "I am" is remembered per family tree: the latest remembered member who
   // is in this tree (utils/kinshipMe.ts).
@@ -116,7 +116,7 @@ export default function KinshipFinder({
     setP1Id(nextP1)
     setP2Id(nextP2)
 
-    const params = new URLSearchParams(searchParams.toString())
+    const params = new URLSearchParams(searchParams?.toString())
     if (nextP1) params.set('p1', nextP1)
     else params.delete('p1')
     if (nextP2) params.set('p2', nextP2)

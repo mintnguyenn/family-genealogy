@@ -35,7 +35,7 @@ async function duplicates() {
     full_name: 'An',
     gender: 'male',
     birth_year: 1950,
-    avatar_url: 'drop/photo.jpg'
+    avatar_url: 'drop_photo.jpg'
   })
   const spouse = await add({ full_name: 'Spouse', gender: 'female' })
   await relationshipsRepository(db.gateway).create([
@@ -47,7 +47,7 @@ async function duplicates() {
     person_id: drop,
     phone_number: '0900'
   })
-  await db.files.upload('avatars', 'drop/photo.jpg', new Blob(['x']), {
+  await db.files.upload('avatars', 'drop_photo.jpg', new Blob(['x']), {
     contentType: 'image/jpeg'
   })
   return { father, keep, drop, spouse }
@@ -83,9 +83,9 @@ describe('merging two members', () => {
     expect(await persons.get(keep)).toMatchObject({
       note: 'kept',
       birth_year: 1950,
-      avatar_url: 'drop/photo.jpg'
+      avatar_url: 'drop_photo.jpg'
     })
-    expect(db.stored.has('avatars/drop/photo.jpg')).toBe(true)
+    expect(db.stored.has('avatars/drop_photo.jpg')).toBe(true)
     const links = await relationshipsRepository(db.gateway).list([
       'type',
       'person_a',
@@ -110,10 +110,10 @@ describe('merging two members', () => {
   test('an avatar the kept member does not take over is removed', async () => {
     const { keep, drop } = await duplicates()
     await personsRepository(db.gateway).update(keep, {
-      avatar_url: 'keep/own.jpg'
+      avatar_url: 'keep_own.jpg'
     })
     await mergeMembers(db, keep, drop)
-    expect(db.stored.has('avatars/drop/photo.jpg')).toBe(false)
+    expect(db.stored.has('avatars/drop_photo.jpg')).toBe(false)
   })
 
   test('a member that is gone fails the merge and changes nothing', async () => {

@@ -3,13 +3,8 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 
 import { MemberListContext } from '@/context/memberListViewContext'
-import type { Profile } from '@/core/types'
+import { LOCAL_USER_ID } from '@/core'
 import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
-import {
-  LOCAL_APP_FEATURES,
-  WEB_FEATURES,
-  type AppFeatures
-} from '@/lib/data/appFeatures'
 import { messages } from '@/lib/i18n/messages'
 import { ICS_REMIND_CHOICES } from '@/utils/icsExport'
 import { browserPage } from '@/utils/testing/browserPage'
@@ -149,13 +144,9 @@ test('the member list panel clears a filter only when one is on, and stays open'
 })
 
 describe('HeaderMenu', () => {
-  const EMAIL = 'van@example.com'
-  const show = async (features: AppFeatures, placement?: 'header' | 'bar') => {
-    const [{ default: HeaderMenu }, { UserProvider }] = await Promise.all([
-      import('@/components/layout/HeaderMenu'),
-      import('@/components/layout/UserProvider')
-    ])
-    const profile = { role: 'admin', is_active: true } as Profile
+  const show = async (isAdmin: boolean, placement?: 'header' | 'bar') => {
+    const { default: HeaderMenu } =
+      await import('@/components/layout/HeaderMenu')
     await page.render(
       <AppRouterContext.Provider value={router}>
         <AppConfigProvider
@@ -163,39 +154,38 @@ describe('HeaderMenu', () => {
             siteName: 'Họ Vạn',
             shortName: 'Vạn',
             locale: 'vi',
-            ...features,
-            session: { userId: 'u1', isAdmin: true, isEditor: true }
+            session: {
+              userId: isAdmin ? LOCAL_USER_ID : 'guest',
+              isAdmin,
+              isEditor: isAdmin,
+              isGuest: !isAdmin
+            }
           }}>
-          <UserProvider
-            user={{ id: 'u1', email: features.accounts ? EMAIL : null }}
-            profile={profile}>
-            <HeaderMenu placement={placement} />
-          </UserProvider>
+          <HeaderMenu placement={placement} />
         </AppConfigProvider>
-      </AppRouterContext.Provider>,
-      { accounts: features.accounts ? ({} as never) : null }
+      </AppRouterContext.Provider>
     )
   }
 
-  test('with accounts it starts with the e-mail and ends with sign out', async () => {
-    await show(WEB_FEATURES)
-    const panel = await open(vi.account)
-    expect(panel.textContent).toStartWith(`${vi.account}${EMAIL}`)
+  test('the admin menu includes data management and sign out', async () => {
+    await show(true)
+    const panel = await open(vi.menu)
     expect(panel.textContent).toContain(vi.admin)
+    expect(panel.querySelector('a[href="/dashboard/data"]')).not.toBeNull()
     expect(panel.textContent).toEndWith(vi.logout)
   })
 
-  test('without accounts it has no account block and keeps the rest', async () => {
-    await show(LOCAL_APP_FEATURES, 'bar')
+  test('the guest menu shows the family tree without admin actions', async () => {
+    await show(false, 'bar')
     const panel = await open(vi.navMore)
     expect(panel.textContent).not.toContain(vi.logout)
-    expect(panel.textContent).not.toStartWith(vi.account)
-    expect(panel.textContent).toContain(vi.admin)
-    expect(panel.querySelector('a[href="/trees"]')).not.toBeNull()
+    expect(panel.textContent).not.toContain(vi.admin)
+    expect(panel.querySelector('a[href="/dashboard/data"]')).toBeNull()
+    expect(panel.querySelector('a[href="/dashboard/members"]')).not.toBeNull()
   })
 
   test('one text size always stays chosen', async () => {
-    await show(LOCAL_APP_FEATURES)
+    await show(false)
     const panel = await open(vi.menu)
     const chosen = () =>
       [...panel.querySelectorAll('[aria-pressed=true]')].map((el) =>

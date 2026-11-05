@@ -1,9 +1,10 @@
 name: Test
 
-# Release tags only (Boss 2026-11-21: no CI on push to main).
 on:
   push:
+    branches: [dev, master]
     tags: ['v*']
+  pull_request:
   workflow_dispatch:
 
 permissions:

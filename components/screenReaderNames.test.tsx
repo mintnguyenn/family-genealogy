@@ -16,7 +16,7 @@ const person = {
   id: 'p1',
   full_name: 'Nguyễn Văn An',
   gender: 'male',
-  avatar_url: 'p1/a.jpg',
+  avatar_url: '/uploads/avatars/p1.jpg',
   birth_year: 1950,
   is_deceased: false
 } as unknown as Person

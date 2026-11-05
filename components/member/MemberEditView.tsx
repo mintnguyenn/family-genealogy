@@ -22,7 +22,7 @@ const backButton = buttonProps({ variant: 'quiet', iconOnly: true })
 /** The edit form of the member whose id is in the address (`?id=`). */
 export default function MemberEditView() {
   const { session } = useAppConfig()
-  const id = useSearchParams().get('id') ?? ''
+  const id = useSearchParams()?.get('id') ?? ''
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
   if (!session.isEditor)

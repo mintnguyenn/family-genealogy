@@ -6,11 +6,18 @@ import Link from 'next/link'
 
 import HeaderMenu from '@/components/layout/HeaderMenu'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import { useUser } from '@/components/layout/UserProvider'
 import GlobalMemberSearch from '@/components/member/GlobalMemberSearch'
+import LoginModal from '@/components/modal/LoginModal'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 
-export default function DashboardHeader() {
+export default function DashboardHeader({
+  loginEnabled
+}: {
+  loginEnabled: boolean
+}) {
+  const { isAdmin } = useUser()
   const { t } = useI18n()
   const { siteName, shortName } = useAppConfig()
   return (
@@ -52,6 +59,7 @@ export default function DashboardHeader() {
               toLightLabel={t('themeToLight')}
             />
           </div>
+          {loginEnabled && !isAdmin && <LoginModal />}
           <div className='hidden sm:block'>
             <HeaderMenu />
           </div>

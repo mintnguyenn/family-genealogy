@@ -10,41 +10,6 @@ export interface AppConfig {
   siteName: string
   shortName: string
   locale: Locale
-  /**
-   * The administrator upgrades the database on `/dashboard/upgrade`, a page of the web's
-   * server. The app has no such page: it upgrades the device's database when it opens it.
-   */
-  upgradePage: boolean
-  /**
-   * The data is on this device only, so the app reminds its user to back up and shows when
-   * they last did. Not on the web: the family's server is backed up by whoever hosts it.
-   */
-  backupReminder: boolean
-  /**
-   * The app keeps several family trees and has a page to switch between them (`/trees`).
-   * The web serves one family.
-   */
-  treesPage: boolean
-  /**
-   * The web has a page that sends its members to the app (`/dashboard/app`): where to get
-   * it and this site's address. The app has no use for it.
-   */
-  useAppPage: boolean
-  /**
-   * People sign in to the data source: there is a sign-out button and a page to manage
-   * users. A family tree on the device has one fixed user and neither of them.
-   */
-  accounts: boolean
-  /**
-   * The web's server hands out a member's photo at `/api/avatar` when the page holds no
-   * address for it. The app has no server: a photo without an address shows the placeholder.
-   */
-  avatarRoute: boolean
-  /**
-   * Where signing out leads. Not set: `/login`, the web's page. The app connected to a
-   * family's site has its own sign-in screen.
-   */
-  signedOutPage?: string
   session: {
     userId: string
     isAdmin: boolean
@@ -57,10 +22,6 @@ export interface AppConfig {
 
 const AppConfigContext = createContext<AppConfig | null>(null)
 
-/**
- * Mounted by whoever starts the app: the server layout on the web (environment and
- * signed-in user), the shell on a device.
- */
 export function AppConfigProvider({
   value,
   children
@@ -79,17 +40,4 @@ export function useAppConfig(): AppConfig {
   const config = useContext(AppConfigContext)
   if (!config) throw new Error('No AppConfigProvider above this component')
   return config
-}
-
-/**
- * Whether a photo may be asked from `/api/avatar`. Yes where no provider is mounted: only
- * the web has pages outside the dashboard.
- */
-export function useAvatarRoute(): boolean {
-  return useContext(AppConfigContext)?.avatarRoute ?? true
-}
-
-/** Where signing out leads; `/login` where no provider says otherwise. */
-export function useSignedOutPage(): string {
-  return useContext(AppConfigContext)?.signedOutPage ?? '/login'
 }

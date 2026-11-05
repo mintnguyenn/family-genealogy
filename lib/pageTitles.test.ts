@@ -8,15 +8,15 @@ import { PAGE_TITLES, pageTitleKey } from './pageTitles'
 
 const root = path.join(import.meta.dir, '..')
 
-/** The address of every page both builds have: a plain `page.tsx`. */
+/** The address of each dashboard `page.tsx`. */
 function sharedPages() {
-  return [...new Glob('app/**/page.tsx').scanSync(root)].map(
+  return [...new Glob('app/dashboard/**/page.tsx').scanSync(root)].map(
     (file) => '/' + path.dirname(file).split(path.sep).slice(1).join('/')
   )
 }
 
 describe('page titles', () => {
-  test('every page of both builds has one', () => {
+  test('every dashboard page has one', () => {
     const pages = sharedPages()
     expect(pages.length).toBeGreaterThan(0)
     expect(pages.filter((page) => !(page in PAGE_TITLES))).toEqual([])

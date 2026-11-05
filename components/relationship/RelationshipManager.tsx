@@ -115,7 +115,7 @@ export default function RelationshipManager({
         personId,
         t
       )
-      // Signed before the list shows, so no photo starts on `/api/avatar`.
+      // Resolve all photos before the list shows.
       const signed = inAvatarProvider
         ? NO_SIGNED_AVATAR_URLS
         : await signRelationshipAvatars(connector.files, relationships)

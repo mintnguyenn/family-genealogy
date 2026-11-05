@@ -109,7 +109,7 @@ describe('work in progress keeps the dialog open', () => {
           created_by: null
         }}
       />,
-      { session: { current: never } } as unknown as Partial<Connector>
+      { gateway: { update: never } } as unknown as Partial<Connector>
     )
     await page.clickButton(dict.saveChanges)
     await closeAttempts()

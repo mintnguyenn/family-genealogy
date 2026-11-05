@@ -9,6 +9,8 @@ export function bunSqliteDriver(
   const db = new Database(path)
   db.run('PRAGMA foreign_keys = ON')
   db.run('PRAGMA case_sensitive_like = ON')
+  // Bun's run().changes can count trigger writes. Only the direct rows matter.
+  const directChanges = db.query<{ n: number }, []>('SELECT changes() AS n')
   return {
     async query(sql, params) {
       const statement = db.prepare(sql)
@@ -21,10 +23,11 @@ export function bunSqliteDriver(
     async batch(statements) {
       db.transaction(() => {
         statements.forEach(({ sql, params = [], changes }, index) => {
-          const done = db.run(sql, [...params])
-          if (changes !== undefined && done.changes !== changes) {
-            throw new BatchChangesError(index, changes, done.changes)
-          }
+          db.run(sql, [...params])
+          if (changes === undefined) return
+          const actual = directChanges.get()!.n
+          if (actual !== changes)
+            throw new BatchChangesError(index, changes, actual)
         })
       })()
     },

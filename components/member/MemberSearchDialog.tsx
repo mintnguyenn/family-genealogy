@@ -23,7 +23,7 @@ import {
 } from 'react'
 
 import {
-  adminLinks,
+  ADMIN_LINKS,
   SEARCH_LINKS,
   type DashboardLink
 } from '@/components/layout/dashboardLinks'
@@ -39,7 +39,6 @@ import {
 } from '@/core/members/memberSearch'
 import { normalizeSearchText } from '@/core/members/search'
 import { useDialogClose } from '@/hooks/useDialogClose'
-import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository } from '@/repositories'
@@ -105,7 +104,6 @@ function MemberSearch({
 }) {
   const { t } = useI18n()
   const { isAdmin } = useUser()
-  const config = useAppConfig()
   const { gateway } = useConnector()
   const router = useRouter()
   const [query, setQuery] = useState('')
@@ -153,7 +151,7 @@ function MemberSearch({
   if (typed) {
     const q = normalizeSearchText(typed)
     const pages = (
-      isAdmin ? [...SEARCH_LINKS, ...adminLinks(config)] : SEARCH_LINKS
+      isAdmin ? [...SEARCH_LINKS, ...ADMIN_LINKS] : SEARCH_LINKS
     ).filter((link) =>
       ` ${normalizeSearchText(t(link.labelKey))}`.includes(` ${q}`)
     )

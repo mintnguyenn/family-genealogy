@@ -14,5 +14,5 @@ export function getGalleryStoragePath(value: string): string {
     // The value is already a storage path.
   }
 
-  return value.replace(/^\/+/, '')
+  return value.replace(/^\/+/, '').replace(/^uploads\/gallery\//, '')
 }

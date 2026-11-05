@@ -6,7 +6,6 @@ import { useMemo } from 'react'
 
 import GalleryClient from '@/components/gallery/GalleryClient'
 import LoadingComponent from '@/components/layout/LoadingComponent'
-import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
 import { GallerySigningError, parseGalleryPage } from '@/core/gallery/gallery'
 import {
   parseGalleryMember,
@@ -27,9 +26,9 @@ export default function GalleryView() {
   const { t } = useI18n()
   const { session } = useAppConfig()
   const params = useSearchParams()
-  const page = parseGalleryPage(params.get('page') ?? undefined)
-  const memberId = parseGalleryMember(params.get('member') ?? undefined)
-  const photoId = parseGalleryPhoto(params.get('photo') ?? undefined)
+  const page = parseGalleryPage(params?.get('page') ?? undefined)
+  const memberId = parseGalleryMember(params?.get('member') ?? undefined)
+  const photoId = parseGalleryPhoto(params?.get('photo') ?? undefined)
 
   const resource = useMemo(() => galleryPage(page, memberId), [page, memberId])
   const gallery = useData(resource)
@@ -56,19 +55,16 @@ export default function GalleryView() {
 
   return (
     <main className={MAIN}>
-      {/* One request for the photos of every member the filter and the tags offer */}
-      <MemberAvatarUrls members={pickers.data.persons} wholeList>
-        <GalleryClient
-          items={gallery.data.items}
-          page={gallery.data.page}
-          pageCount={gallery.data.pageCount}
-          total={gallery.data.total}
-          isAdmin={session.isAdmin}
-          persons={pickers.data.persons}
-          memberId={memberId}
-          photoId={photoId}
-        />
-      </MemberAvatarUrls>
+      <GalleryClient
+        items={gallery.data.items}
+        page={gallery.data.page}
+        pageCount={gallery.data.pageCount}
+        total={gallery.data.total}
+        isAdmin={session.isAdmin}
+        persons={pickers.data.persons}
+        memberId={memberId}
+        photoId={photoId}
+      />
     </main>
   )
 }

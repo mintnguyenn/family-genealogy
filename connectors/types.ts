@@ -8,7 +8,6 @@ import type {
   TableName
 } from '@/core'
 import type { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
-import type { AdminUserData, Profile, UserRole } from '@/core/types'
 
 // The interface every data source implements. It speaks in tables, columns and structured
 // filters only: no SQL and no PostgREST filter strings cross it, so a repository written
@@ -298,99 +297,10 @@ export interface Queries {
   ): Promise<{ rows: Row<'gallery_items'>[]; total: number }>
 }
 
-/**
- * What a data source can do beyond its tables, known only at run time: screens ask the
- * connector, never an environment variable or the build.
- */
-export interface Capabilities {
-  /** Several people sign in, each with a role, and new accounts wait for approval. */
-  accounts: boolean
-}
-
-/** Who is using the app. */
-export interface SessionUser {
-  id: string
-  email: string | null
-}
-
-export interface CurrentSession {
-  user: SessionUser
-  /** `null`: the account has no profile yet, or it could not be read. */
-  profile: Profile | null
-}
-
-export interface Session {
-  /** The signed-in user, checked with the data source; `null` when nobody is signed in. */
-  current(): Promise<CurrentSession | null>
-}
-
-/**
- * Why a sign-in or sign-up was refused, as the data source says it (`utils/authErrors.ts`
- * turns it into a message).
- */
-export interface AccountFailure {
-  code?: string
-  message: string
-}
-
-export interface SignInResult {
-  /** True when the user is signed in now. A sign-up may still wait for the email's link. */
-  signedIn: boolean
-  error: AccountFailure | null
-}
-
-export interface NewAccount {
-  email: string
-  password: string
-  role: UserRole
-  active: boolean
-}
-
-/**
- * Sign-in and the accounts of the people who may. Only a data source with
- * `capabilities.accounts` has it. A refused sign-in is an answer (`error`), not a rejection;
- * `signOut` and the administrator's methods reject with a `ConnectorError`.
- */
-export interface Accounts {
-  signIn(email: string, password: string): Promise<SignInResult>
-  /** `confirmUrl`: where the link of the confirmation email leads. */
-  signUp(
-    email: string,
-    password: string,
-    confirmUrl: string
-  ): Promise<SignInResult>
-  /** Leaves the page for the provider's sign-in, which comes back to `redirectTo`. */
-  signInWith(
-    provider: 'google' | 'facebook',
-    redirectTo: string
-  ): Promise<{ error: AccountFailure | null }>
-  signOut(): Promise<void>
-
-  /** Every account; administrators only, like the methods below. */
-  list(): Promise<AdminUserData[]>
-  create(account: NewAccount): Promise<void>
-  setRole(userId: string, role: UserRole): Promise<void>
-  /** An inactive account signs in but sees nothing. */
-  setActive(userId: string, active: boolean): Promise<void>
-  remove(userId: string): Promise<void>
-
-  /**
-   * The one shared account that only reads: whether it can sign in now. `null` when the
-   * data source has no such account yet (a database that was not upgraded).
-   */
-  guest(): Promise<{ enabled: boolean } | null>
-  /** On: `password` is set each time (the first time creates the account). Off: locked. */
-  setGuest(enabled: boolean, password?: string): Promise<void>
-}
-
-/** Everything one data source offers. */
+/** Everything the workbook and its adjacent uploads offer. */
 export interface Connector {
   gateway: Gateway
   queries: Queries
   files: FileStore
   procedures: Procedures
-  session: Session
-  /** `null` exactly when `capabilities.accounts` is false. */
-  accounts: Accounts | null
-  capabilities: Capabilities
 }

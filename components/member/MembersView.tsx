@@ -18,7 +18,7 @@ import { parseViewMode } from '@/utils/viewMode'
 
 /**
  * The family as a tree, a mind map, bubbles or a list, loaded in the browser. One request
- * signs every avatar of the page instead of one `/api/avatar` round trip per member.
+ * resolves every avatar of the page in one call.
  */
 export default function MembersView() {
   const { session } = useAppConfig()
@@ -26,8 +26,8 @@ export default function MembersView() {
   const searchParams = useSearchParams()
   const { data, error } = useData(familyTree)
 
-  const view = searchParams.get('view')
-  const rootId = searchParams.get('rootId')
+  const view = searchParams?.get('view')
+  const rootId = searchParams?.get('rootId')
   // Without a root in the address, or with one that is gone, open on the earliest ancestor.
   const initialRootId = useMemo(() => {
     if (!data) return null
@@ -47,7 +47,7 @@ export default function MembersView() {
       <MemberListProvider
         initialView={view === null ? undefined : parseViewMode(view)}
         initialRootId={initialRootId}
-        initialShowAvatar={searchParams.get('avatar') !== 'hide'}>
+        initialShowAvatar={searchParams?.get('avatar') !== 'hide'}>
         {/* The page shows no title of its own: the views are the page. */}
         <h1 className='sr-only'>{t('familyTree')}</h1>
         <ViewToggle />

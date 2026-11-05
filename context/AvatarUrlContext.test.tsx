@@ -4,36 +4,30 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { AvatarUrlProvider, useAvatarUrl } from '@/context/AvatarUrlContext'
 import type { SignedAvatarUrls } from '@/core/members/avatar'
 
-const SIGNED = 'https://files.example/p1_an.jpg?token=1'
+const SIGNED = '/uploads/avatars/p1_an.jpg?v=1'
 
 function Shown({ avatar }: { avatar: string }) {
   return <>{useAvatarUrl()(avatar) ?? 'placeholder'}</>
 }
 
-const shown = (signed: Record<string, string>, pending: boolean) => {
+const shown = (signed: Record<string, string>) => {
   const signedUrls: SignedAvatarUrls = {
     urls: signed,
     expiresAt: Date.now() + 60 * 60 * 1000
   }
-  // No AppConfigProvider above: `/api/avatar` exists, as on the web.
   return renderToStaticMarkup(
-    <AvatarUrlProvider signedUrls={signedUrls} pending={pending}>
+    <AvatarUrlProvider signedUrls={signedUrls}>
       <Shown avatar='p1_an.jpg' />
     </AvatarUrlProvider>
   ).replaceAll('&amp;', '&')
 }
 
-describe('a list whose addresses are on their way', () => {
-  test('a photo waits as the placeholder instead of asking /api/avatar', () => {
-    expect(shown({}, true)).toBe('placeholder')
-  })
-
+describe('a list of avatars', () => {
   test('a photo that already has its address keeps it', () => {
-    expect(shown({ 'p1_an.jpg': SIGNED }, true)).toBe(SIGNED)
+    expect(shown({ 'p1_an.jpg': SIGNED })).toBe(SIGNED)
   })
 
-  test('once they are there, a photo left without one asks /api/avatar', () => {
-    expect(shown({ 'p1_an.jpg': SIGNED }, false)).toBe(SIGNED)
-    expect(shown({}, false)).toStartWith('/api/avatar?')
+  test('a photo without a loaded address uses its local path', () => {
+    expect(shown({})).toBe('/uploads/avatars/p1_an.jpg')
   })
 })

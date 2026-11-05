@@ -75,33 +75,6 @@ const ICONS = {
       <path className={SOLID} d='M9 38l10-12 6 6 5-7 9 13z' />
     </>
   ),
-  /** The app: a phone with a small tree on it. */
-  app: (
-    <>
-      <rect className={SOFT} x='12' y='3' width='24' height='42' rx='5' />
-      <path d='M24 26v10M19 36h10M21 8h6' />
-      <circle className={SOLID} cx='24' cy='21' r='7' />
-    </>
-  ),
-  /** Users: a person and the key they hold. */
-  users: (
-    <>
-      <circle cx='15' cy='14' r='6.5' />
-      <path className={SOFT} d='M3 42c0-8 5-14 12-14s12 6 12 14z' />
-      <path
-        className='stroke-primary'
-        strokeWidth='4'
-        d='M38 24v20M38 35h6M38 43h6'
-      />
-      <circle
-        className='stroke-primary'
-        strokeWidth='4'
-        cx='38'
-        cy='17'
-        r='5'
-      />
-    </>
-  ),
   /** Lineage order: generations numbered one under the other. */
   lineage: (
     <>
@@ -130,14 +103,6 @@ const ICONS = {
         rx='1.5'
       />
       <path className={SOLID} d='M21 2h6v8h5.5L24 20l-8.5-10H21z' />
-    </>
-  ),
-  /** Upgrade: an arrow rising from stacked layers. */
-  upgrade: (
-    <>
-      <path className={SOFT} d='M24 22l20 8.5L24 39 4 30.5z' />
-      <path d='M4 37.5L24 46l20-8.5' />
-      <path className={SOLID} d='M24 2l8.5 10H27v8h-6v-8h-5.5z' />
     </>
   )
 } satisfies Record<string, ReactNode>

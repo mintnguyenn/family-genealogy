@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test'
 
-import { isMissingDatabaseFunction } from '@/connectors/cloud/missingFunction'
 import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
 import {
   buildDescendantGenerationUpdates,
@@ -122,14 +121,5 @@ describe('buildLineageUpdates', () => {
       { id: 'a', generation: 2, birth_order: 1, is_in_law: true },
       { id: 'c', generation: 2 }
     ])
-  })
-})
-
-describe('isMissingDatabaseFunction', () => {
-  it('recognises a function that does not exist yet', () => {
-    expect(isMissingDatabaseFunction({ code: 'PGRST202' })).toBe(true)
-    expect(isMissingDatabaseFunction({ code: '42883' })).toBe(true)
-    expect(isMissingDatabaseFunction({ code: 'P0002' })).toBe(false)
-    expect(isMissingDatabaseFunction(null)).toBe(false)
   })
 })

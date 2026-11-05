@@ -14,14 +14,7 @@ export interface AvatarRef {
   updated_at?: string | null
 }
 
-/**
- * The addresses of the avatars of a page, asked for at once instead of one `/api/avatar`
- * round trip per photo. The data source decides who may see them; on the server, call it
- * only after checking that the user's profile is active, because Supabase hands a signed
- * URL out again without asking storage, until the avatar's `updated_at` changes. Values
- * that are not a path of the avatars bucket are dropped. Never throws: an avatar without
- * an address, and all of them when the request fails, fall back to `/api/avatar`.
- */
+/** Resolve the addresses of all avatars in a single file-store request. */
 export async function signAvatarUrls(
   files: FileStore,
   avatars: Iterable<AvatarRef>
@@ -39,23 +32,6 @@ export async function signAvatarUrls(
     console.error('Cannot sign avatar URLs:', err)
     return NO_SIGNED_AVATAR_URLS
   }
-}
-
-/**
- * The same for a part of a screen that no loader signed for, such as a person picker. It
- * never asks below addresses a screen already holds. Otherwise it asks where a photo would
- * have no address (the data source has no `/api/avatar` route: the app), and, with
- * `wholeList`, also where the route exists: a list of members long enough that one request
- * for all of them beats one `/api/avatar` request per row shown.
- */
-export async function signAvatarUrlsWhereNeeded(
-  files: FileStore,
-  avatars: Iterable<AvatarRef>,
-  screen: { avatarRoute: boolean; inProvider: boolean; wholeList?: boolean }
-): Promise<SignedAvatarUrls> {
-  if (screen.inProvider) return NO_SIGNED_AVATAR_URLS
-  if (screen.avatarRoute && !screen.wholeList) return NO_SIGNED_AVATAR_URLS
-  return signAvatarUrls(files, avatars)
 }
 
 /**

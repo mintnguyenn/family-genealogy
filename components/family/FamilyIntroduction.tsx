@@ -126,7 +126,6 @@ export default function FamilyIntroduction({
             className='text-base leading-relaxed break-words whitespace-pre-line text-ink *:block *:p-5 sm:*:p-8'>
             {introduction}
           </Card>
-          <p className='text-small text-ink-muted'>{t('footerDisclaimer')}</p>
           {editButton}
         </>
       ) : (

@@ -1,25 +1,5 @@
 export type Gender = 'male' | 'female' | 'other'
 export type RelationshipType = 'marriage' | 'biological_child' | 'adopted_child'
-export type UserRole = 'admin' | 'editor' | 'member'
-
-export interface Profile {
-  id: string
-  role: UserRole
-  is_active: boolean
-  /** The shared read-only account; absent in a database from before it. */
-  is_guest?: boolean
-  created_at: string
-  updated_at: string
-}
-
-export interface AdminUserData {
-  id: string
-  email: string
-  role: UserRole
-  is_active: boolean
-  created_at: string
-}
-
 export interface Person {
   id: string
   full_name: string

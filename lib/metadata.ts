@@ -5,45 +5,36 @@ import type { Locale } from '@/lib/i18n/messages'
 import { APPLE_TOUCH_ICON, MANIFEST_PATH } from '@/lib/manifest'
 
 const OG_IMAGE = {
-  url: '/og-image.png',
-  width: 1200,
-  height: 630,
+  url: '/icon.png',
+  width: 512,
+  height: 512,
   alt: config.siteName
 }
 
-/**
- * Title, description, canonical URL and Open Graph / Twitter tags of a public
- * page. `title` omitted = the site name; `path` omitted = no canonical URL
- * (the root layout's defaults).
- */
 export function publicPageMetadata({
-  title,
   description,
   path,
   locale
 }: {
-  title?: string
   description: string
   path?: string
   locale: Locale
 }): Metadata {
-  const fullTitle = title ? `${title} | ${config.siteName}` : config.siteName
   return {
-    ...(title ? { title } : {}),
     description,
     ...(path ? { alternates: { canonical: path } } : {}),
     openGraph: {
       type: 'website',
       siteName: config.siteName,
-      title: fullTitle,
+      title: config.siteName,
       description,
       ...(path ? { url: path } : {}),
       locale: locale === 'en' ? 'en_US' : 'vi_VN',
       images: [OG_IMAGE]
     },
     twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
+      card: 'summary',
+      title: config.siteName,
       description,
       images: [OG_IMAGE.url]
     }
@@ -64,7 +55,7 @@ export function rootMetadata({
   return {
     metadataBase: new URL(config.siteUrl),
     applicationName: config.siteName,
-    title: { default: config.siteName, template: `%s | ${config.siteName}` },
+    title: { default: config.siteName, template: '%s | SNYT' },
     manifest: MANIFEST_PATH,
     icons: { apple: APPLE_TOUCH_ICON },
     ...publicPageMetadata({ description, locale })

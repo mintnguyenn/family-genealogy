@@ -218,7 +218,7 @@ export default function LineageBookView({
             )}
           </div>
 
-          {total === 0 ? (
+          {total === 0 && (
             <div className='mt-6'>
               <EmptyState
                 headingLevel={2}
@@ -232,10 +232,6 @@ export default function LineageBookView({
                 }
               />
             </div>
-          ) : (
-            <p className='mx-auto mt-8 max-w-[42rem] text-small text-ink-muted print:hidden'>
-              {t('footerDisclaimer')}
-            </p>
           )}
 
           {isAdmin && (

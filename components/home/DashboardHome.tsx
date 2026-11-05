@@ -7,12 +7,6 @@ import {
 } from '@/components/home/FeatureCards'
 import { cardSpan, FEATURE_GRID } from '@/components/home/featureGrid'
 import TodayCard from '@/components/home/TodayCard'
-import {
-  UPGRADE_HREF,
-  USE_APP_HREF,
-  USERS_HREF
-} from '@/components/layout/dashboardLinks'
-import { hasAppLinks } from '@/lib/appLinks'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { eventSources } from '@/lib/data/resources'
@@ -26,7 +20,7 @@ import { computeEvents, filterVisibleEvents } from '@/utils/eventHelpers'
  */
 export default function DashboardHome() {
   const { t } = useI18n()
-  const { session, upgradePage, useAppPage, accounts } = useAppConfig()
+  const { session } = useAppConfig()
   const { isAdmin } = session
   const { data, error } = useData(eventSources)
   // The route's error screen; its "try again" starts a fresh load.
@@ -39,7 +33,7 @@ export default function DashboardHome() {
     : []
 
   /* ── Feature lists ────────────────────────────────────────────── */
-  const allFamilyFeatures: Feature[] = [
+  const familyFeatures: Feature[] = [
     {
       title: t('familyIntroTitle'),
       description: t('familyIntroDescriptionShort'),
@@ -69,26 +63,10 @@ export default function DashboardHome() {
       description: t('galleryDescriptionShort'),
       icon: 'gallery',
       href: '/dashboard/gallery'
-    },
-    {
-      title: t('useAppTitle'),
-      description: t('useAppDescriptionShort'),
-      icon: 'app',
-      href: USE_APP_HREF
     }
-    // The app's page only says "coming soon" until the app can be downloaded
   ]
-  const familyFeatures = allFamilyFeatures.filter(
-    (feature) => feature.href !== USE_APP_HREF || (useAppPage && hasAppLinks())
-  )
 
-  const allAdminFeatures: Feature[] = [
-    {
-      title: t('manageUsers'),
-      description: t('manageUsersDescription'),
-      icon: 'users',
-      href: USERS_HREF
-    },
+  const adminFeatures: Feature[] = [
     {
       title: t('lineageOrder'),
       description: t('lineageDescription'),
@@ -100,19 +78,8 @@ export default function DashboardHome() {
       description: t('backupDescriptionShort'),
       icon: 'backup',
       href: '/dashboard/data'
-    },
-    {
-      title: t('upgrade'),
-      description: t('upgradeDescriptionShort'),
-      icon: 'upgrade',
-      href: UPGRADE_HREF
     }
   ]
-  const adminFeatures = allAdminFeatures.filter(
-    (feature) =>
-      (upgradePage || feature.href !== UPGRADE_HREF) &&
-      (accounts || feature.href !== USERS_HREF)
-  )
 
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>

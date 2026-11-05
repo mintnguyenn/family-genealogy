@@ -1,6 +1,5 @@
 'use client'
 
-import { FolderTreeIcon, InfoIcon } from '@homielab/vui-react/icons'
 import {
   NavMenu,
   NavMenuGroup,
@@ -16,16 +15,14 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import {
-  adminLinks,
+  ADMIN_LINKS,
   MENU_LINKS,
   type DashboardLink
 } from '@/components/layout/dashboardLinks'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import type { LazyPopupProps } from '@/components/layout/LazyPopup'
 import TextSizeControl from '@/components/ui/TextSizeControl'
-import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { accountName } from '@/utils/username'
 
 import { LogoutMenuItem } from './LogoutButton'
 import { useUser } from './UserProvider'
@@ -35,10 +32,8 @@ export default function HeaderMenuPanel({
   isBar,
   trigger
 }: { isBar: boolean } & LazyPopupProps) {
-  const { user, isAdmin } = useUser()
+  const { isAdmin } = useUser()
   const { t } = useI18n()
-  const config = useAppConfig()
-  const userEmail = user?.email ? accountName(user.email) : null
   const [isOpen, setIsOpen] = useState(true)
   const close = () => setIsOpen(false)
 
@@ -58,16 +53,8 @@ export default function HeaderMenuPanel({
         side={isBar ? 'top' : 'bottom'}
         align='end'
         collisionPadding={4}
-        aria-label={t(config.accounts ? 'account' : 'menu')}
+        aria-label={t('menu')}
         className='max-h-(--available-height) w-64 overflow-y-auto p-1'>
-        {config.accounts && (
-          <div className='border-b border-line px-3 py-3'>
-            <p className='mb-0.5 text-sm font-medium text-ink-muted'>
-              {t('account')}
-            </p>
-            <p className='truncate text-sm font-medium text-ink'>{userEmail}</p>
-          </div>
-        )}
         {/* Phones: the header has no room for these */}
         <div className='flex items-center gap-2 border-b border-line px-3 py-3 sm:hidden'>
           <LanguageSwitcher />
@@ -85,19 +72,14 @@ export default function HeaderMenuPanel({
           <NavMenuGroup>{MENU_LINKS.map(link)}</NavMenuGroup>
           {isAdmin && (
             <NavMenuGroup title={t('admin')}>
-              {adminLinks(config).map(link)}
+              {ADMIN_LINKS.map(link)}
             </NavMenuGroup>
           )}
-          <NavMenuGroup className='border-t border-line pt-1'>
-            {link({ href: '/about', icon: InfoIcon, labelKey: 'about' })}
-            {config.treesPage &&
-              link({
-                href: '/trees',
-                icon: FolderTreeIcon,
-                labelKey: 'myTreesTitle'
-              })}
-            {config.accounts && <LogoutMenuItem />}
-          </NavMenuGroup>
+          {isAdmin && (
+            <NavMenuGroup className='border-t border-line pt-1'>
+              <LogoutMenuItem />
+            </NavMenuGroup>
+          )}
         </NavMenu>
       </PopoverContent>
     </Popover>

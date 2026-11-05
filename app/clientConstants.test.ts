@@ -98,7 +98,7 @@ function clientValues(entries: string[], read: (file: string) => string) {
 }
 
 const read = (file: string) => readFileSync(file, 'utf8')
-const layout = path.join(root, 'app/dashboard/layout.cloud.tsx')
+const layout = path.join(root, 'app/dashboard/layout.tsx')
 
 describe('server files and the constants of client files', () => {
   test('no server file takes a constant from a client file', () => {
@@ -117,7 +117,7 @@ describe('server files and the constants of client files', () => {
       file === layout ? code : read(file)
     )
     expect(wrong).toEqual([
-      `app/dashboard/layout.cloud.tsx: WEB_FEATURES from ${path.relative(root, provider)}`
+      `${path.relative(root, layout)}: WEB_FEATURES from ${path.relative(root, provider)}`
     ])
   })
 })

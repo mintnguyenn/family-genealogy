@@ -8,16 +8,11 @@ import {
 } from '@/connectors/testing/sqlite'
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 
-import {
-  removeMergedAvatar,
-  signAvatarUrls,
-  signAvatarUrlsWhereNeeded
-} from '.'
+import { removeMergedAvatar, signAvatarUrls } from '.'
 
 let db: TestConnector
 
-const LEGACY =
-  'https://abc.supabase.co/storage/v1/object/public/avatars/p1_an.jpg'
+const LEGACY = '/uploads/avatars/p1_an.jpg'
 
 const file = (path: string) => db.stored.set(`avatars/${path}`, new Blob(['x']))
 const files = () => [...db.stored.keys()].sort()
@@ -85,7 +80,7 @@ describe('signAvatarUrls', () => {
     ).toBe(NO_SIGNED_AVATAR_URLS)
   })
 
-  test('never throws: a failure leaves every photo to /api/avatar', async () => {
+  test('never throws: a failure leaves every photo to its local URL', async () => {
     const down: FileStore = {
       ...db.files,
       urls: async () => {
@@ -95,69 +90,6 @@ describe('signAvatarUrls', () => {
     expect(
       await quietly(() => signAvatarUrls(down, [{ avatar_url: 'a.png' }]))
     ).toBe(NO_SIGNED_AVATAR_URLS)
-  })
-})
-
-describe('signAvatarUrlsWhereNeeded', () => {
-  const members = [{ avatar_url: 'p1_an.jpg' }, { avatar_url: 'p3_chi.webp' }]
-  const counting = () => {
-    const asked: number[] = []
-    const files: FileStore = {
-      ...db.files,
-      urls: async (_bucket, refs) => {
-        asked.push(refs.length)
-        return { urls: { 'p1_an.jpg': 'local://1' }, expiresAt: 9 }
-      }
-    }
-    return { asked, files }
-  }
-
-  test('with the avatar route (the web) nothing is asked', async () => {
-    const { asked, files } = counting()
-    for (const inProvider of [false, true]) {
-      expect(
-        await signAvatarUrlsWhereNeeded(files, members, {
-          avatarRoute: true,
-          inProvider
-        })
-      ).toBe(NO_SIGNED_AVATAR_URLS)
-    }
-    expect(asked).toEqual([])
-  })
-
-  test('below addresses a screen already holds nothing is asked again', async () => {
-    const { asked, files } = counting()
-    for (const avatarRoute of [false, true]) {
-      expect(
-        await signAvatarUrlsWhereNeeded(files, members, {
-          avatarRoute,
-          inProvider: true,
-          wholeList: true
-        })
-      ).toBe(NO_SIGNED_AVATAR_URLS)
-    }
-    expect(asked).toEqual([])
-  })
-
-  test('a whole list is asked for at once with the avatar route too (the web)', async () => {
-    const { asked, files } = counting()
-    const result = await signAvatarUrlsWhereNeeded(files, members, {
-      avatarRoute: true,
-      inProvider: false,
-      wholeList: true
-    })
-    expect(asked).toEqual([members.length])
-    expect(result.urls).toEqual({ 'p1_an.jpg': 'local://1' })
-  })
-
-  test('without the route and alone, the whole list is asked for at once', async () => {
-    const { asked, files } = counting()
-    const result = await signAvatarUrlsWhereNeeded(files, members, {
-      avatarRoute: false,
-      inProvider: false
-    })
-    expect(asked).toEqual([members.length])
-    expect(result.urls).toEqual({ 'p1_an.jpg': 'local://1' })
   })
 })
 

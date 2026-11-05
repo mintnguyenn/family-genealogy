@@ -15,7 +15,6 @@ import MemberInfoCards from '@/components/member/detail/MemberInfoCards'
 import MemberNameHeader from '@/components/member/detail/MemberNameHeader'
 import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
 import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
-import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import RelationshipManager from '@/components/relationship/RelationshipManager'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
@@ -63,9 +62,7 @@ export default function MemberDetailContent({
       animate='show'
       className='bg-canvas'>
       {/* Header / Cover */}
-      <MemberAvatarUrl avatar={person.avatar_url}>
-        <MemberDetailCover person={person} />
-      </MemberAvatarUrl>
+      <MemberDetailCover person={person} />
 
       <div className='relative z-10 px-6 pt-16 pb-8 sm:px-8 sm:pt-20'>
         <MemberNameHeader
