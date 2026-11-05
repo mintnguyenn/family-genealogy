@@ -9,7 +9,6 @@ import {
   lunarToSolarSafe,
   nextLeapFlag,
   normalizeDeathDates,
-  slugify,
   solarToLunarSafe,
   validateMemberForm,
   type DeathDateValues
@@ -463,12 +462,6 @@ describe('buildPersonData', () => {
     const deceased = { ...fields, isDeceased: true, burialPlace: '  ' }
     expect('burial_place' in buildPersonData(deceased, null)).toBe(false)
     expect(buildPersonData(deceased, null, true).burial_place).toBeNull()
-  })
-})
-
-describe('slugify', () => {
-  test('strips Vietnamese accents and punctuation', () => {
-    expect(slugify('Nguyễn Văn Đức!')).toBe('nguyen-van-duc')
   })
 })
 

@@ -1,8 +1,9 @@
-import { Person } from '@/types'
 import { findPossibleDuplicates } from '@/utils/duplicatePeople'
-import { InvalidAvatarError, LaterStepError } from '@/utils/memberForm/errors'
 import { finishMemberSave } from '@/utils/memberForm/finish'
-import { loadSavedRelatives } from '@/utils/memberForm/relatives'
+import {
+  loadSavedRelatives,
+  relativeDateChecks
+} from '@/utils/memberForm/relatives'
 import { saveMember } from '@/utils/memberForm/save'
 import type { MemberFormSubmitContext } from '@/utils/memberForm/types'
 import {
@@ -27,40 +28,13 @@ const deathNames = (finding: ParentDeathFinding) => ({
 
 const toNullable = (value: number | '') => (value === '' ? null : value)
 
-function birthDateChanged(ctx: MemberFormSubmitContext) {
-  const before = ctx.initialData
-  return (
-    toNullable(ctx.birthYear) !== (before?.birth_year ?? null) ||
-    toNullable(ctx.birthMonth) !== (before?.birth_month ?? null) ||
-    toNullable(ctx.birthDay) !== (before?.birth_day ?? null)
-  )
-}
-
-function deathOrGenderChanged(
-  before: Person | undefined,
-  after: {
-    gender: string
-    death_year: number | null
-    death_month: number | null
-    death_day: number | null
-  }
-) {
-  return (
-    (before?.gender != null && before.gender !== after.gender) ||
-    after.death_year !== (before?.death_year ?? null) ||
-    after.death_month !== (before?.death_month ?? null) ||
-    after.death_day !== (before?.death_day ?? null)
-  )
-}
-
 // Orchestrates validation + persistence + navigation for the member form.
 // The component only wires state; every branch lives here so the React
 // function stays simple.
 export async function submitMemberForm(ctx: MemberFormSubmitContext) {
-  const { t, setLoading, setError, setWarning, setConfirmation } = ctx
+  const { t, setLoading, setError, setConfirmation } = ctx
   setLoading(true)
   setError(null)
-  setWarning(null)
   setConfirmation(null)
   ctx.setChanged?.(false)
 
@@ -107,9 +81,8 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
 
     // A changed birth or death date must still fit the parents and children
     // (new members have no relatives yet).
-    const personId = ctx.initialData?.id
-    if (ctx.isEditing && personId) {
-      const birthChanged = birthDateChanged(ctx)
+    if (ctx.isEditing && ctx.initialData?.id) {
+      const personId = ctx.initialData.id
       const person = {
         id: personId,
         full_name: fullName,
@@ -123,15 +96,10 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
           : null,
         death_day: ctx.isDeceased ? toNullable(normalized.values.day) : null
       }
-      if (
-        (birthChanged && person.birth_year != null) ||
-        deathOrGenderChanged(ctx.initialData, person)
-      ) {
-        const { parents, children } = await loadSavedRelatives(
-          ctx.supabase,
-          personId
-        )
-        const conflict = birthChanged
+      const checks = relativeDateChecks(ctx.initialData, person)
+      if (checks.parentDeath) {
+        const { parents, children } = await loadSavedRelatives(personId)
+        const conflict = checks.birth
           ? findBirthDateConflict(person, parents, children)
           : null
         if (conflict) {
@@ -159,7 +127,6 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       }
     } else {
       const duplicates = await findPossibleDuplicates(
-        ctx.supabase,
         fullName,
         toNullable(ctx.birthYear)
       )
@@ -185,14 +152,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       return
     }
 
-    const {
-      personId: currentPersonId,
-      generationUpdateError,
-      warnings: savedWarnings,
-      createdPerson,
-      savedUpdatedAt
-    } = await saveMember({
-      supabase: ctx.supabase,
+    const { personId: currentPersonId } = await saveMember({
       isEditing: ctx.isEditing,
       initialData: ctx.initialData,
       fields: ctx.fields,
@@ -200,53 +160,22 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       avatarUrl: ctx.avatarUrl,
       avatarFile: ctx.avatarFile,
       removeExistingAvatar: ctx.removeExistingAvatar,
-      isAdmin: ctx.isAdmin,
       privateLoaded: ctx.privateLoaded,
       privateFields: ctx.privateFields,
-      hasGenerationChanged: ctx.hasGenerationChanged,
       updateDescendantGenerations: ctx.updateDescendantGenerations
     })
 
     memberSearchCache.clear()
-    if (!currentPersonId) throw new Error(t('saveIdError'))
-    // The member exists now: edit it from here on, never insert it again.
-    if (createdPerson && (savedWarnings.length > 0 || generationUpdateError))
-      ctx.onCreated?.(createdPerson)
-    else if (generationUpdateError && savedUpdatedAt)
-      ctx.onUpdated?.(savedUpdatedAt)
-    if (savedWarnings.length > 0) {
-      setWarning({
-        message: t('memberSavedPartially', {
-          error: savedWarnings.join('; ')
-        }),
-        personId: currentPersonId
-      })
-      return
-    }
-    if (generationUpdateError) {
-      setWarning({
-        message: t('memberSavedGenerationNotUpdated', {
-          error: generationUpdateError
-        }),
-        personId: currentPersonId
-      })
-      return
-    }
     finishMemberSave(ctx, currentPersonId)
-  } catch (caught) {
-    console.error('Error saving member:', caught)
-    if (caught instanceof LaterStepError && caught.savedUpdatedAt)
-      ctx.onUpdated?.(caught.savedUpdatedAt)
-    const err = caught instanceof LaterStepError ? caught.original : caught
+  } catch (err) {
+    console.error('Error saving member:', err)
     if (err instanceof PersonChangedError) ctx.setChanged?.(true)
     setError(
-      err instanceof InvalidAvatarError
-        ? t('invalidImageType')
-        : err instanceof PersonChangedError
-          ? t('personChanged')
-          : err instanceof PersonNotUpdatedError
-            ? t('personNotUpdated')
-            : (err as Error).message || t('saveMemberError')
+      err instanceof PersonChangedError
+        ? t('personChanged')
+        : err instanceof PersonNotUpdatedError
+          ? t('personNotUpdated')
+          : (err as Error).message || t('saveMemberError')
     )
   } finally {
     setLoading(false)

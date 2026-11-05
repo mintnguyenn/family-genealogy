@@ -7,18 +7,6 @@ import {
   leapMonthOf
 } from '@/utils/lunarCalendar'
 
-export function slugify(str: string) {
-  return str
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .replace(/([^0-9a-z-\s])/g, '')
-    .replace(/(\s+)/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
 export function isValidDate(
   day: number | '',
   month: number | '',
