@@ -5,7 +5,6 @@ export {
   loadMemberPhotos,
   removeGalleryFile,
   saveGalleryItem,
-  setGalleryItemHall,
   signGalleryRows,
   uploadGalleryImage
 } from './items'

@@ -20,10 +20,7 @@ const event = (id: number): FamilyEvent => ({
   isDeceased: true
 })
 
-const render = (
-  events: FamilyEvent[] | null,
-  offerAtHall: { evt: FamilyEvent; href: string }[] = []
-) =>
+const render = (events: FamilyEvent[] | null) =>
   renderToStaticMarkup(
     <I18nContext.Provider
       value={{
@@ -32,7 +29,7 @@ const render = (
         setLocale: () => {},
         t: (key, values) => interpolate(messages.vi[key], values)
       }}>
-      <TodayCard events={events} halls={[]} offerAtHall={offerAtHall} />
+      <TodayCard events={events} />
     </I18nContext.Provider>
   )
 
@@ -49,11 +46,11 @@ describe('the date card on the home page', () => {
     expect(html).toContain('href="/dashboard/events"')
   })
 
-  test('lists some events, counts the rest and links to the hall', () => {
+  test('links to the first four events and counts the rest', () => {
     const events = [1, 2, 3, 4, 5, 6].map(event)
-    const html = render(events, [{ evt: events[0], href: '/offer-here' }])
+    const html = render(events)
     const listed = events.filter((e) => html.includes(`href="${eventHref(e)}"`))
-    expect(html).toContain('href="/offer-here"')
+    expect(listed).toEqual(events.slice(0, 4))
     expect(html).toContain(
       interpolate(messages.vi.moreEvents, {
         count: events.length - listed.length

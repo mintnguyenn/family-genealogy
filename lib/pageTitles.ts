@@ -12,8 +12,6 @@ export const PAGE_TITLES = {
   '/dashboard/events': 'eventsTitle',
   '/dashboard/family': 'familyIntroTitle',
   '/dashboard/gallery': 'galleryTitle',
-  '/dashboard/hall': 'hallTitle',
-  '/dashboard/hall/edit': 'hallEditTitle',
   '/dashboard/kinship': 'kinshipPageTitle',
   '/dashboard/lineage': 'lineagePageTitle',
   '/dashboard/lineage/book': 'lineageBookTitle',

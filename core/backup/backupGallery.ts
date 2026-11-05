@@ -16,7 +16,6 @@ export interface GalleryItemExport {
   /** The path of the file in the gallery bucket. */
   image_url: string
   event_date: string | null
-  hall_id: string | null
   created_at?: string
 }
 
@@ -59,10 +58,6 @@ export function toGalleryItemExport(value: unknown): GalleryItemExport | null {
     description,
     image_url: path,
     event_date: isDay(row.event_date) ? row.event_date : null,
-    hall_id:
-      typeof row.hall_id === 'string' && isUuid(row.hall_id)
-        ? row.hall_id
-        : null,
     ...(typeof row.created_at === 'string' && !isNaN(Date.parse(row.created_at))
       ? { created_at: row.created_at }
       : {})

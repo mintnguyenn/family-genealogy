@@ -6,7 +6,6 @@ import {
   loadLineageBook
 } from '@/services/family'
 import { loadGalleryPickers, loadGalleryScreen } from '@/services/gallery'
-import { loadHallPage } from '@/services/hall'
 import { loadMemberDetail } from '@/services/members'
 import { loadFamilySettings } from '@/services/settings'
 
@@ -17,10 +16,10 @@ import type { Resource } from './cache'
 
 type Loaded<T extends (...args: never[]) => unknown> = Awaited<ReturnType<T>>
 
-/** Members with a birthday or a death anniversary, the family's events and the halls. */
+/** Members with a birthday or a death anniversary and the family's events. */
 export const eventSources: Resource<Loaded<typeof loadEventSources>> = {
   key: 'eventSources',
-  tables: ['persons', 'custom_events', 'ancestral_halls'],
+  tables: ['persons', 'custom_events'],
   load: (connector) => loadEventSources(connector.gateway)
 }
 
@@ -79,10 +78,10 @@ export const familySettings: Resource<Loaded<typeof loadFamilySettings>> = {
   load: (connector) => loadFamilySettings(connector.gateway)
 }
 
-/** The members and the halls the gallery's pickers offer. */
+/** Members available for tagging and filtering gallery photos. */
 export const galleryPickers: Resource<Loaded<typeof loadGalleryPickers>> = {
   key: 'galleryPickers',
-  tables: ['persons', 'ancestral_halls'],
+  tables: ['persons'],
   load: (connector) => loadGalleryPickers(connector.gateway)
 }
 
@@ -98,29 +97,5 @@ export function galleryPage(
     key: `galleryPage:${page}:${memberId ?? ''}`,
     tables: ['gallery_items', 'gallery_item_persons'],
     load: (connector) => loadGalleryScreen(connector, page, memberId)
-  }
-}
-
-/**
- * The ancestral hall page; `visitedId` is the member whose death anniversary brought the
- * visitor, `hallId` the hall to show (none: the first). Keep the returned object between
- * renders (`useMemo`).
- */
-export function hallPage(
-  visitedId: string | null,
-  hallId: string | null = null
-): Resource<Loaded<typeof loadHallPage>> {
-  return {
-    key: `hallPage:${hallId ?? ''}:${visitedId ?? ''}`,
-    tables: [
-      'ancestral_halls',
-      'hall_incense_offerings',
-      'hall_incense_prayers',
-      'hall_merit_entries',
-      'hall_merit_private',
-      'gallery_items',
-      'persons'
-    ],
-    load: (connector) => loadHallPage(connector, visitedId, hallId)
   }
 }

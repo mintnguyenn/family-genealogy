@@ -6,11 +6,7 @@ import {
   type TestConnector
 } from '@/connectors/testing/sqlite'
 import { MAX_NAME, MAX_NOTE, TextTooLongError } from '@/core/members/limits'
-import {
-  customEventsRepository,
-  hallsRepository,
-  personsRepository
-} from '@/repositories'
+import { customEventsRepository, personsRepository } from '@/repositories'
 import { hasEventDate } from '@/utils/eventPersons'
 
 import {
@@ -78,12 +74,12 @@ describe('saveCustomEvent', () => {
     const target = (await events().list()).find((e) => e.name === 'Khác')!
     await saveCustomEvent(
       db.gateway,
-      { ...payload, name: 'Tất niên', location: 'Nhà thờ họ' },
+      { ...payload, name: 'Tất niên', location: 'Nhà văn hóa' },
       target.id
     )
     const stored = await events().list()
     expect(stored.map((e) => e.name).sort()).toEqual(['Họp mặt', 'Tất niên'])
-    expect(stored.find((e) => e.id === target.id)?.location).toBe('Nhà thờ họ')
+    expect(stored.find((e) => e.id === target.id)?.location).toBe('Nhà văn hóa')
   })
 
   test('a change that touches no row is an error', async () => {
@@ -151,11 +147,10 @@ describe('loadEventSources', () => {
     { full_name: 'deceased-no-date', is_deceased: true, death_year: 1990 }
   ]
 
-  test('loads exactly the members who can produce an event, the events and the halls', async () => {
+  test('loads family events and only members with event dates', async () => {
     const persons = personsRepository(db.gateway)
     for (const row of people) await persons.create({ gender: 'male', ...row })
     await saveCustomEvent(db.gateway, payload)
-    await hallsRepository(db.gateway).create({ name: 'Nhà thờ họ' })
 
     const sources = await loadEventSources(db.gateway)
     const everyone = await persons.list()
@@ -168,24 +163,6 @@ describe('loadEventSources', () => {
     expect(sources.persons.length).toBeGreaterThan(0)
     expect(sources.persons.length).toBeLessThan(everyone.length)
     expect(sources.customEvents.map((e) => e.name)).toEqual(['Họp mặt'])
-    expect(sources.halls.status).toBe('ok')
-    expect(sources.halls.halls.map((h) => h.name)).toEqual(['Nhà thờ họ'])
-  })
-
-  test('halls that cannot be read do not stop the events', async () => {
-    const original = console.error
-    console.error = () => {}
-    try {
-      const sources = await loadEventSources(
-        intercept(db.gateway, (_operation, table) =>
-          table === 'ancestral_halls' ? 'fail' : undefined
-        )
-      )
-      expect(sources.halls).toEqual({ halls: [], status: 'error' })
-      expect(sources.customEvents).toEqual([])
-    } finally {
-      console.error = original
-    }
   })
 
   test('members or events that cannot be read reject', async () => {

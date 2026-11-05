@@ -132,21 +132,20 @@ describe('buildIcs', () => {
     for (const e of evs) {
       expect(e).not.toContain('RRULE')
       expect(e).toContain('SUMMARY:Giỗ Cụ\\, Tổ')
-      expect(e).toContain('10/05')
+      expect(e).toContain('09/05')
       expect(e.replace(/\r\n /g, '')).toContain('nhắc đến hết 2030')
     }
     // Same solar date as the Events page, one per lunar year 2026-2030
     const pad = (n: number) => String(n).padStart(2, '0')
     expect(dates).toEqual(
       [2026, 2027, 2028, 2029, 2030].map((y) => {
-        const s = lunarToSolar(y, 5, 10)!
+        const s = lunarToSolar(y, 5, 9)!
         return `${s.year}${pad(s.month)}${pad(s.day)}`
       })
     )
   })
 
-  test('no anniversary in the lunar year of death', () => {
-    // Died 10/3 âm lịch 2026; the first giỗ is 10/3 âm lịch 2027.
+  test('the first giỗ for a death on 10/3 is 9/3 the following lunar year', () => {
     const death = lunarToSolar(2026, 3, 10)!
     const evs = events(
       build([
@@ -161,12 +160,28 @@ describe('buildIcs', () => {
         })
       ])
     )
-    const first = lunarToSolar(2027, 3, 10)!
+    const first = lunarToSolar(2027, 3, 9)!
     const pad = (n: number) => String(n).padStart(2, '0')
     expect(evs).toHaveLength(4)
     expect(evs[0]).toContain(
       `DTSTART;VALUE=DATE:${first.year}${pad(first.month)}${pad(first.day)}`
     )
+  })
+
+  test('a death on Tết is commemorated on the previous lunar year’s last day', () => {
+    const [first] = events(
+      build([
+        person({
+          is_deceased: true,
+          death_lunar_year: 2025,
+          death_lunar_month: 1,
+          death_lunar_day: 1
+        })
+      ])
+    )
+    expect(first).toContain('DTSTART;VALUE=DATE:20260216')
+    expect(first).toContain('DTEND;VALUE=DATE:20260217')
+    expect(first).toContain('Ngày giỗ theo âm lịch: 29/12')
   })
 
   test('anniversary dates match computeEvents', () => {
@@ -198,7 +213,7 @@ describe('buildIcs', () => {
           name: 'Họp họ; cả nhà',
           content: 'Mang theo\nảnh',
           event_date: '2027-01-15',
-          location: 'Nhà thờ họ, Huế',
+          location: 'Nhà văn hóa, Huế',
           created_by: null
         }
       ]
@@ -208,7 +223,7 @@ describe('buildIcs', () => {
     expect(ev).toContain('UID:giapha-e1-custom@giapha.example.com')
     expect(ev).toContain('SUMMARY:Họp họ\\; cả nhà')
     expect(ev).toContain('DESCRIPTION:Mang theo\\nảnh')
-    expect(ev).toContain('LOCATION:Nhà thờ họ\\, Huế')
+    expect(ev).toContain('LOCATION:Nhà văn hóa\\, Huế')
   })
 
   test('semicolons in summary, description and location are escaped', () => {
@@ -220,7 +235,7 @@ describe('buildIcs', () => {
           name: 'Giỗ cụ; họp họ',
           content: 'Chuẩn bị: hoa; nhang',
           event_date: '2027-02-01',
-          location: 'Nhà thờ họ; Huế',
+          location: 'Nhà văn hóa; Huế',
           created_by: null
         }
       ]
@@ -228,7 +243,7 @@ describe('buildIcs', () => {
     const [ev] = events(ics)
     expect(ev).toContain('SUMMARY:Giỗ cụ\\; họp họ')
     expect(ev).toContain('DESCRIPTION:Chuẩn bị: hoa\\; nhang')
-    expect(ev).toContain('LOCATION:Nhà thờ họ\\; Huế')
+    expect(ev).toContain('LOCATION:Nhà văn hóa\\; Huế')
   })
 
   test('uses the current Vietnam day by default', () => {
@@ -316,7 +331,7 @@ describe('leap-month anniversary description', () => {
     is_deceased: true,
     death_year: 2025,
     death_month: 7,
-    death_day: 25
+    death_day: 26
   })
   const describeIn = (locale: 'vi' | 'en') =>
     buildIcs({
@@ -326,7 +341,8 @@ describe('leap-month anniversary description', () => {
           String(values?.[k] ?? '')
         ),
       siteUrl: 'https://giapha.example.com/',
-      today,
+      // 02/06 nhuận in 2025 next falls in a leap sixth month in 2036.
+      today: new Date(2036, 0, 1),
       now
     })
 

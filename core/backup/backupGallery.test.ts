@@ -7,14 +7,12 @@ import {
 } from './backupGallery'
 
 const ID = '11111111-1111-4111-8111-111111111111'
-const HALL = '22222222-2222-4222-8222-222222222222'
 const row = (extra: Record<string, unknown> = {}) => ({
   id: ID,
   title: 'Reunion',
   description: null,
   image_url: 'a/reunion.jpg',
   event_date: '2020-02-03',
-  hall_id: HALL,
   created_at: '2020-02-04T00:00:00.000Z',
   ...extra
 })
@@ -24,10 +22,10 @@ describe('toGalleryItemExport', () => {
     expect(toGalleryItemExport(row({ created_by: ID }))).toEqual(row())
   })
 
-  test('drops a date or a hall that cannot be one, never the photo', () => {
+  test('drops an invalid date, never the photo', () => {
     expect(
-      toGalleryItemExport(row({ event_date: '2020-02-31', hall_id: 'x' }))
-    ).toMatchObject({ id: ID, event_date: null, hall_id: null })
+      toGalleryItemExport(row({ event_date: '2020-02-31' }))
+    ).toMatchObject({ id: ID, event_date: null })
   })
 
   test('refuses a row without a usable id or file path', () => {

@@ -59,17 +59,17 @@ function deathEvents(person: PersonInput, now: Date) {
 
 describe('computeEvents: death anniversaries (giỗ)', () => {
   test('uses the Vietnamese lunar calendar', () => {
-    // Giỗ 1/1 âm lịch = Tết: 2007-02-17 in Vietnam (2007-02-18 in China).
+    // Tết was 17/02/2007 in Vietnam, so the giỗ was on 16/02.
     const event = deathEvents(
       deceased({ death_lunar_month: 1, death_lunar_day: 1 }),
       day(2007, 1, 1)
     ).find((e) => e.daysUntil >= 0)!
-    expect(event.nextOccurrence).toEqual(day(2007, 2, 17))
-    expect(event.daysUntil).toBe(47)
-    expect(event.eventDateLabel).toBe('01/01')
+    expect(event.nextOccurrence).toEqual(day(2007, 2, 16))
+    expect(event.daysUntil).toBe(46)
+    expect(event.eventDateLabel).toBe('29/12')
   })
 
-  test('day 30 in a 29-day month is kept on the last day of the month', () => {
+  test('day 30 in a short month is observed one day before day 29', () => {
     const person = deceased({
       death_lunar_year: 2023,
       death_lunar_month: 12,
@@ -79,19 +79,30 @@ describe('computeEvents: death anniversaries (giỗ)', () => {
       death_day: 9
     })
     const [next] = deathEvents(person, day(2025, 1, 1))
-    expect(next.nextOccurrence).toEqual(day(2025, 1, 28))
-    expect(next.daysUntil).toBe(27)
+    expect(next.nextOccurrence).toEqual(day(2025, 1, 27))
+    expect(next.daysUntil).toBe(26)
+    expect(next.eventDateLabel).toBe('28/12')
+  })
+
+  test('the eve of Tết uses the actual last day of each lunar year', () => {
+    const person = deceased({ death_lunar_month: 1, death_lunar_day: 1 })
+    const [past, next] = deathEvents(person, day(2024, 2, 10))
+    expect(past.daysUntil).toBe(-1)
+    expect(past.eventDateLabel).toBe('30/12')
+    expect(next.eventDateLabel).toBe('29/12')
+    expect(next.originDay).toBe(1)
+    expect(next.originMonth).toBe(1)
   })
 
   test('lists the passed anniversary of this lunar year as well', () => {
-    // 5/1 âm lịch: 2025-02-02 has passed, the next one is 2026-02-21.
+    // Death on 5/1 lunar, observed on 4/1 each year.
     const person = deceased({ death_lunar_month: 1, death_lunar_day: 5 })
     const events = deathEvents(person, day(2025, 3, 1))
     expect(events.map((e) => e.nextOccurrence)).toEqual([
-      day(2025, 2, 2),
-      day(2026, 2, 21)
+      day(2025, 2, 1),
+      day(2026, 2, 20)
     ])
-    expect(events[0].daysUntil).toBe(-27)
+    expect(events[0].daysUntil).toBe(-28)
   })
 
   test('the origin year is the lunar year when only the solar date is stored', () => {
@@ -99,7 +110,8 @@ describe('computeEvents: death anniversaries (giỗ)', () => {
     const person = deceased({ death_year: 2020, death_month: 1, death_day: 5 })
     const events = deathEvents(person, day(2021, 1, 10))
     expect(events.map((e) => e.originYear)).toEqual([2019])
-    expect(events[0].nextOccurrence).toEqual(day(2021, 1, 23))
+    expect(events[0].nextOccurrence).toEqual(day(2021, 1, 22))
+    expect(events[0].eventDateLabel).toBe('10/12')
   })
 
   test('a death in a leap month is observed in the regular month next year', () => {
@@ -113,25 +125,25 @@ describe('computeEvents: death anniversaries (giỗ)', () => {
       death_lunar_day: 1
     })
     const events = deathEvents(person, day(2026, 3, 1))
-    expect(events.map((e) => e.nextOccurrence)).toEqual([day(2026, 7, 14)])
+    expect(events.map((e) => e.nextOccurrence)).toEqual([day(2026, 7, 13)])
   })
 
-  test('the leap flag comes from the solar death date', () => {
+  test('the displayed lunar label belongs to the observance in that year', () => {
     // Without a stored lunar date the solar date is converted (leap month).
     const person = deceased({ death_year: 2025, death_month: 7, death_day: 25 })
     const [event] = deathEvents(person, day(2026, 3, 1))
     // Lunar 2026 has no leap month 6: observed in the regular month.
-    expect(event.nextOccurrence).toEqual(day(2026, 7, 14))
-    expect(event.eventDateLabel).toBe('01/06')
-    expect(event.lunarLabel).toEqual({ day: 1, month: 6, leap: true })
-    expect(formatLunarDateLabel(event, tVi)).toBe('01/06 ÂL nhuận')
-    expect(formatLunarDateLabel(event, tEn)).toBe('01/06 L leap')
+    expect(event.nextOccurrence).toEqual(day(2026, 7, 13))
+    expect(event.eventDateLabel).toBe('29/05')
+    expect(event.lunarLabel).toEqual({ day: 29, month: 5, leap: false })
+    expect(formatLunarDateLabel(event, tVi)).toBe('29/05 ÂL')
+    expect(formatLunarDateLabel(event, tEn)).toBe('29/05 L')
   })
 
   test('a regular-month death ignores that year’s leap month', () => {
     const person = deceased({ death_lunar_month: 6, death_lunar_day: 1 })
     const [event] = fromToday(deathEvents(person, day(2025, 6, 1)))
-    expect(event.nextOccurrence).toEqual(day(2025, 6, 25))
+    expect(event.nextOccurrence).toEqual(day(2025, 6, 24))
   })
 
   describe('no anniversary in the lunar year of death', () => {
@@ -154,26 +166,26 @@ describe('computeEvents: death anniversaries (giỗ)', () => {
 
     test('died earlier this lunar year: only next year, nothing past', () => {
       const events = deathEvents(diedOn(2026), solar(2026, 5, 1))
-      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 10)])
+      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 9)])
       expect(events.every((e) => e.daysUntil > 0)).toBe(true)
     })
 
     test('died today: the next one is next lunar year', () => {
       const events = deathEvents(diedOn(2026), solar(2026, 3, 10))
-      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 10)])
+      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 9)])
     })
 
     test('the solar death date gives the year when no lunar year is stored', () => {
       const person = { ...diedOn(2026), death_lunar_year: null }
       const events = deathEvents(person, solar(2026, 5, 1))
-      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 10)])
+      expect(events.map((e) => e.nextOccurrence)).toEqual([solar(2027, 3, 9)])
     })
 
     test('died the year before: this year’s passed one is still listed', () => {
       const events = deathEvents(diedOn(2025), solar(2026, 5, 1))
       expect(events.map((e) => e.nextOccurrence)).toEqual([
-        solar(2026, 3, 10),
-        solar(2027, 3, 10)
+        solar(2026, 3, 9),
+        solar(2027, 3, 9)
       ])
     })
 
@@ -215,7 +227,7 @@ describe('computeEvents: birthdays and custom events', () => {
           name: 'Họp họ',
           content: null,
           event_date: '2025-04-10',
-          location: 'Nhà thờ họ',
+          location: 'Nhà văn hóa',
           created_by: null
         }
       ],
@@ -249,10 +261,10 @@ describe('computeEvents: Vietnam day, estimates and 29/2', () => {
   })
 
   test('at 00:30 in Vietnam a giỗ today is today', () => {
-    // 8/3/2025 solar = 9/2 lunar
+    // 8/3/2025 solar = 9/2 lunar, the day before 10/2.
     const person = deceased({
       death_lunar_month: 2,
-      death_lunar_day: 9,
+      death_lunar_day: 10,
       death_year: 2000,
       death_month: 1,
       death_day: 1
@@ -308,10 +320,10 @@ describe('isUpcomingEvent', () => {
     const upcoming = computeEvents(
       [deceased({ death_lunar_month: 1, death_lunar_day: 1 })],
       [],
-      day(2025, 1, 30)
+      day(2025, 1, 29)
     ).filter(isUpcomingEvent)
     expect(upcoming).toHaveLength(1)
-    expect(upcoming[0].nextOccurrence).toEqual(day(2026, 2, 17))
+    expect(upcoming[0].nextOccurrence).toEqual(day(2026, 2, 16))
     expect(upcoming[0].daysUntil).toBe(383)
   })
 
@@ -444,7 +456,7 @@ describe('computeEvents: repeating custom events', () => {
     ).toEqual([day(2027, 4, 16)])
   })
 
-  test('yearly_lunar keeps the leap month like a death anniversary', () => {
+  test('yearly_lunar stays on its date while giỗ is a day earlier', () => {
     // 1/6/2020 is in leap month 4 of 2020.
     const event = custom('2020-06-01', 'yearly_lunar')
     const person = deceased({
@@ -460,7 +472,7 @@ describe('computeEvents: repeating custom events', () => {
       const [anniversary] = deathEvents(person, now).filter(
         (e) => e.daysUntil >= 0
       )
-      expect(repeat.nextOccurrence).toEqual(anniversary.nextOccurrence)
+      expect(repeat.daysUntil - anniversary.daysUntil).toBe(1)
     }
     const [first] = upcoming(event, day(2021, 1, 1))
     expect(first.eventDateLabel).toBe('10/04')
@@ -515,8 +527,8 @@ describe('computeEvents: past occurrences across the new year', () => {
   })
 
   test('lists last lunar year’s giỗ after Tết, from the year after death', () => {
-    // 20/12 of lunar 2026 falls in late January 2027; Tết 2027 is before 20/2.
-    const date = lunarToSolar(2026, 12, 20)!
+    // A death on 20/12 is observed on 19/12, before Tết.
+    const date = lunarToSolar(2026, 12, 19)!
     const occurred = new Date(date.year, date.month - 1, date.day)
     const now = day(2027, 2, 20)
     const kept = pastOf(

@@ -1,6 +1,5 @@
 import initial from './0001_initial'
 import enforceRules from './0002_enforce_rules'
-import hallMeritBook from './0003_hall_merit_book'
 import divorce from './0004_divorce'
 
 /**
@@ -21,14 +20,5 @@ import divorce from './0004_divorce'
  */
 export type Migration = readonly string[] | { rebuild: readonly string[] }
 
-/**
- * Every change to the SQLite database, oldest first. The number of a migration is its place
- * in this list, and a database remembers the last one it ran in `PRAGMA user_version`: add
- * a file and append it, never edit or reorder one that was released.
- */
-export const MIGRATIONS: readonly Migration[] = [
-  initial,
-  enforceRules,
-  hallMeritBook,
-  divorce
-]
+// Each Excel operation starts with an empty SQLite snapshot. Apply migrations in order.
+export const MIGRATIONS: readonly Migration[] = [initial, enforceRules, divorce]

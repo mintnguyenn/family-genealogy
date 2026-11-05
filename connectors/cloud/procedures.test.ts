@@ -79,7 +79,7 @@ describe('cloud restore, import and merge', () => {
     return { calls, procedures: createCloudProcedures(client) }
   }
 
-  test('restoreBackup sends the tree and leaves the halls and settings to the caller', async () => {
+  test('restoreBackup sends the tree and leaves the settings to the caller', async () => {
     const { calls, procedures } = on({ data: payload.counts })
     const extras = { settings: { introduction: 'x', kinship_terms: {} } }
     expect(await procedures.restoreBackup(payload, extras)).toEqual({

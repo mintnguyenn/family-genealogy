@@ -1,7 +1,6 @@
 import { appMessages } from './appMessages'
 import { connectMessages } from './connectMessages'
 import { globalErrorMessages } from './globalErrorMessages'
-import { hallMessages } from './hallMessages'
 import {
   interpolate,
   translateWith,
@@ -15,7 +14,6 @@ export type { Locale, TranslationValues }
 export const messages = {
   vi: {
     ...globalErrorMessages.vi,
-    ...hallMessages.vi,
     ...appMessages.vi,
     ...connectMessages.vi,
     language: 'Ngôn ngữ',
@@ -61,7 +59,7 @@ export const messages = {
       'Email chưa đúng (ví dụ đúng: lan@gmail.com). Nếu muốn đặt tên đăng nhập thì bỏ dấu @.',
     guestTitle: 'Tài khoản khách',
     guestIntro:
-      'Một tài khoản dùng chung cho người thân chỉ cần xem, không phải tạo tài khoản cho từng người. Khách xem được tên, ngày tháng, ảnh, sự kiện và sổ công đức như một thành viên; không thêm, sửa hay xoá được gì, không thắp hương được, và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.',
+      'Một tài khoản dùng chung cho người thân chỉ cần xem, không phải tạo tài khoản cho từng người. Khách xem được tên, ngày tháng, ảnh và sự kiện như một thành viên; không thêm, sửa hay xoá được gì, và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.',
     guestShareNote:
       'Bạn tự gửi tên đăng nhập và mật khẩu cho người thân. Ai có mật khẩu cũng xem được gia phả, nên đừng đăng ở nơi công khai; trang đăng nhập không bao giờ hiện chúng.',
     guestStateOn: 'Đang bật. Tên đăng nhập: {name}',
@@ -245,7 +243,7 @@ export const messages = {
     familyIntroDescriptionShort: 'Nguồn gốc, lịch sử và truyền thống dòng họ',
     familyIntroLabel: 'Nội dung giới thiệu',
     familyIntroPlaceholder:
-      'Ví dụ: thuỷ tổ, quê gốc, nhà thờ họ, các chi, truyền thống của dòng họ...',
+      'Ví dụ: thuỷ tổ, quê gốc, các chi, truyền thống của dòng họ...',
     familyIntroHint:
       'Mọi thành viên đã được duyệt đều đọc được. Nội dung cũng nằm ở đầu Phả ký khi xem và in.',
     familyIntroWrite: 'Viết giới thiệu',
@@ -635,10 +633,10 @@ export const messages = {
     pendingNote:
       'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
     landingDescription:
-      'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
+      'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ Nguyễn cho các thế hệ mai sau.',
     landingLead:
       'Phần mềm mã nguồn mở để dòng họ tự giữ gia phả của mình: cây gia phả, ngày giỗ theo âm lịch, cách xưng hô và ảnh kỷ niệm.',
-    landingCta: 'Xem bản demo',
+    landingCta: 'Xem thông tin gia phả',
     landingInstall: 'Cài cho dòng họ của bạn',
     landingTreeAlt:
       'Cây gia phả của dòng họ mẫu trong bản demo: bốn đời, mỗi người một thẻ có ảnh, tên và năm sinh, năm mất; vợ chồng chung một thẻ.',
@@ -971,7 +969,7 @@ export const messages = {
     backupDetailNoPhotos: 'File JSON, CSV và GEDCOM không chứa ảnh.',
     backupDetailBranch:
       'Chỉ cần một nhánh: chọn người đứng đầu nhánh trong "Tuỳ chọn khác".',
-    backupDetailIncense: 'Sổ dâng hương không nằm trong bản sao lưu nào.',
+    backupExtrasNotRestored: 'Chưa khôi phục được thiết lập gia đình.',
     exportOptions: 'Tuỳ chọn khác',
     exportBranch: 'Chỉ xuất một nhánh',
     exportBranchChosen:
@@ -1065,12 +1063,12 @@ export const messages = {
       'Vui lòng phục hồi bằng file .zip được tạo ra từ chức năng Xuất CSV.',
     invalidRestoreFile: 'Vui lòng chọn file .json, .ged, hoặc .zip hợp lệ.',
     lunarRecomputeTitle: 'Tính lại ngày giỗ âm lịch',
-    lunarRecomputeDescription: 'Tìm ngày giỗ âm lịch tính sai từ bản cũ.',
+    lunarRecomputeDescription: 'Tìm ngày mất âm lịch tính sai từ bản cũ.',
     lunarRecomputeWarning:
       'Nếu ngày âm lịch là ngày bạn nhập tay (ngày mất dương lịch chỉ được suy ra từ đó và có thể sai) thì không nên áp dụng cho dòng đó. Ứng dụng không biết ngày nào được nhập tay, nên hãy xem từng dòng.',
     lunarRecomputeBackupHint:
       'Nên tải bản sao lưu ở mục "Sao lưu dữ liệu" phía trên trước khi áp dụng.',
-    lunarRecomputeCheck: 'Kiểm tra ngày giỗ',
+    lunarRecomputeCheck: 'Kiểm tra ngày mất âm lịch',
     lunarRecomputeChecking: 'Đang kiểm tra...',
     lunarRecomputeNone:
       'Không có ngày âm lịch nào khác với ngày tính lại theo âm lịch Việt Nam.',
@@ -1312,7 +1310,7 @@ export const messages = {
     recurrenceYearlySolar: 'Hằng năm theo dương lịch',
     recurrenceYearlyLunar: 'Hằng năm theo âm lịch',
     recurrenceLunarHint:
-      'Lặp vào ngày âm lịch của ngày diễn ra (như ngày giỗ, giữ tháng nhuận).',
+      'Lặp đúng ngày âm lịch đã chọn, giữ tháng nhuận nếu có.',
     recurringYearlySuffix: ' · lặp hằng năm',
     editEvent: 'Sửa sự kiện',
     addCustomEvent: 'Thêm sự kiện tuỳ chỉnh',
@@ -1669,7 +1667,6 @@ export const messages = {
   },
   en: {
     ...globalErrorMessages.en,
-    ...hallMessages.en,
     ...appMessages.en,
     ...connectMessages.en,
     language: 'Language',
@@ -1718,7 +1715,7 @@ export const messages = {
       'This is not a valid email (for example lan@gmail.com). For a username, leave out the @.',
     guestTitle: 'Guest account',
     guestIntro:
-      'One shared account for relatives who only want to look, so you need not create an account for each of them. Guests see names, dates, photos, events and the merit book as a member does; they cannot add, change or delete anything, cannot offer incense, and never see the private details kept for administrators.',
+      'One shared account for relatives who only want to look, so you need not create an account for each of them. Guests see names, dates, photos and events as a member does; they cannot add, change or delete anything, and never see the private details kept for administrators.',
     guestShareNote:
       'You send the username and the password to your relatives yourself. Anyone who has the password can read the family tree, so do not post it in public; the sign-in page never shows them.',
     guestStateOn: 'On. Username: {name}',
@@ -1905,7 +1902,7 @@ export const messages = {
       'Origins, history and traditions of the family',
     familyIntroLabel: 'Introduction',
     familyIntroPlaceholder:
-      'For example: the founding ancestor, the home village, the ancestral hall, the branches, family traditions...',
+      'For example: the founding ancestor, the home village, the branches, family traditions...',
     familyIntroHint:
       'Every approved member can read it. It also opens the family book, on screen and in print.',
     familyIntroWrite: 'Write an introduction',
@@ -2309,7 +2306,7 @@ export const messages = {
       'Preserve and pass down your family values, roots, and traditions to future generations.',
     landingLead:
       'Open-source software for a family to keep its own tree: the family tree, death anniversaries by the lunar calendar, forms of address and photos.',
-    landingCta: 'Try the demo',
+    landingCta: 'View family tree',
     landingInstall: 'Install it for your family',
     landingTreeAlt:
       'The family tree of the sample family in the demo: four generations, one card per person with a photo, the name and the years of birth and death; a couple shares one card.',
@@ -2640,7 +2637,7 @@ export const messages = {
     backupDetailNoPhotos: 'JSON, CSV and GEDCOM files hold no photos.',
     backupDetailBranch:
       'For one branch only, choose the person it starts from under "Other options".',
-    backupDetailIncense: 'The incense offering book is in no backup.',
+    backupExtrasNotRestored: 'Family settings could not be restored.',
     exportOptions: 'Other options',
     exportBranch: 'Export one branch only',
     exportBranchChosen:
@@ -2734,12 +2731,12 @@ export const messages = {
     invalidRestoreFile: 'Please choose a valid .json, .ged, or .zip file.',
     lunarRecomputeTitle: 'Recompute lunar death dates',
     lunarRecomputeDescription:
-      'Find lunar death dates an older version got wrong.',
+      'Find lunar dates of death miscalculated by an older version.',
     lunarRecomputeWarning:
       'If a lunar date was typed in by hand (the solar death date was derived from it and may be wrong), do not apply it to that row. The app cannot tell which dates were typed in, so review each row.',
     lunarRecomputeBackupHint:
       'Download a backup under "Back up data" above before applying.',
-    lunarRecomputeCheck: 'Check death anniversaries',
+    lunarRecomputeCheck: 'Check lunar death dates',
     lunarRecomputeChecking: 'Checking...',
     lunarRecomputeNone:
       'Every saved lunar date matches the Vietnamese lunar calendar.',
@@ -2986,7 +2983,7 @@ export const messages = {
     recurrenceYearlySolar: 'Every year (solar calendar)',
     recurrenceYearlyLunar: 'Every year (lunar calendar)',
     recurrenceLunarHint:
-      'Repeats on the lunar date of the event date (like a death anniversary, leap month kept).',
+      'Repeats on the chosen lunar date, using the leap month when available.',
     recurringYearlySuffix: ' · every year',
     editEvent: 'Edit event',
     addCustomEvent: 'Add custom event',

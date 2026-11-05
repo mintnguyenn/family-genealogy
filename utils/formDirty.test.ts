@@ -25,7 +25,7 @@ const record: CustomEventRecord = {
   name: 'Giỗ ông',
   content: null,
   event_date: '2026-03-01',
-  location: 'Nhà thờ họ',
+  location: 'Nhà văn hóa',
   created_by: null,
   recurrence: 'yearly_solar'
 }
@@ -33,7 +33,7 @@ const fromRecord: CustomEventFormValues = {
   ...empty,
   name: 'Giỗ ông',
   eventDate: '2026-03-01',
-  location: 'Nhà thờ họ',
+  location: 'Nhà văn hóa',
   recurrence: 'yearly_solar'
 }
 

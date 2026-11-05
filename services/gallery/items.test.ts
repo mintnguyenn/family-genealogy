@@ -21,7 +21,6 @@ import {
   loadGalleryPage,
   loadMemberPhotos,
   saveGalleryItem,
-  setGalleryItemHall,
   signGalleryRows,
   uploadGalleryImage
 } from '.'
@@ -408,21 +407,6 @@ describe('saveGalleryItem', () => {
       )
     ).rejects.toBeInstanceOf(ConnectorError)
     expect(files()).toEqual(['gallery/old.jpg'])
-  })
-})
-
-describe('setGalleryItemHall', () => {
-  test('marks and unmarks a photo; false when there is no such photo', async () => {
-    const [{ id: hall }] = await db.gateway.insert('ancestral_halls', [
-      { name: 'Nhà thờ họ' }
-    ])
-    const item = await photo('a.jpg')
-    expect(await setGalleryItemHall(db, item.id, hall)).toBe(true)
-    expect(
-      await galleryRepository(db.gateway).listOfHall(hall, 5)
-    ).toHaveLength(1)
-    expect(await setGalleryItemHall(db, item.id, null)).toBe(true)
-    expect(await setGalleryItemHall(db, crypto.randomUUID(), hall)).toBe(false)
   })
 })
 

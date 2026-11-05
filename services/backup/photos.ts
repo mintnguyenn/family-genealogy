@@ -9,7 +9,7 @@ import {
 } from '@/core/backup/backupGallery'
 import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { readImageType } from '@/core/gallery/imageUpload'
-import { galleryRepository, hallsRepository } from '@/repositories'
+import { galleryRepository } from '@/repositories'
 import type { ImportPayload } from '@/utils/backupPayload'
 
 /** Photo files sent at the same time; each is a request of its own. */
@@ -125,7 +125,7 @@ export async function restorePhotos(
   })
   if (items.length === 0) return report
 
-  // What is there already: photos keep their row, and a hall that is gone is not referred to.
+  // Existing photos keep their row.
   let existing: Set<string>
   try {
     existing = new Set((await gallery.listAll()).map((row) => row.id))
@@ -137,14 +137,6 @@ export async function restorePhotos(
       })
     return report
   }
-  const halls = new Set(
-    await hallsRepository(connector.gateway)
-      .list()
-      .then(
-        (rows) => rows.map((row) => row.id),
-        () => []
-      )
-  )
   const members = new Set(file.persons.map((person) => person.id))
   const tags = new Map<string, Set<string>>()
   for (const tag of file.gallery_item_persons ?? []) {
@@ -168,8 +160,6 @@ export async function restorePhotos(
           description: item.description,
           image_url: item.image_url,
           event_date: item.event_date,
-          hall_id:
-            item.hall_id && halls.has(item.hall_id) ? item.hall_id : null,
           created_by: options.createdBy || null,
           ...(item.created_at ? { created_at: item.created_at } : {})
         })

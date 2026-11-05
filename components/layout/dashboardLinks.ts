@@ -7,7 +7,6 @@ import {
   DatabaseIcon,
   GitMergeIcon,
   ImageIcon,
-  LandmarkIcon,
   LayoutDashboardIcon,
   ListOrderedIcon,
   NetworkIcon,
@@ -33,7 +32,6 @@ export const MENU_LINKS: DashboardLink[] = [
     icon: ScrollTextIcon,
     labelKey: 'familyIntroTitle'
   },
-  { href: '/dashboard/hall', icon: LandmarkIcon, labelKey: 'hallTitle' },
   {
     href: '/dashboard/lineage/book',
     icon: BookOpenIcon,

@@ -258,67 +258,8 @@ const putTagsBack: SqlStatement[] = [
   { sql: `DROP TABLE ${KEPT_TAGS}` }
 ]
 
-/** The halls become exactly those given, the settings row takes the values given. */
 function extrasStatements(extras: RestoreExtras): SqlStatement[] {
   const statements: SqlStatement[] = []
-  if (extras.halls) {
-    const table: Table = SCHEMA.ancestral_halls
-    const ids: SqlValue[] = []
-    for (const hall of extras.halls as readonly Json[]) {
-      const columns = Object.keys(hall).filter(
-        (name) => hall[name] !== undefined
-      )
-      const unknown = columns.find((name) => !(name in table.columns))
-      if (unknown) {
-        throw new ConnectorError(
-          'missing_column',
-          `ancestral_halls has no column "${unknown}"`
-        )
-      }
-      const params = columns.map((name) =>
-        toSql(name, table.columns[name], hall[name])
-      )
-      const changed = columns.filter((name) => name !== 'id')
-      ids.push(toSql('id', table.columns.id, hall.id))
-      statements.push({
-        sql: `INSERT INTO ancestral_halls (${columns.map(quote).join(', ')}) VALUES (${columns.map(() => '?').join(', ')}) ON CONFLICT (id) DO ${
-          changed.length > 0
-            ? `UPDATE SET ${changed.map((name) => `${quote(name)} = excluded.${quote(name)}`).join(', ')}`
-            : 'NOTHING'
-        }`,
-        params
-      })
-    }
-    statements.push({
-      sql: `DELETE FROM ancestral_halls${ids.length > 0 ? ` WHERE id NOT IN (${ids.map(() => '?').join(', ')})` : ''}`,
-      params: ids
-    })
-  }
-  if (extras.merit) {
-    // After the halls: an entry belongs to one of them.
-    statements.push({ sql: 'DELETE FROM hall_merit_entries', params: [] })
-    const insert = (
-      name: 'hall_merit_entries' | 'hall_merit_private',
-      row: Json
-    ) => {
-      const table: Table = SCHEMA[name]
-      const columns = Object.keys(row).filter((c) => row[c] !== undefined)
-      const unknown = columns.find((c) => !(c in table.columns))
-      if (unknown)
-        throw new ConnectorError(
-          'missing_column',
-          `${name} has no column "${unknown}"`
-        )
-      statements.push({
-        sql: `INSERT INTO ${name} (${columns.map(quote).join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`,
-        params: columns.map((c) => toSql(c, table.columns[c], row[c]))
-      })
-    }
-    for (const row of extras.merit.entries as readonly Json[])
-      insert('hall_merit_entries', row)
-    for (const row of extras.merit.hidden as readonly Json[])
-      insert('hall_merit_private', row)
-  }
   if (extras.settings) {
     statements.push({
       sql: `INSERT INTO family_settings (id, introduction, kinship_terms) VALUES (1, ?, ?)
@@ -341,71 +282,6 @@ const trim = (value: string) => value.replace(/^ +| +$/g, '')
 const text = (value: SqlValue | undefined) =>
   typeof value === 'string' ? value : ''
 const unique = (values: string[]) => [...new Set(values)]
-
-/**
- * The halls naming the merged member as head, caretaker or among the worshipped name the
- * kept one instead; among the worshipped the kept member stays once, the first entry. Each
- * hall must still be as read.
- */
-function hallStatements(
-  halls: Stored[],
-  keep: string,
-  drop: string
-): SqlStatement[] {
-  const statements: SqlStatement[] = []
-  for (const hall of halls) {
-    const moved = (id: SqlValue) => (id === drop ? keep : id)
-    let worshipped = hall.worshipped
-    let entries: unknown = null
-    try {
-      entries = JSON.parse(String(hall.worshipped))
-    } catch {
-      // Not a list the app wrote: left as it is.
-    }
-    const personOf = (entry: unknown) =>
-      entry && typeof entry === 'object' && !Array.isArray(entry)
-        ? (entry as Json).personId
-        : undefined
-    if (
-      Array.isArray(entries) &&
-      entries.some((entry) => personOf(entry) === drop)
-    ) {
-      let listed = false
-      worshipped = JSON.stringify(
-        entries.flatMap((entry: unknown) => {
-          const id = personOf(entry)
-          if (id !== keep && id !== drop) return [entry]
-          if (listed) return []
-          listed = true
-          return [{ ...(entry as Json), personId: keep }]
-        })
-      )
-    }
-    const head = moved(hall.head_person_id)
-    const keeper = moved(hall.keeper_person_id)
-    if (
-      head === hall.head_person_id &&
-      keeper === hall.keeper_person_id &&
-      worshipped === hall.worshipped
-    )
-      continue
-    statements.push({
-      sql: `UPDATE ancestral_halls SET head_person_id = ?, keeper_person_id = ?, worshipped = ?
-        WHERE id = ? AND head_person_id IS ? AND keeper_person_id IS ? AND worshipped = ?`,
-      params: [
-        head,
-        keeper,
-        worshipped,
-        hall.id,
-        hall.head_person_id,
-        hall.keeper_person_id,
-        hall.worshipped
-      ],
-      changes: 1
-    })
-  }
-  return statements
-}
 
 /** What the kept member's row becomes, and how many of its fields change. */
 function mergedPerson(keep: Stored, drop: Stored) {
@@ -606,11 +482,6 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         [keep, drop]
       )
 
-      const halls = await query(
-        'SELECT id, head_person_id, keeper_person_id, worshipped FROM ancestral_halls',
-        []
-      )
-
       // What the statements below must find, counted from what was just read.
       const both = (link: Stored) =>
         (link.person_a === keep && link.person_b === drop) ||
@@ -748,17 +619,6 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         {
           sql: `INSERT OR IGNORE INTO gallery_item_persons (gallery_item_id, person_id)
             SELECT gallery_item_id, ? FROM gallery_item_persons WHERE person_id = ?`,
-          params: [keep, drop]
-        },
-        // Halls that name the merged member name the kept one.
-        ...hallStatements(halls, String(keep), String(drop)),
-        // Contributions in the merit book given by the merged member are the kept one's.
-        {
-          sql: 'UPDATE hall_merit_entries SET person_id = ? WHERE person_id = ?',
-          params: [keep, drop]
-        },
-        {
-          sql: 'UPDATE hall_merit_private SET person_id = ? WHERE person_id = ?',
           params: [keep, drop]
         },
         // 6. The merged member leaves; the cascade clears the rest of its rows.

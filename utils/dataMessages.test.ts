@@ -51,7 +51,7 @@ describe('what the data page says', () => {
     ).toBe('importPersonsError{"chunk":3,"error":"y"} restoreUpgradeDatabase')
   })
 
-  test('a restore warns about an old database and about halls left out', () => {
+  test('a restore warns about an old database and about settings left out', () => {
     expect(
       restoreWarningMessage({ legacy: false, extrasRestored: true }, t)
     ).toBeUndefined()

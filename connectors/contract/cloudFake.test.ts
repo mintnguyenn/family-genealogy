@@ -137,7 +137,6 @@ function postgrest(family: Family) {
         .map((photo): Rows[number] => ({
           description: null,
           created_by: null,
-          hall_id: null,
           ...photo
         }))
         .filter(

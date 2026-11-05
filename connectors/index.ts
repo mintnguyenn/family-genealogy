@@ -4,11 +4,7 @@
 // Nothing outside connectors/ imports a database client.
 // See docs/architecture.md.
 export { ConnectorError, type ConnectorErrorCode } from './errors'
-export {
-  INCENSE_DISABLED,
-  INCENSE_STILL_BURNING,
-  MEMBER_HAS_RELATIONSHIPS
-} from './rules'
+export { MEMBER_HAS_RELATIONSHIPS } from './rules'
 export {
   all,
   eq,

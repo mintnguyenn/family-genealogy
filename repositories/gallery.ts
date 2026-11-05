@@ -48,18 +48,6 @@ export function galleryRepository(gateway: Gateway) {
       })
     },
 
-    /** The newest photos marked as a hall's. */
-    listOfHall(hallId: string, limit: number): Promise<GalleryItemRow[]> {
-      return gateway.select('gallery_items', {
-        where: [eq('hall_id', hallId)],
-        orderBy: [
-          { column: 'event_date', descending: true, nulls: 'last' },
-          { column: 'created_at', descending: true }
-        ],
-        limit
-      })
-    },
-
     /** The tags of the given photos, ordered by photo then member. */
     listTags(itemIds: readonly string[]): Promise<GalleryTagRow[]> {
       return gateway.select('gallery_item_persons', {

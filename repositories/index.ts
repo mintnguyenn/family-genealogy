@@ -19,13 +19,6 @@ export {
   type GalleryRepository,
   type GalleryTagRow
 } from './gallery'
-export {
-  hallsRepository,
-  type HallRow,
-  type HallsRepository,
-  type OfferingRow,
-  type OfferingSummary
-} from './halls'
 export { personsRepository, type PersonsRepository } from './persons'
 export {
   privateDetailsRepository,

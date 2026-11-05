@@ -47,7 +47,7 @@ export function restoreFailureMessage(error: unknown, t: Translate): string {
 }
 
 /**
- * What to add to "restored": the database is older than the app, or the halls and settings
+ * What to add to "restored": the database is older than the app, or the family settings
  * of the file were not restored with the tree. Nothing to add: `undefined`.
  */
 export function restoreWarningMessage(

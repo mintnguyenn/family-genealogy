@@ -47,8 +47,6 @@ export interface Table {
   readonly primaryKey: readonly string[]
   /** Timestamp column set to the current time on every update. */
   readonly touchOnUpdate?: string
-  /** Timestamp column an insert always sets to the current time, whatever the caller gave. */
-  readonly stampOnInsert?: string
 }
 
 const column = <T>(type: ColumnType, extra: Partial<ColumnDef> = {}) =>
@@ -80,7 +78,6 @@ const now = () => withDefault(timestamp(), { kind: 'now' })
 const flag = (value = false) => withDefault(boolean(), { kind: 'value', value })
 /** Text that is empty, never missing. */
 const textOrEmpty = () => withDefault(text(), { kind: 'value', value: '' })
-const list = () => withDefault(json<unknown[]>(), { kind: 'json', value: [] })
 
 /**
  * The one user of a database on the device: the app has no accounts, so every row that
@@ -99,7 +96,6 @@ export const EVENT_RECURRENCES = [
   'yearly_solar',
   'yearly_lunar'
 ] as const
-export const HALL_KINDS = ['main', 'branch', 'family'] as const
 
 export const SCHEMA = {
   persons: {
@@ -184,8 +180,7 @@ export const SCHEMA = {
       image_url: text(),
       event_date: nullable(date()),
       created_at: now(),
-      created_by: nullable(uuid()),
-      hall_id: references(nullable(uuid()), 'ancestral_halls', 'set null')
+      created_by: nullable(uuid())
     },
     primaryKey: ['id']
   },
@@ -207,88 +202,6 @@ export const SCHEMA = {
       })
     },
     primaryKey: ['id']
-  },
-  // The members named in a hall are plain ids, not references: a restore re-creates every
-  // member with the same id.
-  ancestral_halls: {
-    columns: {
-      id: id(),
-      name: text(),
-      formal_name: textOrEmpty(),
-      han_name: textOrEmpty(),
-      kind: withDefault(text(HALL_KINDS), { kind: 'value', value: 'main' }),
-      address: textOrEmpty(),
-      map_url: textOrEmpty(),
-      built_year: nullable(integer()),
-      facing: textOrEmpty(),
-      architecture: textOrEmpty(),
-      introduction: textOrEmpty(),
-      head_person_id: nullable(uuid()),
-      head_name: textOrEmpty(),
-      keeper_person_id: nullable(uuid()),
-      keeper_name: textOrEmpty(),
-      keeper_contact: textOrEmpty(),
-      incense_enabled: flag(true),
-      merit_enabled: flag(true),
-      merit_account: withDefault(json<Record<string, unknown>>(), {
-        kind: 'json',
-        value: {}
-      }),
-      milestones: list(),
-      worshipped: list(),
-      inscriptions: list(),
-      ceremonies: list(),
-      sort_order: withDefault(integer(), { kind: 'value', value: 0 }),
-      created_at: now()
-    },
-    primaryKey: ['id']
-  },
-  hall_incense_offerings: {
-    columns: {
-      id: id(),
-      hall_id: references(uuid(), 'ancestral_halls'),
-      user_id: withDefault(uuid(), { kind: 'user' }),
-      offered_by: text(),
-      occasion: textOrEmpty(),
-      lit_at: now()
-    },
-    primaryKey: ['id'],
-    // When the incense was lit is the data source's clock: an hour of burning is counted
-    // from it (on Postgres the trigger check_incense_offering sets it).
-    stampOnInsert: 'lit_at'
-  },
-  hall_incense_prayers: {
-    columns: {
-      offering_id: references(uuid(), 'hall_incense_offerings'),
-      user_id: withDefault(uuid(), { kind: 'user' }),
-      prayer: text()
-    },
-    primaryKey: ['offering_id']
-  },
-  hall_merit_entries: {
-    columns: {
-      id: id(),
-      hall_id: references(uuid(), 'ancestral_halls'),
-      /** Empty on an anonymous entry: the name is in `hall_merit_private`. */
-      contributor_name: textOrEmpty(),
-      person_id: nullable(uuid()),
-      anonymous: flag(),
-      /** Vietnamese đồng. */
-      amount: integer(),
-      contributed_on: date(),
-      purpose: textOrEmpty(),
-      note: textOrEmpty(),
-      created_at: now()
-    },
-    primaryKey: ['id']
-  },
-  hall_merit_private: {
-    columns: {
-      entry_id: references(uuid(), 'hall_merit_entries'),
-      contributor_name: textOrEmpty(),
-      person_id: nullable(uuid())
-    },
-    primaryKey: ['entry_id']
   }
 } as const satisfies Record<string, Table>
 

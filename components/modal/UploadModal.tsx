@@ -1,9 +1,7 @@
 'use client'
 
 import { Alert } from '@homielab/vui-react/alert'
-import { Checkbox } from '@homielab/vui-react/checkbox'
 import { Dialog, DialogContent, DialogTitle } from '@homielab/vui-react/dialog'
-import { Select } from '@homielab/vui-react/select'
 import { useRef, useState } from 'react'
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
@@ -24,7 +22,6 @@ import {
   InvalidImageError,
   saveGalleryItem,
   saveGalleryTags,
-  setGalleryItemHall,
   uploadGalleryImage
 } from '@/services/gallery'
 import { isUploadFormDirty, uploadFormValuesFrom } from '@/utils/formDirty'
@@ -38,8 +35,6 @@ interface UploadModalProps {
   initialData?: GalleryItem | null
   /** Members that can be tagged in the photo. */
   persons?: Person[]
-  /** The ancestral halls, when there are any: adds "photo of the hall". */
-  halls?: readonly { id: string; name: string }[]
 }
 
 export default function UploadModal({
@@ -47,8 +42,7 @@ export default function UploadModal({
   onClose,
   onSuccess,
   initialData,
-  persons = [],
-  halls = []
+  persons = []
 }: UploadModalProps) {
   const { t } = useI18n()
   const connector = useConnector()
@@ -60,10 +54,6 @@ export default function UploadModal({
   const [description, setDescription] = useState(initial.description)
   const [eventDate, setEventDate] = useState(initial.eventDate)
   const [personIds, setPersonIds] = useState<string[]>(initial.personIds ?? [])
-  // The hall the photo is marked as showing; a hall that is gone counts as none.
-  const savedHallId =
-    halls.find((hall) => hall.id === initialData?.hall_id)?.id ?? null
-  const [hallId, setHallId] = useState(savedHallId)
   // The current photo shows until a new one is chosen or it is cleared;
   // clearing it without choosing another keeps the saved photo.
   const [showCurrent, setShowCurrent] = useState(Boolean(initialData))
@@ -174,20 +164,6 @@ export default function UploadModal({
         }
       }
 
-      // 4. The hall: its own step for the same reason, and so a database
-      // without the column yet only fails when the box is used.
-      if (savedId && hallId !== savedHallId) {
-        const marked = await setGalleryItemHall(
-          connector,
-          savedId,
-          hallId
-        ).catch((hallError: unknown) => {
-          console.error('Hall photo mark not saved', hallError)
-          return false
-        })
-        if (!marked) alert(t('hallPhotoNotSaved'))
-      }
-
       // Success
       resetForm()
       onSuccess()
@@ -210,7 +186,6 @@ export default function UploadModal({
     setDescription(initial.description)
     setEventDate(initial.eventDate)
     setPersonIds(initial.personIds ?? [])
-    setHallId(savedHallId)
     setShowCurrent(Boolean(initialData))
     setError(null)
     if (fileInputRef.current) {
@@ -229,7 +204,6 @@ export default function UploadModal({
   const requestClose = () => {
     if (isUploading) return
     if (
-      hallId !== savedHallId ||
       isUploadFormDirty(
         {
           hasFile: Boolean(file),
@@ -293,32 +267,6 @@ export default function UploadModal({
               selectedIds={personIds}
               onChange={setPersonIds}
             />
-
-            {halls.length === 1 && (
-              <Checkbox
-                label={t('hallPhotoCheckbox')}
-                checked={hallId !== null}
-                disabled={isUploading}
-                onChange={(e) =>
-                  setHallId(e.target.checked ? halls[0].id : null)
-                }
-                fieldClassName='gap-2.5 text-sm font-medium'
-              />
-            )}
-            {halls.length > 1 && (
-              <Select
-                label={t('hallPhotoOf')}
-                value={hallId ?? ''}
-                disabled={isUploading}
-                onChange={(e) => setHallId(e.target.value || null)}>
-                <option value=''>{t('hallPhotoOfNone')}</option>
-                {halls.map((hall) => (
-                  <option key={hall.id} value={hall.id}>
-                    {hall.name}
-                  </option>
-                ))}
-              </Select>
-            )}
 
             <UploadModalActions
               isUploading={isUploading}

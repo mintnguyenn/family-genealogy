@@ -29,17 +29,6 @@ const ICONS = {
       <rect className={SOLID} x='14' y='23' width='8' height='8' rx='1.5' />
     </>
   ),
-  /** Ancestral hall: a roof with upturned corners on its pillars. */
-  hall: (
-    <>
-      <path className={SOFT} d='M19 30h10v11H19z' />
-      <path d='M10 25v16M38 25v16M19 41V30h10v11M4 41h40M9 45h30' />
-      <path
-        className={SOLID}
-        d='M3 14c2 4 7 4 10 1l3-7h16l3 7c3 3 8 3 10-1 0 7-3 11-7 11H10c-4 0-7-4-7-11z'
-      />
-    </>
-  ),
   /** Lineage book: a thread-bound book with its title slip. */
   book: (
     <>

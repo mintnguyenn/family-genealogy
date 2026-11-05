@@ -5,5 +5,3 @@
  * runs the same writes on both: a new rule gets a trigger on each and a case there.
  */
 export const MEMBER_HAS_RELATIONSHIPS = 'GP001'
-export const INCENSE_DISABLED = 'GP002'
-export const INCENSE_STILL_BURNING = 'GP003'

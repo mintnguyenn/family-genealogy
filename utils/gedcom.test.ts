@@ -1473,7 +1473,7 @@ describe('GEDCOM sources and missing notes', () => {
         '2 CONC 3',
         '2 CONT dòng hai',
         '0 @R1@ REPO',
-        '1 NAME Nhà thờ họ'
+        '1 NAME Nhà văn hóa'
       )
     )
     expect(persons[0].note).toBe(

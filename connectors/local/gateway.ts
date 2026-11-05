@@ -230,11 +230,7 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
           toSql(
             name,
             table.columns[name],
-            name === table.stampOnInsert
-              ? now
-              : row[name] === undefined
-                ? defaultOf(table, name, now)
-                : row[name]
+            row[name] === undefined ? defaultOf(table, name, now) : row[name]
           )
         )
       )

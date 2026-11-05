@@ -77,8 +77,7 @@ const treeOf = (payload: ImportPayload) => ({
   person_details_private: payload.person_details_private,
   custom_events: payload.custom_events,
   gallery_item_persons: payload.gallery_item_persons,
-  // Only a full restore reads these two.
-  ancestral_halls: payload.ancestral_halls,
+  // Only a full restore reads family settings.
   family_settings: payload.family_settings
 })
 
@@ -465,8 +464,7 @@ export default function DataImportExport() {
           details={[
             t('backupDetailFull'),
             t('backupDetailNoPhotos'),
-            t('backupDetailBranch'),
-            t('backupDetailIncense')
+            t('backupDetailBranch')
           ]}>
           <ExportActions
             isExporting={isExporting}

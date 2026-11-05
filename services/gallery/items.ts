@@ -231,17 +231,6 @@ export async function saveGalleryItem(
   return savedId
 }
 
-/** Marks a photo as showing the hall, or not; false when no row was changed. */
-export function setGalleryItemHall(
-  connector: Pick<Connector, 'gateway'>,
-  itemId: string,
-  hallId: string | null
-): Promise<boolean> {
-  return galleryRepository(connector.gateway).update(itemId, {
-    hall_id: hallId
-  })
-}
-
 export class InvalidImageError extends Error {
   constructor(readonly reason: 'too-large' | 'unsupported-type') {
     super(`Invalid image: ${reason}`)

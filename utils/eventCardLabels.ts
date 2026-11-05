@@ -80,11 +80,10 @@ export function getEventYearsInfo(
   t: Translate
 ): string | null {
   if (!event.originYear) return null
-  // Count to the year of the occurrence shown, not to the current year: an
-  // event in early January is the next year's. Anniversaries use the lunar
-  // year (a 12th-month anniversary in January still belongs to the old year).
-  const d = event.nextOccurrence
+  // Count from the anniversary itself, even when the giỗ is on Tết eve.
+  const d = new Date(event.nextOccurrence)
   const isAnniversary = event.type === 'death_anniversary'
+  if (isAnniversary) d.setDate(d.getDate() + 1)
   const year = isAnniversary
     ? solarToLunar(d.getFullYear(), d.getMonth() + 1, d.getDate())?.year
     : d.getFullYear()

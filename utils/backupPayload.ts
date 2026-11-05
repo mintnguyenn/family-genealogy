@@ -6,12 +6,7 @@ import { isValidSolarDate } from '@/core/lunar/lunarCalendar'
 import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/core/members/limits'
 import { isUuid } from '@/core/uuid'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
-import {
-  areValidExtras,
-  type FamilySettingsExport,
-  type HallExport,
-  type MeritExport
-} from '@/utils/backupExtras'
+import { areValidExtras, type FamilySettingsExport } from '@/utils/backupExtras'
 import { toRecurrence, type CustomEventRecurrence } from '@/utils/eventHelpers'
 import {
   findRelationshipIssues,
@@ -97,10 +92,7 @@ export interface BackupPayload {
   /** Missing in backups made before photo tags (= none in the file). */
   gallery_item_persons?: GalleryTagExport[]
   /** Since v7; missing when the database had no such table. */
-  ancestral_halls?: HallExport[]
   family_settings?: FamilySettingsExport
-  /** Since v9: the halls' merit books; missing when the database had none. */
-  hall_merit_entries?: MeritExport[]
   /**
    * Since v8: the gallery photos, whose files are beside the JSON in a backup with photos
    * (.zip). Missing when the database had no such table.
@@ -117,9 +109,7 @@ export interface ImportPayload {
   custom_events?: CustomEventExport[]
   gallery_item_persons?: GalleryTagExport[]
   /** Restored with the tree, or right after it (services/backup). */
-  ancestral_halls?: unknown[]
   family_settings?: unknown
-  hall_merit_entries?: unknown[]
   /** Restored with their files only, after the tree (services/backup/photos.ts). */
   gallery_items?: unknown[]
 }
@@ -170,11 +160,10 @@ export const RESTORE_PAYLOAD_VERSION = 1
  * Version written into JSON backups. v2 added birth order and generation, v3
  * lunar death dates, private details, relationship notes and custom events, v4
  * the recurrence of custom events, v5 the burial place, v6 the members tagged
- * in gallery photos, v7 the ancestral halls and the family settings
- * (introduction, own kinship terms), v8 the gallery photos (their files and
- * the avatars travel beside the JSON in the .zip backup), v9 the halls' merit
- * books and receiving accounts, v10 the divorces. Raise it when the backup format changes; files
- * with a higher version are refused.
+ * in gallery photos, v7 the family settings (introduction, own kinship terms),
+ * v8 the gallery photos (files and avatars travel beside the JSON in the ZIP),
+ * and v10 the divorces. Raise it when the backup format changes. Files with a
+ * higher version are refused.
  */
 export const BACKUP_VERSION = 10
 

@@ -264,7 +264,6 @@ export function describeQueriesContract(
             'created_by',
             'description',
             'event_date',
-            'hall_id',
             'id',
             'image_url',
             'title'

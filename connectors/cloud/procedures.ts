@@ -25,7 +25,7 @@ export function createCloudProcedures(client: SupabaseClient): Procedures {
       const count = await call<unknown>('update_generations', { updates })
       return typeof count === 'number' ? count : updates.length
     },
-    // restore_backup knows the tree only: the halls and settings stay with the caller.
+    // restore_backup knows the tree only: the settings stay with the caller.
     async restoreBackup(payload) {
       return {
         counts: await call<RestoreCounts>('restore_backup', { payload }),

@@ -121,11 +121,10 @@ function anniversaryDate(
 /**
  * Computes upcoming FamilyEvents from a list of persons.
  * - Birthdays use the solar birth_month / birth_day.
- * - Death anniversaries (ngày giỗ) are observed on the *lunar* date of death,
- *   from the lunar year after the death on (the first giỗ is a year later).
+ * - The family observes giỗ one day before each lunar anniversary of death.
  * - Custom events fall on their date, or repeat every year from it on the
  *   same solar day/month (yearly_solar) or lunar day/month (yearly_lunar,
- *   leap month kept, like a giỗ).
+ *   leap month kept).
  */
 export function computeEvents(
   persons: {
@@ -243,55 +242,49 @@ export function computeEvents(
       )?.year
       if (!currentLunarYear) continue
 
-      // The first giỗ is in the lunar year after the death, so no
-      // anniversary falls in the lunar year of death or before it. Without a
-      // known death year every year is kept.
+      // Check the anniversary year before moving the observance to the eve.
+      // A death on 1/1 lunar means the first giỗ is on the eve of Tết.
       const deathLunarYear =
         p.death_lunar_year ?? lunarOfSolarDeath?.year ?? null
-      const anniversaryIn = (lunarYear: number) =>
-        deathLunarYear !== null && lunarYear <= deathLunarYear
-          ? null
-          : anniversaryDate(lunarYear, lMonth, lDay, leap)
-
-      // This lunar year's anniversary; once it has passed, the next one is
-      // in the following lunar year and this one is listed as past.
-      const thisYear = anniversaryIn(currentLunarYear)
-      const nextYear = anniversaryIn(currentLunarYear + 1)
-      const next = thisYear && thisYear >= today ? thisYear : nextYear
-      if (!next) continue
-
-      const daysUntil = daysBetween(today, next)
-
-      const deathEvent: FamilyEvent = {
-        personId: p.id,
-        personName: p.full_name,
-        type: 'death_anniversary',
-        nextOccurrence: next,
-        daysUntil,
-        eventDateLabel: `${pad2(lDay)}/${pad2(lMonth)}`,
-        lunarLabel: { day: lDay, month: lMonth, leap },
-        // The lunar year of death: a January death is still the previous
-        // lunar year, so the solar year would count one giỗ too many.
-        originYear:
-          (p.death_lunar_year ?? lunarOfSolarDeath?.year ?? p.death_year) ||
-          null,
-        originMonth: p.death_lunar_month ?? p.death_month,
-        originDay: p.death_lunar_day ?? p.death_day,
-        ...(approximate ? { approximate } : {}),
-        isDeceased: p.is_deceased
+      const anniversaryIn = (lunarYear: number) => {
+        if (deathLunarYear !== null && lunarYear <= deathLunarYear) return null
+        const date = anniversaryDate(lunarYear, lMonth, lDay, leap)
+        if (date) date.setDate(date.getDate() - 1)
+        return date
       }
-      events.push(deathEvent)
 
+      const thisYear = anniversaryIn(currentLunarYear)
+      const next =
+        thisYear && thisYear >= today
+          ? thisYear
+          : anniversaryIn(currentLunarYear + 1)
       const past = pastOccurrence(
         thisYear,
         anniversaryIn(currentLunarYear - 1),
         today
       )
-      if (past) {
+      // The previous month can have 29 or 30 days, depending on the year.
+      for (const date of [past, next]) {
+        if (!date) continue
+        const lunar = solarToLunar(
+          date.getFullYear(),
+          date.getMonth() + 1,
+          date.getDate()
+        )
+        if (!lunar) continue
         events.push({
-          ...deathEvent,
-          nextOccurrence: past,
-          daysUntil: daysBetween(today, past)
+          personId: p.id,
+          personName: p.full_name,
+          type: 'death_anniversary',
+          nextOccurrence: date,
+          daysUntil: daysBetween(today, date),
+          eventDateLabel: `${pad2(lunar.day)}/${pad2(lunar.month)}`,
+          lunarLabel: { day: lunar.day, month: lunar.month, leap: lunar.leap },
+          originYear: deathLunarYear ?? p.death_year,
+          originMonth: p.death_lunar_month ?? p.death_month,
+          originDay: p.death_lunar_day ?? p.death_day,
+          ...(approximate ? { approximate } : {}),
+          isDeceased: p.is_deceased
         })
       }
     }
@@ -432,16 +425,10 @@ export function formatLunarDateLabel(
   )
 }
 
-/**
- * Where an event card links: the member's profile, the hall for one of its
- * ceremonies (their ids start with `hall-`, see utils/hall/ceremonies.ts),
- * or the events page for other custom events.
- */
+/** Link to the member's profile or the events page for a custom event. */
 export function eventHref(
   event: Pick<FamilyEvent, 'type' | 'personId'>
 ): string {
-  if (event.type === 'custom_event' && event.personId?.startsWith('hall-'))
-    return '/dashboard/hall'
   if (event.type === 'custom_event' || !event.personId)
     return '/dashboard/events'
   return memberHref(event.personId)

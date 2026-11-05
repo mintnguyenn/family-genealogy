@@ -3,11 +3,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { ConnectorError, type FileStore } from '@/connectors'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import { GallerySigningError } from '@/core/gallery/gallery'
-import {
-  galleryRepository,
-  hallsRepository,
-  personsRepository
-} from '@/repositories'
+import { galleryRepository, personsRepository } from '@/repositories'
 
 import { loadGalleryPickers, loadGalleryScreen } from '.'
 
@@ -74,20 +70,12 @@ describe('the gallery screen', () => {
     ).rejects.toBeInstanceOf(GallerySigningError)
   })
 
-  test('the pickers offer every member by name and the halls, if any', async () => {
+  test('the pickers offer every member by name', async () => {
     await member('Bình')
     await member('An')
     expect(await loadGalleryPickers(db.gateway)).toMatchObject({
-      persons: [{ full_name: 'An' }, { full_name: 'Bình' }],
-      halls: []
+      persons: [{ full_name: 'An' }, { full_name: 'Bình' }]
     })
-    const halls = hallsRepository(db.gateway)
-    const branch = await halls.create({ name: 'Nhà thờ chi', sort_order: 1 })
-    const main = await halls.create({ name: 'Từ đường' })
-    expect((await loadGalleryPickers(db.gateway)).halls).toEqual([
-      { id: main!, name: 'Từ đường' },
-      { id: branch!, name: 'Nhà thờ chi' }
-    ])
   })
 
   test('the pickers read what a member’s photo needs', async () => {

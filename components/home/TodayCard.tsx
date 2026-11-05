@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   CakeIcon,
   FlowerIcon,
-  LandmarkIcon,
   StarIcon
 } from '@homielab/vui-react/icons'
 import { Spinner } from '@homielab/vui-react/spinner'
@@ -19,8 +18,6 @@ import {
   formatLunarDateLabel,
   type FamilyEvent
 } from '@/utils/eventHelpers'
-import { hallHref, hallOfCeremonyEvent } from '@/utils/hall/links'
-import type { Hall } from '@/utils/hall/types'
 
 /* ── Event type helpers ───────────────────────────────────────────── */
 const eventTypeConfig = {
@@ -43,15 +40,10 @@ const eventTypeConfig = {
 
 /** Today's date beside a calendar leaf, and the events of the next 30 days. */
 export default function TodayCard({
-  events,
-  halls,
-  offerAtHall
+  events
 }: {
   /** Null while they load. */
   events: FamilyEvent[] | null
-  halls: Hall[]
-  /** Today's death anniversaries that have a hall to offer incense at. */
-  offerAtHall: { evt: FamilyEvent; href: string }[]
 }) {
   const { t } = useI18n()
   const lunar = getTodayLunar(t)
@@ -103,14 +95,10 @@ export default function TodayCard({
               {events.slice(0, 4).map((evt) => {
                 const cfg = eventTypeConfig[evt.type]
                 const Icon = cfg.icon
-                // A ceremony opens the hall that holds it.
-                const ceremonyHall = hallOfCeremonyEvent(halls, evt.personId)
                 return (
                   <Link
                     key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
-                    href={
-                      ceremonyHall ? hallHref(ceremonyHall.id) : eventHref(evt)
-                    }
+                    href={eventHref(evt)}
                     className='relative z-10 flex items-center gap-3.5 rounded-md bg-fill p-3 transition-colors duration-200 hover:bg-fill focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
                     <div
                       className={`size-10 rounded-md ${cfg.bg} flex shrink-0 items-center justify-center`}>
@@ -138,20 +126,6 @@ export default function TodayCard({
                 )
               })}
             </div>
-            {offerAtHall.length > 0 && (
-              <ul className='relative z-10 space-y-1'>
-                {offerAtHall.map(({ evt, href }) => (
-                  <li key={evt.personId}>
-                    <Link
-                      href={href}
-                      className='inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline'>
-                      <LandmarkIcon className='size-4' aria-hidden='true' />
-                      {eventTitle(evt, t)} · {t('hallOfferFromEvent')}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
             {events.length > 4 && (
               <p className='mt-2 text-center text-sm font-medium text-ink-muted sm:text-left'>
                 {t('moreEvents', {

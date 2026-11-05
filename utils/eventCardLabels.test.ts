@@ -266,10 +266,22 @@ describe('getEventYearsInfo: giỗ from a solar-only death date', () => {
       (e) => e.type === 'death_anniversary' && e.daysUntil >= 0
     )!
 
-  test('the giỗ of 23/01/2021 is the first', () => {
+  test('the giỗ of 22/01/2021 is the first', () => {
     const event = nextGio(new Date(2021, 0, 10))
-    expect(event.nextOccurrence).toEqual(new Date(2021, 0, 23))
+    expect(event.nextOccurrence).toEqual(new Date(2021, 0, 22))
     expect(getEventYearsInfo(event, false, t)).toBe('yearsSince:{"count":1}')
+  })
+
+  test('the first giỗ for a death on Tết is counted on the eve of the next Tết', () => {
+    const today = new Date(2026, 1, 16)
+    const [event] = computeEvents(
+      [{ ...person, death_year: 2025, death_month: 1, death_day: 29 }],
+      [],
+      today
+    )
+    expect(event.daysUntil).toBe(0)
+    expect(getEventYearsInfo(event, false, t)).toBe('yearsSince:{"count":1}')
+    expect(event.nextOccurrence).toEqual(today)
   })
 
   test('the giỗ in January 2022 is the second', () => {

@@ -5,17 +5,11 @@ import {
   customEventsRepository,
   familySettingsRepository,
   galleryRepository,
-  hallsRepository,
   personsRepository,
   privateDetailsRepository,
   relationshipsRepository
 } from '@/repositories'
-import {
-  meritToExport,
-  toHallExport,
-  toSettingsExport,
-  type BackupExtras
-} from '@/utils/backupExtras'
+import { toSettingsExport, type BackupExtras } from '@/utils/backupExtras'
 import {
   BACKUP_VERSION,
   toCustomEventExport,
@@ -26,11 +20,10 @@ import {
   type GalleryTagExport,
   type PersonExport
 } from '@/utils/backupPayload'
-import { meritEntryFromRow } from '@/utils/hall/merit'
 
 /**
  * The backup file of the whole tree, or of the branch under `rootId`. Rejects when the tree
- * cannot be read. Tables a database older than the app lacks (photo tags, halls, settings,
+ * cannot be read. Tables a database older than the app lacks (photo tags, settings,
  * gallery) are left out instead. The photo files are added by `buildBackupArchive`.
  */
 export async function exportBackup(
@@ -82,7 +75,7 @@ export async function exportBackup(
     person_details_private: branch.details,
     custom_events: events,
     gallery_item_persons: tags.filter((tag) => exported.has(tag.person_id)),
-    // The halls, the family settings and the gallery, whatever branch is exported.
+    // The family settings and the gallery, whatever branch is exported.
     ...(await loadExtras(gateway)),
     ...(await loadGallery(gateway))
   }
@@ -110,33 +103,6 @@ async function loadGallery(
 /** A table that cannot be read leaves its key out; it never fails the export. */
 async function loadExtras(gateway: Gateway): Promise<BackupExtras> {
   const extras: BackupExtras = {}
-  try {
-    extras.ancestral_halls = (await hallsRepository(gateway).list()).flatMap(
-      (row) => {
-        const hall = toHallExport(row)
-        return hall ? [hall] : []
-      }
-    )
-  } catch (error) {
-    console.error('Halls not exported:', error)
-  }
-  try {
-    // An entry needs its hall in the same file (a restore refuses the file otherwise): no
-    // halls read, no book.
-    const exported = extras.ancestral_halls
-    if (exported) {
-      const hallIds = new Set(exported.map((hall) => hall.id))
-      const halls = hallsRepository(gateway)
-      const hidden = new Map(
-        (await halls.listMeritPrivate()).map((row) => [row.entry_id, row])
-      )
-      extras.hall_merit_entries = (await halls.listMeritEntries())
-        .filter((row) => hallIds.has(row.hall_id))
-        .map((row) => meritToExport(meritEntryFromRow(row, hidden.get(row.id))))
-    }
-  } catch (error) {
-    console.error('Merit book not exported:', error)
-  }
   try {
     const settings = toSettingsExport(
       await familySettingsRepository(gateway).get()

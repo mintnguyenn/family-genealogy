@@ -12,22 +12,14 @@ export interface FamilyFrontProps {
   siteName: string
   /** The one sentence under the name. */
   sentence: string
-  /** The one button: log in, or open the family tree for someone signed in. */
-  action: { href: string; label: string }
-  aboutLabel: string
+  actionLabel: string
   themeLabels: { toDark: string; toLight: string }
 }
 
-/**
- * The front page of a family's own site: its name, one sentence and the way in, centred
- * on one screen. Nothing about the software (that is `/about`) and nothing about the
- * family, which stays behind the login.
- */
 export default function FamilyFront({
   siteName,
   sentence,
-  action,
-  aboutLabel,
+  actionLabel,
   themeLabels
 }: FamilyFrontProps) {
   // A long name in the largest size fills a phone's screen by itself
@@ -60,22 +52,14 @@ export default function FamilyFront({
           {sentence}
         </p>
         <Link
-          href={action.href}
+          href='/dashboard'
           {...actionLink}
           className={cx('enter mt-2', actionLink.className)}
           style={{ '--enter-order': 2 } as React.CSSProperties}>
-          {action.label}
+          {actionLabel}
           <ArrowRightIcon className='size-5' aria-hidden='true' />
         </Link>
       </main>
-
-      <footer className='px-4 pb-6 text-center'>
-        <Link
-          href='/about'
-          className='text-small text-ink-muted underline-offset-4 transition-colors hover:text-primary hover:underline'>
-          {aboutLabel}
-        </Link>
-      </footer>
     </div>
   )
 }

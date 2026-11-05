@@ -190,17 +190,7 @@ export interface RestorePayload {
 
 /** What a backup holds besides the tree. A key left out leaves what is stored alone. */
 export interface RestoreExtras {
-  /** The halls become exactly these; a hall that keeps its id keeps its incense offerings. */
-  halls?: readonly ({ id: string } & object)[]
   settings?: { introduction: string; kinship_terms: object }
-  /**
-   * The merit books of the halls become exactly these entries; `hidden` is who gave the
-   * anonymous ones (rows of `hall_merit_private`).
-   */
-  merit?: {
-    entries: readonly ({ id: string } & object)[]
-    hidden: readonly ({ entry_id: string } & object)[]
-  }
 }
 
 export interface RestoreResult {

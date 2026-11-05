@@ -308,16 +308,12 @@ describe('the SQLite schema', () => {
         params: [ID(1)]
       },
       {
-        sql: `INSERT INTO ancestral_halls (id, name) VALUES (?, 'Hall')`,
+        sql: `INSERT INTO gallery_items (id, title, image_url) VALUES (?, 't', 'u')`,
         params: [ID(4)]
       },
       {
-        sql: `INSERT INTO gallery_items (id, title, image_url, hall_id) VALUES (?, 't', 'u', ?)`,
-        params: [ID(5), ID(4)]
-      },
-      {
         sql: `INSERT INTO gallery_item_persons (gallery_item_id, person_id) VALUES (?, ?)`,
-        params: [ID(5), ID(1)]
+        params: [ID(4), ID(1)]
       }
     ])
     // As the procedures do: outside the rule that keeps a member with relationships.
@@ -326,7 +322,6 @@ describe('the SQLite schema', () => {
       { sql: 'DELETE FROM persons WHERE id = ?', params: [ID(1)] },
       { sql: 'UPDATE database_rules SET enforced = 1 WHERE id = 1' }
     ])
-    await driver.query('DELETE FROM ancestral_halls', [])
     for (const table of [
       'relationships',
       'person_details_private',
@@ -334,10 +329,7 @@ describe('the SQLite schema', () => {
     ]) {
       expect(await one(`SELECT COUNT(*) AS n FROM ${table}`)).toEqual({ n: 0 })
     }
-    // A photo outlives its hall.
-    expect(await one('SELECT hall_id FROM gallery_items')).toEqual({
-      hall_id: null
-    })
+    expect(await one('SELECT id FROM gallery_items')).toEqual({ id: ID(4) })
   })
 
   test('rows written without a user belong to the local user', async () => {
@@ -364,10 +356,6 @@ describe('the SQLite schema', () => {
     ],
     [
       `INSERT INTO custom_events (id, name, event_date, recurrence) VALUES ('a', 'n', '2026-01-01', 'daily')`
-    ],
-    [`INSERT INTO ancestral_halls (id, name) VALUES ('a', '')`],
-    [
-      `INSERT INTO ancestral_halls (id, name, milestones) VALUES ('a', 'n', '{}')`
     ],
     [`INSERT INTO family_settings (id) VALUES (2)`]
   ])('refuses %s', async (sql) => {

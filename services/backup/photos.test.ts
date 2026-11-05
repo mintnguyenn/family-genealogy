@@ -12,7 +12,6 @@ import {
 import {
   familySettingsRepository,
   galleryRepository,
-  hallsRepository,
   personsRepository,
   relationshipsRepository
 } from '@/repositories'
@@ -21,7 +20,6 @@ import {
   type BackupPayload,
   type ImportPayload
 } from '@/utils/backupPayload'
-import { emptyHallInput, parseHallInput } from '@/utils/hall'
 
 import {
   buildBackupArchive,
@@ -51,7 +49,7 @@ afterEach(() => {
   target.close()
 })
 
-/** Two members (one with an avatar), a hall, a tagged photo and a photo of the hall. */
+/** Two members (one with an avatar), a tagged photo and an untagged photo. */
 async function seed(db = source) {
   const persons = personsRepository(db.gateway)
   const parent = (await persons.create({
@@ -64,9 +62,6 @@ async function seed(db = source) {
   await relationshipsRepository(db.gateway).create([
     { type: 'biological_child', person_a: parent, person_b: child }
   ])
-  const parsed = parseHallInput({ ...emptyHallInput(), name: 'Main hall' })
-  if ('error' in parsed) throw new Error(parsed.error.code)
-  const hall = (await hallsRepository(db.gateway).create(parsed.row))!
   await familySettingsRepository(db.gateway).update({ introduction: 'Hello' })
 
   const gallery = galleryRepository(db.gateway)
@@ -77,10 +72,9 @@ async function seed(db = source) {
     event_date: '2020-02-03'
   }))!
   await gallery.addTags(reunion, [parent, child])
-  const altar = (await gallery.create({
-    title: 'Altar',
-    image_url: 'folder/altar.jpg',
-    hall_id: hall
+  const picnic = (await gallery.create({
+    title: 'Picnic',
+    image_url: 'folder/picnic.jpg'
   }))!
 
   await db.files.upload('avatars', 'an-1.jpg', image(JPEG, 1), {
@@ -89,10 +83,10 @@ async function seed(db = source) {
   await db.files.upload('gallery', 'reunion.png', image(PNG, 2, 3), {
     contentType: 'image/png'
   })
-  await db.files.upload('gallery', 'folder/altar.jpg', image(JPEG, 4, 5, 6), {
+  await db.files.upload('gallery', 'folder/picnic.jpg', image(JPEG, 4, 5, 6), {
     contentType: 'image/jpeg'
   })
-  return { parent, child, hall, reunion, altar }
+  return { parent, child, reunion, picnic }
 }
 
 /** Every row a backup holds, without what a restore sets anew. */
@@ -151,7 +145,7 @@ describe('backup with photos', () => {
     expect(await files(target)).toEqual(await files(source))
     expect(Object.keys(await files(target)).sort()).toEqual([
       'avatars/an-1.jpg',
-      'gallery/folder/altar.jpg',
+      'gallery/folder/picnic.jpg',
       'gallery/reunion.png'
     ])
     expect(progress[0]).toBe('0/3')
@@ -159,7 +153,7 @@ describe('backup with photos', () => {
   })
 
   test('a photo missing from the archive is listed, the data and the other photos are restored', async () => {
-    const { reunion, altar } = await seed()
+    const { reunion, picnic } = await seed()
     await source.files.remove('gallery', ['reunion.png'])
     const { built, archive, file } = await backup()
     expect(built).toMatchObject({ photos: 2, missing: ['gallery/reunion.png'] })
@@ -176,7 +170,7 @@ describe('backup with photos', () => {
     const restored = await rows(target)
     expect(restored.persons).toEqual((await rows(source)).persons)
     // No row without its file.
-    expect(restored.gallery_items.map((item) => item.id)).toEqual([altar])
+    expect(restored.gallery_items.map((item) => item.id)).toEqual([picnic])
     expect(restored.gallery_item_persons).toEqual([])
     expect(restored.gallery_items.map((item) => item.id)).not.toContain(reunion)
   })
@@ -194,7 +188,7 @@ describe('backup with photos', () => {
     expect(done.imported.persons).toBe(2)
     const restored = await rows(target)
     expect(restored.persons).toEqual((await rows(source)).persons)
-    expect(restored.ancestral_halls).toHaveLength(1)
+    expect(restored.family_settings?.introduction).toBe('Hello')
     expect(restored.gallery_items).toEqual([])
   })
 
@@ -243,7 +237,7 @@ describe('backup with photos', () => {
     ).toMatchObject({ error: 'disk full' })
     const ids = (await rows(target)).gallery_items.map((item) => item.id)
     expect(ids).not.toContain(reunion)
-    expect([...target.stored.keys()]).toEqual(['gallery/folder/altar.jpg'])
+    expect([...target.stored.keys()]).toEqual(['gallery/folder/picnic.jpg'])
   })
 
   test('a photo whose row cannot be written leaves no file behind', async () => {

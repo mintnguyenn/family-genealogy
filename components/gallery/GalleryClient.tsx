@@ -40,7 +40,6 @@ export default function GalleryClient({
   total,
   isAdmin,
   persons,
-  halls = [],
   memberId,
   photoId
 }: {
@@ -50,8 +49,6 @@ export default function GalleryClient({
   total: number
   isAdmin: boolean
   persons: Person[]
-  /** The ancestral halls a photo can be marked as showing, if there are any. */
-  halls?: readonly { id: string; name: string }[]
   /** Member the gallery is filtered by (`?member=`), if any. */
   memberId: string | null
   /** Photo to open at first (`?photo=`), if any. */
@@ -236,7 +233,6 @@ export default function GalleryClient({
           onSuccess={handleUploadSuccess}
           initialData={editingItem}
           persons={persons}
-          halls={halls}
         />
       </>
     </GalleryImageErrorContext.Provider>

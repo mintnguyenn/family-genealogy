@@ -19,8 +19,6 @@ import { eventSources } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { vnToday } from '@/utils/dateHelpers'
 import { computeEvents, filterVisibleEvents } from '@/utils/eventHelpers'
-import { ceremonyEvents } from '@/utils/hall/ceremonies'
-import { hallForAnniversary, hallHref } from '@/utils/hall/links'
 
 /**
  * The dashboard's first screen: today's date, the events of the next 30 days (loaded in
@@ -34,24 +32,11 @@ export default function DashboardHome() {
   // The route's error screen; its "try again" starts a fresh load.
   if (!data && error !== undefined) throw error
 
-  // The yearly ceremonies of the ancestral hall are events too.
-  const halls = data?.halls.halls ?? []
   const upcomingEvents = data
     ? filterVisibleEvents(
-        computeEvents(
-          data.persons,
-          [...data.customEvents, ...ceremonyEvents(halls)],
-          vnToday()
-        )
+        computeEvents(data.persons, data.customEvents, vnToday())
       ).filter((e) => e.daysUntil >= 0 && e.daysUntil <= 30)
     : []
-
-  // On a death anniversary, the way to the hall to offer incense.
-  const offerAtHall = upcomingEvents.flatMap((evt) => {
-    if (evt.type !== 'death_anniversary' || evt.daysUntil !== 0) return []
-    const hall = evt.personId ? hallForAnniversary(halls, evt.personId) : null
-    return hall ? [{ evt, href: hallHref(hall.id, evt.personId) }] : []
-  })
 
   /* ── Feature lists ────────────────────────────────────────────── */
   const allFamilyFeatures: Feature[] = [
@@ -60,12 +45,6 @@ export default function DashboardHome() {
       description: t('familyIntroDescriptionShort'),
       icon: 'scroll',
       href: '/dashboard/family'
-    },
-    {
-      title: t('hallTitle'),
-      description: t('hallDescriptionShort'),
-      icon: 'hall',
-      href: '/dashboard/hall'
     },
     {
       title: t('lineageBookTitle'),
@@ -138,11 +117,7 @@ export default function DashboardHome() {
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
       <h1 className='sr-only'>{t('dashboard')}</h1>
-      <TodayCard
-        events={data ? upcomingEvents : null}
-        halls={halls}
-        offerAtHall={offerAtHall}
-      />
+      <TodayCard events={data ? upcomingEvents : null} />
 
       {/* ── Feature Grid ──────────────────────────────────── */}
       <div className='space-y-10'>

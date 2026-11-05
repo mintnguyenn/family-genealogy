@@ -16,6 +16,7 @@ const appConfig: NextConfig = {
 }
 
 const cloudConfig: NextConfig = {
+  allowedDevOrigins: process.env.DEV_HOSTNAME ? [process.env.DEV_HOSTNAME] : [],
   output: process.env.BUILD_STANDALONE === '1' ? 'standalone' : undefined,
   pageExtensions: ['cloud.tsx', 'cloud.ts', 'tsx', 'ts'],
   // /setup and the upgrade server actions read the SQL files at runtime;
