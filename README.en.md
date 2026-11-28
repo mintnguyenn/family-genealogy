@@ -37,6 +37,8 @@ All files under `data/`, including the workbook, its `.bak` backup and images, a
 
 Docker Compose mounts the `family-data` volume at `/app/data` and retains it across container replacements. The image contains no workbook; supply your own workbook and images in the volume before use. This volume is separate from the host's `data/` directory. Compose sets `FAMILY_DATA_FILE` to the container path. Running `docker compose down -v` deletes the volume and its data.
 
+To let guests read the family book in the gallery, place `SUOI_NGUON_YEU_THUONG_20200828.pdf` next to the workbook. Include the PDF when moving the workbook to another server or backing it up.
+
 The application creates `person_details_private`, `custom_events`, `gallery` and `gallery_item_persons` sheets as needed. The last sheet stores `gallery_item_id`, `person_id` pairs for photo tags; use the web interface rather than editing it manually. Private details are only returned to admins. Other sheets, custom columns and supported styles are preserved. This is a data workbook; advanced Excel features such as macros are not supported.
 
 Writes use an inter-process lock, validate the current data and detect external edits before atomic replacement. The previous workbook is saved as `.bak`. Saving fails explicitly if Excel has the workbook open or the form is stale. The data directory needs Modify permission. Multiple server processes must share the same workbook and lock directory. Birthdays are derived from member dates. Legacy `.xls` and direct CSV data sources are not supported.

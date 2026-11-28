@@ -43,6 +43,8 @@ Khởi động lại server sau khi đổi cấu hình đường dẫn. Sau đó
 
 Docker Compose dùng volume `family-data` tại `/app/data` và giữ dữ liệu khi tạo lại container. Image không chứa workbook; cần chép workbook riêng và ảnh vào volume trước khi sử dụng. Volume này tách biệt với thư mục `data/` trên máy host. Compose đặt `FAMILY_DATA_FILE` theo đường dẫn bên trong container. Lệnh `docker compose down -v` sẽ xoá volume cùng dữ liệu trong đó.
 
+Nếu muốn khách đọc sách gia phả trong Phòng trưng bày, đặt `SUOI_NGUON_YEU_THUONG_20200828.pdf` cạnh workbook. Khi chuyển máy hoặc sao lưu, chép cả file PDF cùng workbook.
+
 Khi cần, ứng dụng tự thêm các sheet `person_details_private`, `custom_events`, `gallery` và `gallery_item_persons`. Sheet cuối lưu các cặp `gallery_item_id`, `person_id` để gắn thành viên vào ảnh; không cần tự sửa nếu dùng giao diện web. Thông tin riêng chỉ được trả về cho admin. Các sheet và cột tự thêm khác được giữ lại khi lưu; đây là workbook dữ liệu, không hỗ trợ các tính năng Excel phức tạp như macro.
 
 Mỗi lần lưu từ web sẽ khoá các thao tác ghi đồng thời, kiểm tra dữ liệu mới nhất, giữ bản trước đó trong file `.bak` rồi thay file theo cách nguyên tử. Nếu file đang mở trong Excel, hoặc đã được sửa sau khi mở form, thao tác lưu bị từ chối với thông báo cụ thể. Thư mục dữ liệu cần quyền `Modify`; khi triển khai nhiều tiến trình, chúng phải dùng chung file và thư mục khoá.
