@@ -35,7 +35,8 @@ export default function GalleryClient({
   isAdmin,
   persons,
   memberId,
-  photoId
+  photoId,
+  pdfUrl
 }: {
   items: GalleryItem[]
   page: number
@@ -47,6 +48,7 @@ export default function GalleryClient({
   memberId: string | null
   /** Photo to open at first (`?photo=`), if any. */
   photoId: string | null
+  pdfUrl: string | null
 }) {
   // Hide deleted items right away; the page then loads again by itself.
   const [deletedIds, setDeletedIds] = useState<Set<string>>(() => new Set())
@@ -55,6 +57,7 @@ export default function GalleryClient({
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<GalleryItem | null>(null)
   const router = useRouter()
+  const [showPdf, setShowPdf] = useState(false)
   const { t } = useI18n()
   const member = memberId ? persons.find((p) => p.id === memberId) : undefined
 
@@ -116,6 +119,38 @@ export default function GalleryClient({
           )}
         </div>
       </div>
+
+      {pdfUrl && (
+        <Card role='none' className='mb-8 *:p-4'>
+          <div className='flex flex-wrap items-center gap-3'>
+            <Button
+              variant='secondary'
+              aria-expanded={showPdf}
+              aria-controls='gallery-pdf'
+              onClick={() => setShowPdf(!showPdf)}>
+              {t('galleryPdfTitle')}
+            </Button>
+            {showPdf && (
+              <a
+                href={pdfUrl}
+                target='_blank'
+                rel='noopener'
+                {...buttonProps({ variant: 'secondary' })}>
+                {t('galleryPdfNewTab')}
+              </a>
+            )}
+          </div>
+          <div id='gallery-pdf' hidden={!showPdf}>
+            {showPdf && (
+              <iframe
+                src={pdfUrl}
+                title={t('galleryPdfTitle')}
+                className='h-[70vh] w-full rounded-lg border border-line'
+              />
+            )}
+          </div>
+        </Card>
+      )}
 
       {viewMode && memberId && items.length === 0 ? (
         <Card role='none' className='*:block *:p-0'>

@@ -979,6 +979,8 @@ export const messages = {
     mergeInvalidMember: 'Mã hồ sơ cần gộp không hợp lệ.',
     mergeMemberMissing: 'Một trong hai hồ sơ không còn tồn tại. Hãy quét lại.',
     galleryTitle: 'Phòng trưng bày',
+    galleryPdfTitle: 'Suối Nguồn Yêu Thương - Nguyễn Vinh',
+    galleryPdfNewTab: 'Mở PDF trong tab mới',
     galleryDescription: 'Lưu giữ những kỷ niệm và khoảnh khắc đáng nhớ',
     gridView: 'Lưới',
     timelineView: 'Dòng thời gian',
@@ -2331,6 +2333,8 @@ export const messages = {
     mergeMemberMissing:
       'One of the two profiles no longer exists. Please scan again.',
     galleryTitle: 'Gallery',
+    galleryPdfTitle: 'Family record (PDF)',
+    galleryPdfNewTab: 'Open PDF in a new tab',
     galleryDescription: 'Preserve memorable moments and family memories',
     gridView: 'Grid',
     timelineView: 'Timeline',

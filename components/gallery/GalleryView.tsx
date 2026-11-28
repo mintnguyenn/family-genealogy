@@ -22,7 +22,7 @@ const MAIN = 'mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'
  * The gallery, loaded in the browser: `?page=`, `?member=` (only the photos a member is
  * tagged in) and `?photo=` (the photo to open at first).
  */
-export default function GalleryView() {
+export default function GalleryView({ pdfUrl }: { pdfUrl: string | null }) {
   const { t } = useI18n()
   const { session } = useAppConfig()
   const params = useSearchParams()
@@ -64,6 +64,7 @@ export default function GalleryView() {
         persons={pickers.data.persons}
         memberId={memberId}
         photoId={photoId}
+        pdfUrl={pdfUrl}
       />
     </main>
   )
